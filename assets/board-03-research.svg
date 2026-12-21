@@ -1,0 +1,197 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 654" width="1200" height="654" role="img" aria-labelledby="t desc">
+  <title id="t">Selected Research &amp; Engineering Monograph Spread</title>
+  <desc id="desc">Unified 2x2 architectural showcase covering PHP2Shell CVE-2026-109618 and CVE-2026-109619, ZeroHuntAI, Apache Tomcat CVE-2025-24813 and CVE-2025-31650, Elementor Pro, Pods, MetaInjector, and 403Ruaad.</desc>
+  <defs>
+    <linearGradient id="b03-paper" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#F5F2EB"/>
+      <stop offset="55%" stop-color="#EFECE4"/>
+      <stop offset="100%" stop-color="#EAE5DA"/>
+    </linearGradient>
+    <radialGradient id="b03-copper-halo" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#A65224" stop-opacity="0.11"/>
+      <stop offset="65%" stop-color="#A65224" stop-opacity="0.03"/>
+      <stop offset="100%" stop-color="#A65224" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="b03-teal-halo" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#1A6E63" stop-opacity="0.10"/>
+      <stop offset="65%" stop-color="#1A6E63" stop-opacity="0.02"/>
+      <stop offset="100%" stop-color="#1A6E63" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="b03-copper-beam" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#A65224" stop-opacity="0"/>
+      <stop offset="50%" stop-color="#A65224" stop-opacity="0.9"/>
+      <stop offset="100%" stop-color="#A65224" stop-opacity="0"/>
+    </linearGradient>
+    <pattern id="b03-grid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M 32 0 L 0 0 0 32" fill="none" stroke="#E3DDD0" stroke-width="0.65"/>
+      <path d="M 30 0 L 34 0 M 0 30 L 0 34" fill="none" stroke="#D7D0C2" stroke-width="0.7" opacity="0.65"/>
+    </pattern>
+    <clipPath id="b03-clip">
+      <rect x="0.8" y="0.8" width="1198.4" height="652.4" rx="10"/>
+    </clipPath>
+    <marker id="b03-arr-r" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto">
+      <path d="M 0 0 L 6 3 L 0 6 Z" fill="#A53835"/>
+    </marker>
+    <marker id="b03-arr-c" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto">
+      <path d="M 0 0 L 6 3 L 0 6 Z" fill="#A65224"/>
+    </marker>
+  </defs>
+  <rect x="0.8" y="0.8" width="1198.4" height="652.4" rx="10" fill="url(#b03-paper)" stroke="#C9C0B0" stroke-width="1.2"/>
+  <g clip-path="url(#b03-clip)">
+    <rect x="0" y="0" width="1200" height="654" fill="url(#b03-grid)" opacity="0.35"/>
+    <path d="M 10 22 L 10 10 L 22 10" fill="none" stroke="#A65224" stroke-width="1.3" opacity="0.72"/>
+    <path d="M 1178 10 L 1190 10 L 1190 22" fill="none" stroke="#A65224" stroke-width="1.3" opacity="0.72"/>
+    <path d="M 10 632 L 10 644 L 22 644" fill="none" stroke="#A65224" stroke-width="1.3" opacity="0.72"/>
+    <path d="M 1178 644 L 1190 644 L 1190 632" fill="none" stroke="#A65224" stroke-width="1.3" opacity="0.72"/>
+  </g>
+  <g clip-path="url(#b03-clip)">
+    <rect x="0" y="0" width="1200" height="34" fill="#EAE5DA" opacity="0.9"/>
+    <line x1="0" y1="0" x2="1200" y2="0" stroke="#DAD3C5" stroke-width="1"/>
+    <line x1="0" y1="34" x2="1200" y2="34" stroke="#DAD3C5" stroke-width="1"/>
+    <line x1="0" y1="34" x2="180" y2="34" stroke="#A53835" stroke-width="2"/>
+    <polygon points="24,17 29,12 34,17 29,22" fill="none" stroke="#A53835" stroke-width="1.3"/>
+    <circle cx="29" cy="17" r="1.6" fill="#A53835"/>
+    <text x="44" y="21" font-family='"SFMono-Regular", ui-monospace, Menlo, Consolas, "DejaVu Sans Mono", monospace' font-size="10.4" font-weight="700" letter-spacing="1.8" fill="#A53835">03</text>
+    <line x1="76" y1="10" x2="76" y2="24" stroke="#C9C0B0" stroke-width="0.9"/>
+    <text x="88" y="21.5" font-family='"Segoe UI", "Helvetica Neue", -apple-system, BlinkMacSystemFont, "DejaVu Sans", Arial, sans-serif' font-size="13.5" font-weight="700" letter-spacing="1.8" fill="#1E2630">SELECTED RESEARCH &amp; ENGINEERING</text>
+    <text x="1176" y="21" text-anchor="end" font-family='"SFMono-Regular", ui-monospace, Menlo, Consolas, "DejaVu Sans Mono", monospace' font-size="9.6" letter-spacing="1.2" fill="#5D6B78">FLAGSHIP MONOGRAPHS · POCS · TOOLS</text>
+    <line x1="600" y1="34" x2="600" y2="654" stroke="#C9C0B0" stroke-width="1"/>
+    <line x1="0" y1="350" x2="1200" y2="350" stroke="#C9C0B0" stroke-width="1"/>
+    <rect x="0" y="34" width="600" height="316" fill="#F7F4EE"/>
+    <text x="28" y="60" font-family='"SFMono-Regular", ui-monospace, Menlo, Consolas, "DejaVu Sans Mono", monospace' font-size="9.6" font-weight="700" letter-spacing="1.4" fill="#A53835">CASE 01  ·  DUAL RELEASE (OCT 2026)</text>
+    <rect x="450.0" y="44.0" width="124.0" height="21.0" rx="4" fill="#DAEAE5" stroke="#1A6E63" stroke-opacity="0.38" stroke-width="0.9"/>
+    <text x="512.0" y="57.9" text-anchor="middle" font-family='"SFMono-Regular", ui-monospace, Menlo, Consolas, "DejaVu Sans Mono", monospace' font-size="9.2" font-weight="600" letter-spacing="1.0" fill="#1A6E63">REPORT + SCANNER</text>
+    <text x="28" y="88" font-family='"Segoe UI", "Helvetica Neue", -apple-system, BlinkMacSystemFont, "DejaVu Sans", Arial, sans-serif' font-size="22" font-weight="700" fill="#1E2630">PHP2Shell Engine Analysis</text>
+    <text x="28" y="106" font-family='"SFMono-Regular", ui-monospace, Menlo, Consolas, "DejaVu Sans Mono", monospace' font-size="9.8" fill="#A53835">CVE-2026-109618 · CVE-2026-109619 · Zend / rfc1867</text>
+    <text x="28" y="128" font-family='"Segoe UI", "Helvetica Neue", -apple-system, BlinkMacSystemFont, "DejaVu Sans", Arial, sans-serif' font-size="12.2" fill="#43505E">OOM longjmp() bailouts leave shutdown state uninitialized or</text>
+    <text x="28" y="145" font-family='"Segoe UI", "Helvetica Neue", -apple-system, BlinkMacSystemFont, "DejaVu Sans", Arial, sans-serif' font-size="12.2" fill="#43505E">persist stale global pointers across reused PHP workers —</text>
+    <text x="28" y="162" font-family='"Segoe UI", "Helvetica Neue", -apple-system, BlinkMacSystemFont, "DejaVu Sans", Arial, sans-serif' font-size="12.2" fill="#43505E">paired with a non-destructive SOC/CERT exposure auditor.</text>
+    <rect x="28" y="178" width="544" height="148" rx="6" fill="#E7E2D7" stroke="#C9C0B0" stroke-width="0.9"/>
+    <text x="42" y="196" font-family='"SFMono-Regular", ui-monospace, Menlo, Consolas, "DejaVu Sans Mono", monospace' font-size="8.6" letter-spacing="1.3" fill="#5D6B78">FIG 1.1 — WORKER REQUEST LIFECYCLE &amp; STALE POINTER PATH</text>
+    <rect x="42" y="208" width="84" height="36" rx="4" fill="#F7F4EE" stroke="#C9C0B0" stroke-width="1"/>
+    <text x="84" y="229" text-anchor="middle" font-family='"SFMono-Regular", ui-monospace, Menlo, Consolas, "DejaVu Sans Mono", monospace' font-size="9.4" font-weight="700" fill="#1E2630">RINIT</text>
+    <rect x="150" y="208" width="114" height="36" rx="4" fill="#F1E3D4" stroke="#A65224" stroke-width="1.1"/>
+    <text x="207" y="229" text-anchor="middle" font-family='"SFMono-Regular", ui-monospace, Menlo, Consolas, "DejaVu Sans Mono", monospace' font-size="9" font-weight="700" fill="#A65224">rfc1867 / sess</text>
+    <rect x="288" y="208" width="122" height="36" rx="4" fill="#F2DDD9" stroke="#A53835" stroke-width="1.2"/>
+    <text x="349" y="229" text-anchor="middle" font-family='"SFMono-Regular", ui-monospace, Menlo, Consolas, "DejaVu Sans Mono", monospace' font-size="9.1" font-weight="700" fill="#A53835">zend_bailout()</text>
+    <rect x="434" y="208" width="122" height="36" rx="4" fill="#F7F4EE" stroke="#A53835" stroke-width="1"/>
+    <text x="495" y="225" text-anchor="middle" font-family='"SFMono-Regular", ui-monospace, Menlo, Consolas, "DejaVu Sans Mono", monospace' font-size="9" font-weight="700" fill="#1E2630">RSHUTDOWN</text>
+    <text x="495" y="237" text-anchor="middle" font-family='"SFMono-Regular", ui-monospace, Menlo, Consolas, "DejaVu Sans Mono", monospace' font-size="7.6" fill="#A53835">109618</text>
+    <line x1="126" y1="226" x2="146" y2="226" stroke="#A65224" stroke-width="1.3" marker-end="url(#b03-arr-c)"/>
+    <line x1="264" y1="226" x2="284" y2="226" stroke="#A53835" stroke-width="1.3" marker-end="url(#b03-arr-r)"/>
+    <line x1="410" y1="226" x2="430" y2="226" stroke="#A53835" stroke-width="1.3" marker-end="url(#b03-arr-r)"/>
+    <circle r="3" fill="#A53835"><animateMotion dur="4s" repeatCount="indefinite" path="M 84 226 L 495 226"/></circle>
+    <path d="M 349 244 L 349 266 L 112 266 L 112 280" fill="none" stroke="#A53835" stroke-width="1.4" stroke-dasharray="5 3" marker-end="url(#b03-arr-r)">
+      <animate attributeName="stroke-dashoffset" from="16" to="0" dur="1.4s" repeatCount="indefinite"/>
+    </path>
+    <rect x="172" y="257" width="136" height="17" rx="3" fill="#F2DDD9" stroke="#A53835" stroke-width="0.8"/>
+    <text x="240" y="268.5" text-anchor="middle" font-family='"SFMono-Regular", ui-monospace, Menlo, Consolas, "DejaVu Sans Mono", monospace' font-size="7.9" font-weight="700" fill="#A53835">STALE EG / PS PTR</text>
+    <rect x="42" y="284" width="150" height="30" rx="4" fill="#F2DDD9" stroke="#A53835" stroke-width="1"/>
+    <text x="117" y="302.5" text-anchor="middle" font-family='"SFMono-Regular", ui-monospace, Menlo, Consolas, "DejaVu Sans Mono", monospace' font-size="8.6" font-weight="700" fill="#A53835">REQ N+1 · UAF (109619)</text>
+    <rect x="210" y="282" width="346" height="34" rx="4" fill="#F7F4EE" stroke="#1A6E63" stroke-opacity="0.45" stroke-width="0.9"/>
+    <text x="222" y="297" font-family='"SFMono-Regular", ui-monospace, Menlo, Consolas, "DejaVu Sans Mono", monospace' font-size="8.3" fill="#43505E">mod_php / FrankenPHP</text>
+    <rect x="352" y="290" width="136" height="6" rx="2" fill="#E7E2D7"/>
+    <rect x="352" y="290" width="128" height="6" rx="2" fill="#A53835"/>
+    <text x="496" y="297" font-family='"SFMono-Regular", ui-monospace, Menlo, Consolas, "DejaVu Sans Mono", monospace' font-size="7.8" font-weight="700" fill="#A53835">CRIT</text>
+    <text x="222" y="311" font-family='"SFMono-Regular", ui-monospace, Menlo, Consolas, "DejaVu Sans Mono", monospace' font-size="8.1" font-weight="600" fill="#1A6E63">✓ Zero-exploit scanner · --local-audit · JSON/CSV/MD</text>
+    <rect x="600" y="34" width="600" height="316" fill="#F5F2EB"/>
+    <text x="628" y="60" font-family='"SFMono-Regular", ui-monospace, Menlo, Consolas, "DejaVu Sans Mono", monospace' font-size="9.6" font-weight="700" letter-spacing="1.4" fill="#A65224">CASE 02  ·  SOURCE SECURITY SCANNER</text>
+    <rect x="1042.0" y="44.0" width="130.0" height="21.0" rx="4" fill="#F1E3D4" stroke="#A65224" stroke-opacity="0.38" stroke-width="0.9"/>
+    <text x="1107.0" y="57.9" text-anchor="middle" font-family='"SFMono-Regular", ui-monospace, Menlo, Consolas, "DejaVu Sans Mono", monospace' font-size="9.2" font-weight="600" letter-spacing="1.0" fill="#A65224">ACTIVE PROTOTYPE</text>
+    <text x="628" y="88" font-family='"Segoe UI", "Helvetica Neue", -apple-system, BlinkMacSystemFont, "DejaVu Sans", Arial, sans-serif' font-size="22" font-weight="700" fill="#1E2630">ZeroHuntAI</text>
+    <text x="628" y="106" font-family='"SFMono-Regular", ui-monospace, Menlo, Consolas, "DejaVu Sans Mono", monospace' font-size="9.8" fill="#1A6E63">Python · AST · YAML Rules · Dataflow · Flask / CLI</text>
+    <text x="628" y="128" font-family='"Segoe UI", "Helvetica Neue", -apple-system, BlinkMacSystemFont, "DejaVu Sans", Arial, sans-serif' font-size="12.2" fill="#43505E">Scans local folders or GitHub repos to trace risky sinks,</text>
+    <text x="628" y="145" font-family='"Segoe UI", "Helvetica Neue", -apple-system, BlinkMacSystemFont, "DejaVu Sans", Arial, sans-serif' font-size="12.2" fill="#43505E">config secrets, and data paths with call-graph reporting.</text>
+    <text x="628" y="162" font-family='"SFMono-Regular", ui-monospace, Menlo, Consolas, "DejaVu Sans Mono", monospace' font-size="9.4" fill="#A65224">*Note: ai_model.py is a rule-based placeholder awaiting LLM wiring.</text>
+    <rect x="628" y="178" width="544" height="148" rx="6" fill="#E7E2D7" stroke="#C9C0B0" stroke-width="0.9"/>
+    <text x="642" y="196" font-family='"SFMono-Regular", ui-monospace, Menlo, Consolas, "DejaVu Sans Mono", monospace' font-size="8.6" letter-spacing="1.3" fill="#5D6B78">FIG 2.1 — SOURCE-TO-SINK AST &amp; TAINT PROPAGATION GRAPH</text>
+    <line x1="686" y1="248" x2="790" y2="226" stroke="#1A6E63" stroke-width="1.4"/>
+    <line x1="686" y1="248" x2="790" y2="288" stroke="#A65224" stroke-width="1.4"/>
+    <line x1="790" y1="226" x2="904" y2="246" stroke="#43505E" stroke-width="1.3"/>
+    <line x1="790" y1="288" x2="904" y2="246" stroke="#A65224" stroke-width="1.3"/>
+    <line x1="904" y1="246" x2="1018" y2="226" stroke="#A53835" stroke-width="1.5"/>
+    <line x1="904" y1="246" x2="1018" y2="288" stroke="#A65224" stroke-width="1.3" stroke-dasharray="4 3"/>
+    <line x1="1018" y1="226" x2="1116" y2="256" stroke="#A53835" stroke-width="1.4"/>
+    <line x1="1018" y1="288" x2="1116" y2="256" stroke="#1A6E63" stroke-width="1.4"/>
+    <circle r="3.6" fill="#A53835"><animateMotion dur="4.2s" repeatCount="indefinite" path="M 686 248 L 790 226 L 904 246 L 1018 226 L 1116 256"/></circle>
+    <circle r="3" fill="#A65224"><animateMotion dur="5.2s" begin="1.1s" repeatCount="indefinite" path="M 686 248 L 790 288 L 904 246 L 1018 288 L 1116 256"/></circle>
+    <circle cx="686" cy="248" r="25" fill="#DAEAE5" stroke="#1A6E63" stroke-width="1.4"/>
+    <text x="686" y="250.8" text-anchor="middle" font-family='"SFMono-Regular", ui-monospace, Menlo, Consolas, "DejaVu Sans Mono", monospace' font-size="7.4" font-weight="700" fill="#1A6E63">SOURCE</text>
+    <circle cx="790" cy="226" r="19" fill="#F7F4EE" stroke="#43505E" stroke-width="1.4"/>
+    <text x="790" y="228.8" text-anchor="middle" font-family='"SFMono-Regular", ui-monospace, Menlo, Consolas, "DejaVu Sans Mono", monospace' font-size="7.8" font-weight="700" fill="#43505E">AST</text>
+    <circle cx="790" cy="288" r="19" fill="#F1E3D4" stroke="#A65224" stroke-width="1.4"/>
+    <text x="790" y="290.8" text-anchor="middle" font-family='"SFMono-Regular", ui-monospace, Menlo, Consolas, "DejaVu Sans Mono", monospace' font-size="7.8" font-weight="700" fill="#A65224">YAML</text>
+    <circle cx="904" cy="246" r="20" fill="#F1E3D4" stroke="#A65224" stroke-width="1.4"/>
+    <text x="904" y="248.8" text-anchor="middle" font-family='"SFMono-Regular", ui-monospace, Menlo, Consolas, "DejaVu Sans Mono", monospace' font-size="7.8" font-weight="700" fill="#A65224">FLOW</text>
+    <circle cx="1018" cy="226" r="20" fill="#F2DDD9" stroke="#A53835" stroke-width="1.4"/>
+    <text x="1018" y="228.8" text-anchor="middle" font-family='"SFMono-Regular", ui-monospace, Menlo, Consolas, "DejaVu Sans Mono", monospace' font-size="7.8" font-weight="700" fill="#A53835">SINK</text>
+    <circle cx="1018" cy="288" r="19" fill="#E5E7E6" stroke="#5D6B78" stroke-width="1.4"/>
+    <text x="1018" y="290.8" text-anchor="middle" font-family='"SFMono-Regular", ui-monospace, Menlo, Consolas, "DejaVu Sans Mono", monospace' font-size="7.8" font-weight="700" fill="#5D6B78">RULE*</text>
+    <circle cx="1116" cy="256" r="20" fill="#DAEAE5" stroke="#1A6E63" stroke-width="1.4"/>
+    <text x="1116" y="258.8" text-anchor="middle" font-family='"SFMono-Regular", ui-monospace, Menlo, Consolas, "DejaVu Sans Mono", monospace' font-size="7.8" font-weight="700" fill="#1A6E63">OUT</text>
+    <rect x="0" y="350" width="600" height="304" fill="#F5F2EB"/>
+    <text x="28" y="378" font-family='"SFMono-Regular", ui-monospace, Menlo, Consolas, "DejaVu Sans Mono", monospace' font-size="9.6" font-weight="700" letter-spacing="1.4" fill="#A65224">CASE 03  ·  APACHE TOMCAT PAIR (MAR–APR 2025)</text>
+    <rect x="460.0" y="362.0" width="114.0" height="21.0" rx="4" fill="#F1E3D4" stroke="#A65224" stroke-opacity="0.38" stroke-width="0.9"/>
+    <text x="517.0" y="375.9" text-anchor="middle" font-family='"SFMono-Regular", ui-monospace, Menlo, Consolas, "DejaVu Sans Mono", monospace' font-size="9.2" font-weight="600" letter-spacing="1.0" fill="#A65224">POC + DETECTOR</text>
+    <rect x="28" y="396" width="544" height="108" rx="6" fill="#F7F4EE" stroke="#C9C0B0" stroke-width="1"/>
+    <text x="44" y="418" font-family='"SFMono-Regular", ui-monospace, Menlo, Consolas, "DejaVu Sans Mono", monospace' font-size="9.4" font-weight="700" fill="#A53835">CVE-2025-24813  ·  SESSION DESERIALIZATION POC</text>
+    <text x="44" y="436" font-family='"Segoe UI", "Helvetica Neue", -apple-system, BlinkMacSystemFont, "DejaVu Sans", Arial, sans-serif' font-size="11.8" fill="#43505E">Tests HTTP PUT writability, uploads serialized payload, triggers GET deserialization.</text>
+    <rect x="44" y="450" width="114" height="36" rx="4" fill="#F1E3D4" stroke="#A65224" stroke-width="1.1"/>
+    <text x="101" y="471" text-anchor="middle" font-family='"SFMono-Regular", ui-monospace, Menlo, Consolas, "DejaVu Sans Mono", monospace' font-size="9.2" font-weight="700" fill="#A65224">PUT payload.ser</text>
+    <rect x="210" y="450" width="150" height="36" rx="4" fill="#E7E2D7" stroke="#C9C0B0" stroke-width="1"/>
+    <text x="285" y="471" text-anchor="middle" font-family='"SFMono-Regular", ui-monospace, Menlo, Consolas, "DejaVu Sans Mono", monospace' font-size="9" fill="#1E2630">/sessions/*.session</text>
+    <rect x="412" y="450" width="142" height="36" rx="4" fill="#F2DDD9" stroke="#A53835" stroke-width="1.1"/>
+    <text x="483" y="471" text-anchor="middle" font-family='"SFMono-Regular", ui-monospace, Menlo, Consolas, "DejaVu Sans Mono", monospace' font-size="9.1" font-weight="700" fill="#A53835">GET · DESERIALIZE</text>
+    <line x1="158" y1="468" x2="206" y2="468" stroke="#A65224" stroke-width="1.4" marker-end="url(#b03-arr-c)"/>
+    <line x1="360" y1="468" x2="408" y2="468" stroke="#A53835" stroke-width="1.4" marker-end="url(#b03-arr-r)"/>
+    <circle r="3" fill="#A65224"><animateMotion dur="3.4s" repeatCount="indefinite" path="M 158 468 L 408 468"/></circle>
+    <rect x="28" y="518" width="544" height="108" rx="6" fill="#F7F4EE" stroke="#C9C0B0" stroke-width="1"/>
+    <text x="44" y="540" font-family='"SFMono-Regular", ui-monospace, Menlo, Consolas, "DejaVu Sans Mono", monospace' font-size="9.4" font-weight="700" fill="#A65224">CVE-2025-31650  ·  TOMCATKILLER (HTTP/2 DETECTOR)</text>
+    <text x="44" y="558" font-family='"Segoe UI", "Helvetica Neue", -apple-system, BlinkMacSystemFont, "DejaVu Sans", Arial, sans-serif' font-size="11.8" fill="#43505E">Detects invalid HTTP/2 priority-header memory leak DoS in Tomcat 10.1.10–10.1.39.</text>
+    <rect x="44" y="576" width="56" height="24" rx="3" fill="#F1E3D4" stroke="#A65224" stroke-width="1"/>
+    <text x="72" y="591.5" text-anchor="middle" font-family='"SFMono-Regular", ui-monospace, Menlo, Consolas, "DejaVu Sans Mono", monospace' font-size="8.6" font-weight="700" fill="#A65224">PRI #1</text>
+    <rect x="108" y="576" width="56" height="24" rx="3" fill="#F1E3D4" stroke="#A65224" stroke-width="1"/>
+    <text x="136" y="591.5" text-anchor="middle" font-family='"SFMono-Regular", ui-monospace, Menlo, Consolas, "DejaVu Sans Mono", monospace' font-size="8.6" font-weight="700" fill="#A65224">PRI #2</text>
+    <rect x="172" y="576" width="56" height="24" rx="3" fill="#F2DDD9" stroke="#A53835" stroke-width="1"/>
+    <text x="200" y="591.5" text-anchor="middle" font-family='"SFMono-Regular", ui-monospace, Menlo, Consolas, "DejaVu Sans Mono", monospace' font-size="8.6" font-weight="700" fill="#A53835">PRI #N</text>
+    <line x1="236" y1="588" x2="278" y2="588" stroke="#A53835" stroke-width="1.3" stroke-dasharray="4 3" marker-end="url(#b03-arr-r)"/>
+    <text x="290" y="578" font-family='"SFMono-Regular", ui-monospace, Menlo, Consolas, "DejaVu Sans Mono", monospace' font-size="8.2" font-weight="700" fill="#5D6B78">JVM HEAP PRESSURE → OOM</text>
+    <rect x="290" y="584" width="264" height="16" rx="4" fill="#E7E2D7" stroke="#C9C0B0" stroke-width="0.9"/>
+    <rect x="292" y="586" width="160" height="12" rx="3" fill="#A65224">
+      <animate attributeName="width" values="60;196;252;196;60" dur="6s" repeatCount="indefinite"/>
+      <animate attributeName="fill" values="#A65224;#A65224;#A53835;#A65224;#A65224" dur="6s" repeatCount="indefinite"/>
+    </rect>
+    <rect x="600" y="350" width="600" height="304" fill="#F7F4EE"/>
+    <text x="628" y="378" font-family='"SFMono-Regular", ui-monospace, Menlo, Consolas, "DejaVu Sans Mono", monospace' font-size="9.6" font-weight="700" letter-spacing="1.4" fill="#1A6E63">CASE 04  ·  WEB EXPLOIT POCS &amp; PYTHON UTILITIES</text>
+    <rect x="1056.0" y="362.0" width="116.0" height="21.0" rx="4" fill="#DAEAE5" stroke="#1A6E63" stroke-opacity="0.38" stroke-width="0.9"/>
+    <text x="1114.0" y="375.9" text-anchor="middle" font-family='"SFMono-Regular", ui-monospace, Menlo, Consolas, "DejaVu Sans Mono", monospace' font-size="9.2" font-weight="600" letter-spacing="1.0" fill="#1A6E63">4 MODULES</text>
+    <rect x="628" y="396" width="264" height="108" rx="6" fill="#F5F2EB" stroke="#C9C0B0" stroke-width="1"/>
+    <line x1="642" y1="396" x2="878" y2="396" stroke="#A53835" stroke-width="2"/>
+    <text x="644" y="418" font-family='"SFMono-Regular", ui-monospace, Menlo, Consolas, "DejaVu Sans Mono", monospace' font-size="8.8" font-weight="700" letter-spacing="1" fill="#A53835">CVE-2026-32475</text>
+    <text x="644" y="440" font-family='"Segoe UI", "Helvetica Neue", -apple-system, BlinkMacSystemFont, "DejaVu Sans", Arial, sans-serif' font-size="16" font-weight="700" fill="#1E2630">Elementor Pro</text>
+    <text x="644" y="460" font-family='"Segoe UI", "Helvetica Neue", -apple-system, BlinkMacSystemFont, "DejaVu Sans", Arial, sans-serif' font-size="11.2" fill="#43505E">Dual-loop UPLOAD_ERR_NO_FILE</text>
+    <text x="644" y="475" font-family='"Segoe UI", "Helvetica Neue", -apple-system, BlinkMacSystemFont, "DejaVu Sans", Arial, sans-serif' font-size="11.2" fill="#43505E">bypass writes .php payload.</text>
+    <text x="644" y="492" font-family='"SFMono-Regular", ui-monospace, Menlo, Consolas, "DejaVu Sans Mono", monospace' font-size="8.2" fill="#5D6B78">Credit: Tin Pham / Patchstack</text>
+    <rect x="908" y="396" width="264" height="108" rx="6" fill="#F5F2EB" stroke="#C9C0B0" stroke-width="1"/>
+    <line x1="922" y1="396" x2="1158" y2="396" stroke="#A53835" stroke-width="2"/>
+    <text x="924" y="418" font-family='"SFMono-Regular", ui-monospace, Menlo, Consolas, "DejaVu Sans Mono", monospace' font-size="8.8" font-weight="700" letter-spacing="1" fill="#A53835">CVE-2026-19598</text>
+    <text x="924" y="440" font-family='"Segoe UI", "Helvetica Neue", -apple-system, BlinkMacSystemFont, "DejaVu Sans", Arial, sans-serif' font-size="16" font-weight="700" fill="#1E2630">Pods WordPress</text>
+    <text x="924" y="460" font-family='"Segoe UI", "Helvetica Neue", -apple-system, BlinkMacSystemFont, "DejaVu Sans", Arial, sans-serif' font-size="11.2" fill="#43505E">Async aiohttp PoC testing</text>
+    <text x="924" y="475" font-family='"Segoe UI", "Helvetica Neue", -apple-system, BlinkMacSystemFont, "DejaVu Sans", Arial, sans-serif' font-size="11.2" fill="#43505E">non-terminating pods_error().</text>
+    <text x="924" y="492" font-family='"SFMono-Regular", ui-monospace, Menlo, Consolas, "DejaVu Sans Mono", monospace' font-size="8.2" fill="#5D6B78">Credit: Wordfence Threat Intel</text>
+    <rect x="628" y="518" width="264" height="108" rx="6" fill="#F5F2EB" stroke="#C9C0B0" stroke-width="1"/>
+    <line x1="642" y1="518" x2="878" y2="518" stroke="#A65224" stroke-width="2"/>
+    <text x="644" y="540" font-family='"SFMono-Regular", ui-monospace, Menlo, Consolas, "DejaVu Sans Mono", monospace' font-size="8.8" font-weight="700" letter-spacing="1" fill="#A65224">PYTHON · SEP 2024</text>
+    <text x="644" y="562" font-family='"Segoe UI", "Helvetica Neue", -apple-system, BlinkMacSystemFont, "DejaVu Sans", Arial, sans-serif' font-size="16" font-weight="700" fill="#1E2630">MetaInjector</text>
+    <text x="644" y="582" font-family='"Segoe UI", "Helvetica Neue", -apple-system, BlinkMacSystemFont, "DejaVu Sans", Arial, sans-serif' font-size="11.2" fill="#43505E">Injects encoded test payloads</text>
+    <text x="644" y="597" font-family='"Segoe UI", "Helvetica Neue", -apple-system, BlinkMacSystemFont, "DejaVu Sans", Arial, sans-serif' font-size="11.2" fill="#43505E">into JPEG / PNG / SVG EXIF.</text>
+    <text x="644" y="614" font-family='"SFMono-Regular", ui-monospace, Menlo, Consolas, "DejaVu Sans Mono", monospace' font-size="8.2" fill="#5D6B78">Pillow · piexif · ElementTree</text>
+    <rect x="908" y="518" width="264" height="108" rx="6" fill="#F5F2EB" stroke="#C9C0B0" stroke-width="1"/>
+    <line x1="922" y1="518" x2="1158" y2="518" stroke="#1A6E63" stroke-width="2"/>
+    <text x="924" y="540" font-family='"SFMono-Regular", ui-monospace, Menlo, Consolas, "DejaVu Sans Mono", monospace' font-size="8.8" font-weight="700" letter-spacing="1" fill="#1A6E63">PYTHON · MAY 2024</text>
+    <text x="924" y="562" font-family='"Segoe UI", "Helvetica Neue", -apple-system, BlinkMacSystemFont, "DejaVu Sans", Arial, sans-serif' font-size="16" font-weight="700" fill="#1E2630">403Ruaad</text>
+    <text x="924" y="582" font-family='"Segoe UI", "Helvetica Neue", -apple-system, BlinkMacSystemFont, "DejaVu Sans", Arial, sans-serif' font-size="11.2" fill="#43505E">403 bypass probing via path,</text>
+    <text x="924" y="597" font-family='"Segoe UI", "Helvetica Neue", -apple-system, BlinkMacSystemFont, "DejaVu Sans", Arial, sans-serif' font-size="11.2" fill="#43505E">verbs, headers &amp; response diff.</text>
+    <text x="924" y="614" font-family='"SFMono-Regular", ui-monospace, Menlo, Consolas, "DejaVu Sans Mono", monospace' font-size="8.2" fill="#5D6B78">Encoding · Verbs · Splitting</text>
+  </g>
+</svg>
