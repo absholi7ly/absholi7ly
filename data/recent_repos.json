@@ -1,65 +1,59 @@
 {
-  "updated_label": "SYNCED 2026-12-21",
+  "synced": "2026-12-21",
   "items": [
     {
-      "title": "Deep-Technical-Report \u00b7 PHP2Shell",
+      "label": "PHP2Shell Deep Technical Report",
+      "kind": "Monograph \u00b7 Report",
+      "status": "`Published`",
+      "summary": "12-section Zend patch diff (`CVE-2026-109618` / `19`), SAPI risk matrix & Docker lab",
       "repo": "Deep-Technical-Report-CVE-2026-109618-CVE-2026-109619-PHP2Shell",
-      "tag": "MONOGRAPH",
-      "lang": "REPORT",
-      "date": "2026-10-22",
-      "status": "PUBLISHED",
-      "summary": "12-section Zend patch diff, SAPI matrix & Docker lab",
-      "tone": "rust"
+      "url": "https://github.com/absholi7ly/Deep-Technical-Report-CVE-2026-109618-CVE-2026-109619-PHP2Shell",
+      "date": "2026-10-22"
     },
     {
-      "title": "Php2shell-Scanner",
+      "label": "Php2shell-Scanner",
+      "kind": "Python \u00b7 Defensive",
+      "status": "`Release v1.0`",
+      "summary": "Non-destructive SOC/CERT exposure auditor & local `php.ini` readiness check",
       "repo": "Php2shell-Scanner",
-      "tag": "DEFENSE TOOL",
-      "lang": "PYTHON",
-      "date": "2026-10-22",
-      "status": "RELEASE v1.0",
-      "summary": "Zero-exploit SOC/CERT exposure auditor & php.ini check",
-      "tone": "teal"
+      "url": "https://github.com/absholi7ly/Php2shell-Scanner",
+      "date": "2026-10-22"
     },
     {
-      "title": "PoC-Pods-Unauthenticated-PrivEsc",
+      "label": "Pods PrivEsc PoC",
+      "kind": "Python \u00b7 `CVE-2026-19598`",
+      "status": "`PoC Published`",
+      "summary": "Async `aiohttp` PoC for non-terminating `pods_error()` handling *(credit: Wordfence)*",
       "repo": "PoC-Pods-Unauthenticated-Privilege-Escalation",
-      "tag": "CVE-2026-19598",
-      "lang": "PYTHON",
-      "date": "2026-08-25",
-      "status": "VERIFIED POC",
-      "summary": "Async aiohttp PoC for pods_error() check bypass",
-      "tone": "copper"
+      "url": "https://github.com/absholi7ly/PoC-Pods-Unauthenticated-Privilege-Escalation",
+      "date": "2026-08-25"
     },
     {
-      "title": "Elementor-Pro-Upload-to-RCE",
+      "label": "Elementor Pro Upload RCE PoC",
+      "kind": "Python \u00b7 `CVE-2026-32475`",
+      "status": "`PoC Published`",
+      "summary": "Dual-loop `UPLOAD_ERR_NO_FILE` validation bypass *(credit: Tin Pham / Patchstack)*",
       "repo": "Elementor-Pro-Unauthenticated-Arbitrary-File-Upload-to-RCE",
-      "tag": "CVE-2026-32475",
-      "lang": "PYTHON",
-      "date": "2026-08-21",
-      "status": "VERIFIED POC",
-      "summary": "Dual-loop UPLOAD_ERR_NO_FILE validation bypass PoC",
-      "tone": "copper"
+      "url": "https://github.com/absholi7ly/Elementor-Pro-Unauthenticated-Arbitrary-File-Upload-to-RCE",
+      "date": "2026-08-21"
     },
     {
-      "title": "jsPDF-Object-Injection",
+      "label": "jsPDF Object Injection",
+      "kind": "Write-up \u00b7 `CVE-2026-25755`",
+      "status": "`Advisory`",
+      "summary": "Unescaped PDF string delimiters in `addJS()` enabling AcroJS escape (`< 4.2.0`)",
       "repo": "jsPDF-Object-Injection",
-      "tag": "CVE-2026-25755",
-      "lang": "ADVISORY",
-      "date": "2026-02-24",
-      "status": "WRITE-UP",
-      "summary": "Root-cause analysis of addJS() PDF object injection",
-      "tone": "slate"
+      "url": "https://github.com/absholi7ly/jsPDF-Object-Injection",
+      "date": "2026-02-24"
     },
     {
-      "title": "FortiCloud-SSO-Auth-Bypass",
+      "label": "FortiCloud SSO Auth Bypass",
+      "kind": "Write-up \u00b7 `CVE-2026-24858`",
+      "status": "`Advisory`",
+      "summary": "SSO token bypass mechanics & affected FortiOS / FortiManager / FortiAnalyzer builds",
       "repo": "CVE-2026-24858-FortiCloud-SSO-Authentication-Bypass",
-      "tag": "CVE-2026-24858",
-      "lang": "ADVISORY",
-      "date": "2026-01-30",
-      "status": "WRITE-UP",
-      "summary": "SSO token bypass & FortiOS / FMG / FAZ build matrix",
-      "tone": "slate"
+      "url": "https://github.com/absholi7ly/CVE-2026-24858-FortiCloud-SSO-Authentication-Bypass",
+      "date": "2026-01-30"
     }
   ]
 }
