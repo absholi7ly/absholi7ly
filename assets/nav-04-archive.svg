@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 228 46" width="228" height="46" role="img" aria-labelledby="t desc">
+  <title id="t">04 ARCHIVE</title>
+  <desc id="desc">Navigate to ARCHIVE</desc>
+  <defs>
+    <linearGradient id="n4-bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#121822"/>
+      <stop offset="100%" stop-color="#0B0F15"/>
+    </linearGradient>
+  </defs>
+  <rect x="0.8" y="0.8" width="226.4" height="44.4" rx="7" fill="url(#n4-bg)" stroke="#263140" stroke-width="1"/>
+  <rect x="0.8" y="12" width="3" height="22" rx="1.5" fill="#B5BFC9" opacity="0.9"/>
+  <text x="18" y="27.5" font-family='"SFMono-Regular", ui-monospace, Menlo, Consolas, "DejaVu Sans Mono", monospace' font-size="11.2" font-weight="600" letter-spacing="1.3" fill="#B5BFC9">04</text>
+  <line x1="46" y1="14" x2="46" y2="32" stroke="#1F2937" stroke-width="1"/>
+  <text x="59" y="27.5" font-family='"SFMono-Regular", ui-monospace, Menlo, Consolas, "DejaVu Sans Mono", monospace' font-size="11.5" font-weight="600" letter-spacing="1.8" fill="#EFEBE2">ARCHIVE</text>
+  <path d="M 204 19 L 210 23 L 204 27" fill="none" stroke="#6F7F92" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

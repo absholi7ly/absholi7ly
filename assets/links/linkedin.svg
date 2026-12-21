@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 166 38" width="166" height="38" role="img" aria-labelledby="t desc">
+  <title id="t">LINKEDIN</title>
+  <desc id="desc">Open LINKEDIN</desc>
+  <defs>
+    <linearGradient id="cl-bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#111722"/>
+      <stop offset="100%" stop-color="#0B0F15"/>
+    </linearGradient>
+  </defs>
+  <rect x="0.8" y="0.8" width="164.4" height="36.4" rx="6" fill="url(#cl-bg)" stroke="#263140" stroke-width="1"/>
+  <circle cx="17" cy="19" r="2.8" fill="#45C4B0" opacity="0.9"/>
+  <text x="29" y="22.8" font-family='"SFMono-Regular", ui-monospace, Menlo, Consolas, "DejaVu Sans Mono", monospace' font-size="10.6" font-weight="600" letter-spacing="1.4" fill="#EFEBE2">LINKEDIN</text>
+</svg>

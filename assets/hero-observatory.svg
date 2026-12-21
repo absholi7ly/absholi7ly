@@ -1,0 +1,181 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 490" width="1200" height="490" role="img" aria-labelledby="t desc">
+  <title id="t">Abdualhadi Khalifa — FAULT//LINE Research Observatory</title>
+  <desc id="desc">Darkroom precision optical instrument hero plate for cybersecurity researcher Abdualhadi Khalifa (@absholi7ly), featuring an animated concentric fault-line reticle and execution trace.</desc>
+  <defs>
+    <linearGradient id="hero-bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0D1219"/>
+      <stop offset="52%" stop-color="#0B0F15"/>
+      <stop offset="100%" stop-color="#06080B"/>
+    </linearGradient>
+    <radialGradient id="hero-amber-glow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#E5A93C" stop-opacity="0.22"/>
+      <stop offset="55%" stop-color="#E5A93C" stop-opacity="0.06"/>
+      <stop offset="100%" stop-color="#E5A93C" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="hero-teal-glow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#45C4B0" stop-opacity="0.22"/>
+      <stop offset="60%" stop-color="#45C4B0" stop-opacity="0.05"/>
+      <stop offset="100%" stop-color="#45C4B0" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="hero-red-glow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#DC5A4E" stop-opacity="0.28"/>
+      <stop offset="60%" stop-color="#DC5A4E" stop-opacity="0.06"/>
+      <stop offset="100%" stop-color="#DC5A4E" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="hero-amber-line" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#E5A93C" stop-opacity="0"/>
+      <stop offset="50%" stop-color="#E5A93C" stop-opacity="1"/>
+      <stop offset="100%" stop-color="#E5A93C" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="hero-teal-line" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#45C4B0" stop-opacity="0"/>
+      <stop offset="50%" stop-color="#45C4B0" stop-opacity="1"/>
+      <stop offset="100%" stop-color="#45C4B0" stop-opacity="0"/>
+    </linearGradient>
+    <pattern id="hero-grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#18212D" stroke-width="0.6" opacity="0.55"/>
+      <path d="M 38 0 L 42 0 M 0 38 L 0 42" fill="none" stroke="#283546" stroke-width="0.8" opacity="0.7"/>
+    </pattern>
+    <clipPath id="hero-clip">
+      <rect x="1" y="1" width="1198" height="488" rx="12"/>
+    </clipPath>
+    <linearGradient id="hero-sweep" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#E5A93C" stop-opacity="0.28"/>
+      <stop offset="100%" stop-color="#E5A93C" stop-opacity="0.01"/>
+    </linearGradient>
+    <radialGradient id="hero-aperture" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#131B27"/>
+      <stop offset="72%" stop-color="#0A0E14"/>
+      <stop offset="100%" stop-color="#070A0F"/>
+    </radialGradient>
+    <linearGradient id="hero-scanbeam" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#E5A93C" stop-opacity="0"/>
+      <stop offset="45%" stop-color="#E5A93C" stop-opacity="0.9"/>
+      <stop offset="55%" stop-color="#EFEBE2" stop-opacity="0.95"/>
+      <stop offset="100%" stop-color="#E5A93C" stop-opacity="0"/>
+    </linearGradient>
+    <clipPath id="hero-core-clip">
+      <circle cx="928" cy="248" r="94"/>
+    </clipPath>
+  </defs>
+  <rect x="0.75" y="0.75" width="1198.5" height="488.5" rx="12" fill="url(#hero-bg)" stroke="#263140" stroke-width="1.2"/>
+  <g clip-path="url(#hero-clip)">
+    <rect x="0" y="0" width="1200" height="490" fill="url(#hero-grid)" opacity="0.52"/>
+    <rect x="14" y="14" width="1172" height="462" rx="8" fill="none" stroke="#1C2532" stroke-width="0.8" opacity="0.7"/>
+    <path d="M 14 28 L 14 14 L 28 14" fill="none" stroke="#E5A93C" stroke-width="1.4" opacity="0.78"/>
+    <path d="M 1172 14 L 1186 14 L 1186 28" fill="none" stroke="#E5A93C" stroke-width="1.4" opacity="0.78"/>
+    <path d="M 14 462 L 14 476 L 28 476" fill="none" stroke="#E5A93C" stroke-width="1.4" opacity="0.78"/>
+    <path d="M 1172 476 L 1186 476 L 1186 462" fill="none" stroke="#E5A93C" stroke-width="1.4" opacity="0.78"/>
+    <path d="M 60 14 L 60 21 M 60 476 L 60 469 M 80 14 L 80 17.5 M 80 476 L 80 472.5 M 100 14 L 100 17.5 M 100 476 L 100 472.5 M 120 14 L 120 17.5 M 120 476 L 120 472.5 M 140 14 L 140 17.5 M 140 476 L 140 472.5 M 160 14 L 160 21 M 160 476 L 160 469 M 180 14 L 180 17.5 M 180 476 L 180 472.5 M 200 14 L 200 17.5 M 200 476 L 200 472.5 M 220 14 L 220 17.5 M 220 476 L 220 472.5 M 240 14 L 240 17.5 M 240 476 L 240 472.5 M 260 14 L 260 21 M 260 476 L 260 469 M 280 14 L 280 17.5 M 280 476 L 280 472.5 M 300 14 L 300 17.5 M 300 476 L 300 472.5 M 320 14 L 320 17.5 M 320 476 L 320 472.5 M 340 14 L 340 17.5 M 340 476 L 340 472.5 M 360 14 L 360 21 M 360 476 L 360 469 M 380 14 L 380 17.5 M 380 476 L 380 472.5 M 400 14 L 400 17.5 M 400 476 L 400 472.5 M 420 14 L 420 17.5 M 420 476 L 420 472.5 M 440 14 L 440 17.5 M 440 476 L 440 472.5 M 460 14 L 460 21 M 460 476 L 460 469 M 480 14 L 480 17.5 M 480 476 L 480 472.5 M 500 14 L 500 17.5 M 500 476 L 500 472.5 M 520 14 L 520 17.5 M 520 476 L 520 472.5 M 540 14 L 540 17.5 M 540 476 L 540 472.5 M 560 14 L 560 21 M 560 476 L 560 469 M 580 14 L 580 17.5 M 580 476 L 580 472.5 M 600 14 L 600 17.5 M 600 476 L 600 472.5 M 620 14 L 620 17.5 M 620 476 L 620 472.5 M 640 14 L 640 17.5 M 640 476 L 640 472.5 M 660 14 L 660 21 M 660 476 L 660 469 M 680 14 L 680 17.5 M 680 476 L 680 472.5 M 700 14 L 700 17.5 M 700 476 L 700 472.5 M 720 14 L 720 17.5 M 720 476 L 720 472.5 M 740 14 L 740 17.5 M 740 476 L 740 472.5 M 760 14 L 760 21 M 760 476 L 760 469 M 780 14 L 780 17.5 M 780 476 L 780 472.5 M 800 14 L 800 17.5 M 800 476 L 800 472.5 M 820 14 L 820 17.5 M 820 476 L 820 472.5 M 840 14 L 840 17.5 M 840 476 L 840 472.5 M 860 14 L 860 21 M 860 476 L 860 469 M 880 14 L 880 17.5 M 880 476 L 880 472.5 M 900 14 L 900 17.5 M 900 476 L 900 472.5 M 920 14 L 920 17.5 M 920 476 L 920 472.5 M 940 14 L 940 17.5 M 940 476 L 940 472.5 M 960 14 L 960 21 M 960 476 L 960 469 M 980 14 L 980 17.5 M 980 476 L 980 472.5 M 1000 14 L 1000 17.5 M 1000 476 L 1000 472.5 M 1020 14 L 1020 17.5 M 1020 476 L 1020 472.5 M 1040 14 L 1040 17.5 M 1040 476 L 1040 472.5 M 1060 14 L 1060 21 M 1060 476 L 1060 469 M 1080 14 L 1080 17.5 M 1080 476 L 1080 472.5 M 1100 14 L 1100 17.5 M 1100 476 L 1100 472.5 M 1120 14 L 1120 17.5 M 1120 476 L 1120 472.5 M 1140 14 L 1140 17.5 M 1140 476 L 1140 472.5" stroke="#334154" stroke-width="0.8" opacity="0.85"/>
+  </g>
+  <g clip-path="url(#hero-clip)">
+    <ellipse cx="928" cy="248" rx="280" ry="240" fill="url(#hero-amber-glow)" opacity="0.65"/>
+    <ellipse cx="260" cy="180" rx="340" ry="200" fill="url(#hero-teal-glow)" opacity="0.22"/>
+    <line x1="686" y1="68" x2="686" y2="432" stroke="#1F2937" stroke-width="1" stroke-dasharray="3 5"/>
+    <text x="58" y="42" font-family='"SFMono-Regular", ui-monospace, Menlo, Consolas, "DejaVu Sans Mono", monospace' font-size="10.2" letter-spacing="2" fill="#6F7F92">FAULT//LINE  ·  INDEPENDENT RESEARCH OBSERVATORY</text>
+    <circle cx="526" cy="38.5" r="3.2" fill="#45C4B0"><animate attributeName="opacity" values="0.35;1;0.35" dur="2.8s" repeatCount="indefinite"/></circle>
+    <text x="537" y="42" font-family='"SFMono-Regular", ui-monospace, Menlo, Consolas, "DejaVu Sans Mono", monospace' font-size="10" letter-spacing="1.6" fill="#45C4B0">SIGNAL NOMINAL</text>
+    <text x="1144" y="42" text-anchor="end" font-family='"SFMono-Regular", ui-monospace, Menlo, Consolas, "DejaVu Sans Mono", monospace' font-size="10" letter-spacing="1.8" fill="#6F7F92">EDITION // 2026.12</text>
+    <line x1="56" y1="56" x2="1144" y2="56" stroke="#1F2937" stroke-width="0.9"/>
+  <g transform="translate(58.0,86.0) scale(1.050)">
+    <polygon points="24,1 46,13 46,35 24,47 2,35 2,13" fill="#10161F" stroke="#263140" stroke-width="1.4"/>
+    <polygon points="24,5 42,15 42,33 24,43 6,33 6,15" fill="none" stroke="#334154" stroke-width="0.8"/>
+    <!-- Left glyph: geometric A -->
+    <path d="M 11 33 L 19 14 L 24 27 M 14.5 26 L 21.5 26" fill="none" stroke="#EFEBE2" stroke-width="2.1" stroke-linecap="square" stroke-linejoin="miter"/>
+    <!-- Right glyph: geometric K -->
+    <path d="M 27.5 14 L 27.5 33 M 36.5 15 L 28.5 23.5 L 37 33" fill="none" stroke="#B5BFC9" stroke-width="2.0" stroke-linecap="square" stroke-linejoin="miter"/>
+    <!-- Surgical fault line bisecting crest -->
+    <line x1="7" y1="36" x2="41" y2="11" stroke="#E5A93C" stroke-width="1.3" opacity="0.9">
+      <animate attributeName="opacity" values="0.65;1;0.65" dur="4.2s" repeatCount="indefinite"/>
+    </line>
+    <circle cx="24" cy="23.5" r="2.2" fill="#E5A93C"/>
+  </g>
+    <text x="122" y="106" font-family='"SFMono-Regular", ui-monospace, Menlo, Consolas, "DejaVu Sans Mono", monospace' font-size="11.2" letter-spacing="2.4" fill="#E5A93C">SPECIMEN 01  //  @ABSHOLI7LY</text>
+    <text x="122" y="126" font-family='"SFMono-Regular", ui-monospace, Menlo, Consolas, "DejaVu Sans Mono", monospace' font-size="10.5" letter-spacing="1.8" fill="#8593A4">LIBYA  ·  VULNERABILITY DISSECTION</text>
+    <text x="58" y="210" font-family='"Segoe UI", "Helvetica Neue", -apple-system, BlinkMacSystemFont, "DejaVu Sans", Arial, sans-serif' font-size="60" font-weight="700" letter-spacing="3.5" fill="#EFEBE2">ABDUALHADI</text>
+    <text x="60" y="268" font-family='"Segoe UI", "Helvetica Neue", -apple-system, BlinkMacSystemFont, "DejaVu Sans", Arial, sans-serif' font-size="56" font-weight="300" letter-spacing="11" fill="#B5BFC9">KHALIFA</text>
+    <line x1="58" y1="291" x2="646" y2="291" stroke="#1F2937" stroke-width="1.2"/>
+    <rect x="58" y="289.8" width="120" height="2.4" fill="url(#hero-scanbeam)">
+      <animate attributeName="x" values="58;526;58" dur="8.5s" repeatCount="indefinite" calcMode="spline" keyTimes="0;0.5;1" keySplines="0.45 0 0.55 1;0.45 0 0.55 1"/>
+    </rect>
+    <polygon points="444,291 450,285 456,291 450,297" fill="#0B0F15" stroke="#E5A93C" stroke-width="1.3"/>
+    <text x="58" y="324" font-family='"SFMono-Regular", ui-monospace, Menlo, Consolas, "DejaVu Sans Mono", monospace' font-size="12.2" font-weight="600" letter-spacing="1.9" fill="#E5A93C">CYBERSECURITY RESEARCHER  ·  EXPLOIT ANALYSIS</text>
+    <text x="58" y="354" font-family='"Segoe UI", "Helvetica Neue", -apple-system, BlinkMacSystemFont, "DejaVu Sans", Arial, sans-serif' font-size="15.2" fill="#B5BFC9">Tracing invariant failures from engine internals and HTTP</text>
+    <text x="58" y="376" font-family='"Segoe UI", "Helvetica Neue", -apple-system, BlinkMacSystemFont, "DejaVu Sans", Arial, sans-serif' font-size="15.2" fill="#B5BFC9">parsers to reproducible PoCs and defensive Python tooling.</text>
+    <line x1="58" y1="402" x2="58" y2="424" stroke="#45C4B0" stroke-width="2" opacity="0.8"/>
+    <text x="72" y="417" font-family='"SFMono-Regular", ui-monospace, Menlo, Consolas, "DejaVu Sans Mono", monospace' font-size="12" font-style="italic" fill="#8593A4">“My account is not always useful to you.”</text>
+    <line x1="56" y1="444" x2="1144" y2="444" stroke="#1F2937" stroke-width="0.9"/>
+    <text x="58" y="465" font-family='"SFMono-Regular", ui-monospace, Menlo, Consolas, "DejaVu Sans Mono", monospace' font-size="10.2" letter-spacing="1.6" fill="#6F7F92">MODE</text>
+    <text x="108" y="465" font-family='"SFMono-Regular", ui-monospace, Menlo, Consolas, "DejaVu Sans Mono", monospace' font-size="10.2" letter-spacing="1.2" fill="#B5BFC9">RESEARCH + DEFENSIVE AUDITING</text>
+    <text x="394" y="465" font-family='"SFMono-Regular", ui-monospace, Menlo, Consolas, "DejaVu Sans Mono", monospace' font-size="10.2" letter-spacing="1.6" fill="#6F7F92">CORE</text>
+    <text x="444" y="465" font-family='"SFMono-Regular", ui-monospace, Menlo, Consolas, "DejaVu Sans Mono", monospace' font-size="10.2" letter-spacing="1.2" fill="#B5BFC9">PYTHON · PHP · C · HTTP/TLS</text>
+    <circle cx="718" cy="461.5" r="3" fill="#E5A93C"><animate attributeName="opacity" values="0.45;1;0.45" dur="3.6s" repeatCount="indefinite"/></circle>
+    <text x="730" y="465" font-family='"SFMono-Regular", ui-monospace, Menlo, Consolas, "DejaVu Sans Mono", monospace' font-size="10.2" letter-spacing="1.4" fill="#E5A93C">OPEN FOR AUTHORIZED SECURITY ENGAGEMENTS</text>
+    <path d="M 728 96 L 728 80 L 744 80 M 1112 80 L 1128 80 L 1128 96 M 728 400 L 728 416 L 744 416 M 1112 416 L 1128 416 L 1128 400" fill="none" stroke="#334154" stroke-width="1.3"/>
+    <line x1="756" y1="248" x2="1100" y2="248" stroke="#334154" stroke-width="0.7" opacity="0.55"/>
+    <line x1="928" y1="80" x2="928" y2="416" stroke="#334154" stroke-width="0.7" opacity="0.55"/>
+    <circle cx="928" cy="248" r="165" fill="none" stroke="#263140" stroke-width="1"/>
+    <path d="M 941.9 88.6 L 942.4 83.6 M 955.8 90.4 L 956.7 85.5 M 968.6 96.3 L 970.7 88.6 M 982.7 97.6 L 984.4 93.0 M 995.6 103.0 L 997.7 98.5 M 1019.8 116.9 L 1022.6 112.8 M 1030.8 125.4 L 1034.1 121.6 M 1039.0 137.0 L 1044.7 131.3 M 1050.6 145.2 L 1054.4 141.9 M 1059.1 156.2 L 1063.2 153.4 M 1073.0 180.4 L 1077.5 178.3 M 1078.4 193.3 L 1083.0 191.6 M 1079.7 207.4 L 1087.4 205.3 M 1085.6 220.2 L 1090.5 219.3 M 1087.4 234.1 L 1092.4 233.6 M 1087.4 261.9 L 1092.4 262.4 M 1085.6 275.8 L 1090.5 276.7 M 1079.7 288.6 L 1087.4 290.7 M 1078.4 302.7 L 1083.0 304.4 M 1073.0 315.6 L 1077.5 317.7 M 1059.1 339.8 L 1063.2 342.6 M 1050.6 350.8 L 1054.4 354.1 M 1039.0 359.0 L 1044.7 364.7 M 1030.8 370.6 L 1034.1 374.4 M 1019.8 379.1 L 1022.6 383.2 M 995.6 393.0 L 997.7 397.5 M 982.7 398.4 L 984.4 403.0 M 968.6 399.7 L 970.7 407.4 M 955.8 405.6 L 956.7 410.5 M 941.9 407.4 L 942.4 412.4 M 914.1 407.4 L 913.6 412.4 M 900.2 405.6 L 899.3 410.5 M 887.4 399.7 L 885.3 407.4 M 873.3 398.4 L 871.6 403.0 M 860.4 393.0 L 858.3 397.5 M 836.2 379.1 L 833.4 383.2 M 825.2 370.6 L 821.9 374.4 M 817.0 359.0 L 811.3 364.7 M 805.4 350.8 L 801.6 354.1 M 796.9 339.8 L 792.8 342.6 M 783.0 315.6 L 778.5 317.7 M 777.6 302.7 L 773.0 304.4 M 776.3 288.6 L 768.6 290.7 M 770.4 275.8 L 765.5 276.7 M 768.6 261.9 L 763.6 262.4 M 768.6 234.1 L 763.6 233.6 M 770.4 220.2 L 765.5 219.3 M 776.3 207.4 L 768.6 205.3 M 777.6 193.3 L 773.0 191.6 M 783.0 180.4 L 778.5 178.3 M 796.9 156.2 L 792.8 153.4 M 805.4 145.2 L 801.6 141.9 M 817.0 137.0 L 811.3 131.3 M 825.2 125.4 L 821.9 121.6 M 836.2 116.9 L 833.4 112.8 M 860.4 103.0 L 858.3 98.5 M 873.3 97.6 L 871.6 93.0 M 887.4 96.3 L 885.3 88.6 M 900.2 90.4 L 899.3 85.5 M 914.1 88.6 L 913.6 83.6" stroke="#334154" stroke-width="0.8"/>
+    <path d="M 928.0 96.0 L 928.0 83.0 M 1004.0 116.4 L 1010.5 105.1 M 1059.6 172.0 L 1070.9 165.5 M 1080.0 248.0 L 1093.0 248.0 M 1059.6 324.0 L 1070.9 330.5 M 1004.0 379.6 L 1010.5 390.9 M 928.0 400.0 L 928.0 413.0 M 852.0 379.6 L 845.5 390.9 M 796.4 324.0 L 785.1 330.5 M 776.0 248.0 L 763.0 248.0 M 796.4 172.0 L 785.1 165.5 M 852.0 116.4 L 845.5 105.1" stroke="#6F7F92" stroke-width="1.2"/>
+    <text x="928.0" y="73.5" text-anchor="middle" font-family='"SFMono-Regular", ui-monospace, Menlo, Consolas, "DejaVu Sans Mono", monospace' font-size="9.5" letter-spacing="1" fill="#6F7F92">000°</text>
+    <text x="1106.0" y="251.5" text-anchor="middle" font-family='"SFMono-Regular", ui-monospace, Menlo, Consolas, "DejaVu Sans Mono", monospace' font-size="9.5" letter-spacing="1" fill="#6F7F92">090°</text>
+    <text x="928.0" y="429.5" text-anchor="middle" font-family='"SFMono-Regular", ui-monospace, Menlo, Consolas, "DejaVu Sans Mono", monospace' font-size="9.5" letter-spacing="1" fill="#6F7F92">180°</text>
+    <text x="750.0" y="251.5" text-anchor="middle" font-family='"SFMono-Regular", ui-monospace, Menlo, Consolas, "DejaVu Sans Mono", monospace' font-size="9.5" letter-spacing="1" fill="#6F7F92">270°</text>
+    <g>
+      <animateTransform attributeName="transform" type="rotate" from="0 928 248" to="360 928 248" dur="88s" repeatCount="indefinite"/>
+      <path d="M 957.94 107.15 A 144.00 144.00 0 0 1 1070.60 227.96" fill="none" stroke="#E5A93C" stroke-width="2" opacity="0.75"/>
+      <path d="M 1045.96 330.60 A 144.00 144.00 0 0 1 890.73 387.09" fill="none" stroke="#6F7F92" stroke-width="1.2" opacity="0.6"/>
+      <path d="M 820.99 344.35 A 144.00 144.00 0 0 1 839.34 134.53" fill="none" stroke="#45C4B0" stroke-width="1.6" opacity="0.68"/>
+      <circle cx="957.9" cy="107.1" r="2.8" fill="#E5A93C"/>
+      <circle cx="839.3" cy="134.5" r="2.5" fill="#45C4B0"/>
+    </g>
+    <g>
+      <animateTransform attributeName="transform" type="rotate" from="360 928 248" to="0 928 248" dur="54s" repeatCount="indefinite"/>
+      <circle cx="928" cy="248" r="122" fill="none" stroke="#263140" stroke-width="1" stroke-dasharray="10 6 2 6"/>
+      <path d="M 1006.42 154.54 A 122.00 122.00 0 0 1 1035.72 305.28" fill="none" stroke="#B5BFC9" stroke-width="1.6" opacity="0.65"/>
+      <path d="M 867.00 353.66 A 122.00 122.00 0 0 1 806.46 237.37" fill="none" stroke="#DC5A4E" stroke-width="1.6" opacity="0.78"/>
+    </g>
+    <g>
+      <animateTransform attributeName="transform" type="rotate" from="0 928 248" to="360 928 248" dur="32s" repeatCount="indefinite"/>
+      <circle cx="928" cy="248" r="103" fill="none" stroke="#334154" stroke-width="1" stroke-dasharray="3 9"/>
+    </g>
+    <g>
+      <animateTransform attributeName="transform" type="rotate" from="0 928 248" to="360 928 248" dur="14s" repeatCount="indefinite"/>
+      <path d="M 928.00 248.00 L 841.81 137.68 A 140.00 140.00 0 0 1 928.00 108.00 Z" fill="url(#hero-sweep)" opacity="0.85"/>
+      <line x1="928" y1="248" x2="928" y2="108" stroke="#E5A93C" stroke-width="1.2" opacity="0.8"/>
+    </g>
+    <circle cx="928" cy="248" r="94" fill="url(#hero-aperture)" stroke="#263140" stroke-width="1.4"/>
+    <g clip-path="url(#hero-core-clip)">
+      <path d="M 836 204 H 1020 M 836 226 H 1020 M 836 270 H 1020 M 836 292 H 1020" stroke="#182230" stroke-width="0.7"/>
+      <path d="M 884 156 V 340 M 972 156 V 340" stroke="#182230" stroke-width="0.7"/>
+      <path d="M 832 264 L 870 264 L 884 251 L 908 251 L 922 264 L 1024 264" fill="none" stroke="#45C4B0" stroke-width="1.6" opacity="0.8"/>
+      <path d="M 832 236 L 892 236 L 908 219 L 924 236 L 946 236 L 960 204 L 978 204 L 992 236 L 1024 236" fill="none" stroke="#E5A93C" stroke-width="1.8" opacity="0.92"/>
+      <path d="M 946 236 L 960 204 L 978 204 L 992 236" fill="none" stroke="#DC5A4E" stroke-width="2.2">
+        <animate attributeName="opacity" values="0.45;1;0.45" dur="2.4s" repeatCount="indefinite"/>
+      </path>
+      <circle r="2.6" fill="#45C4B0">
+        <animateMotion dur="5.2s" repeatCount="indefinite" path="M 832 264 L 870 264 L 884 251 L 908 251 L 922 264 L 1024 264"/>
+      </circle>
+      <circle cx="946" cy="236" r="4" fill="none" stroke="#DC5A4E" stroke-width="1.3">
+        <animate attributeName="r" values="4;32;40" dur="3.6s" repeatCount="indefinite"/>
+        <animate attributeName="opacity" values="0.9;0.18;0" dur="3.6s" repeatCount="indefinite"/>
+      </circle>
+      <circle cx="946" cy="236" r="4" fill="none" stroke="#E5A93C" stroke-width="1.1">
+        <animate attributeName="r" values="4;26;36" dur="3.6s" begin="1.8s" repeatCount="indefinite"/>
+        <animate attributeName="opacity" values="0.8;0.15;0" dur="3.6s" begin="1.8s" repeatCount="indefinite"/>
+      </circle>
+      <polygon points="946,230 952,236 946,242 940,236" fill="#06080B" stroke="#DC5A4E" stroke-width="1.8"/>
+      <circle cx="946" cy="236" r="2.2" fill="#E5A93C"/>
+      <text x="928" y="296" text-anchor="middle" font-family='"SFMono-Regular", ui-monospace, Menlo, Consolas, "DejaVu Sans Mono", monospace' font-size="8.8" letter-spacing="1.2" fill="#45C4B0">RINIT · PARSE · SHUTDOWN</text>
+      <text x="898" y="196" font-family='"SFMono-Regular", ui-monospace, Menlo, Consolas, "DejaVu Sans Mono", monospace' font-size="9" letter-spacing="1.2" fill="#DC5A4E">Δ FAULT</text>
+    </g>
+    <text x="738" y="106" font-family='"SFMono-Regular", ui-monospace, Menlo, Consolas, "DejaVu Sans Mono", monospace' font-size="9.2" letter-spacing="1.3" fill="#6F7F92">SYS // TRACE</text>
+    <text x="738" y="120" font-family='"SFMono-Regular", ui-monospace, Menlo, Consolas, "DejaVu Sans Mono", monospace' font-size="9.6" letter-spacing="1" fill="#E5A93C">INVARIANT</text>
+    <text x="1116" y="106" text-anchor="end" font-family='"SFMono-Regular", ui-monospace, Menlo, Consolas, "DejaVu Sans Mono", monospace' font-size="9.2" letter-spacing="1.3" fill="#6F7F92">LAYER 03</text>
+    <text x="1116" y="120" text-anchor="end" font-family='"SFMono-Regular", ui-monospace, Menlo, Consolas, "DejaVu Sans Mono", monospace' font-size="9.6" letter-spacing="1" fill="#45C4B0">AUDITING</text>
+    <text x="738" y="394" font-family='"SFMono-Regular", ui-monospace, Menlo, Consolas, "DejaVu Sans Mono", monospace' font-size="9" letter-spacing="1.2" fill="#6F7F92">FIG 0.1</text>
+    <text x="738" y="407" font-family='"SFMono-Regular", ui-monospace, Menlo, Consolas, "DejaVu Sans Mono", monospace' font-size="9" letter-spacing="1" fill="#8593A4">RETICLE</text>
+    <text x="1116" y="394" text-anchor="end" font-family='"SFMono-Regular", ui-monospace, Menlo, Consolas, "DejaVu Sans Mono", monospace' font-size="9" letter-spacing="1.2" fill="#6F7F92">ROTATION</text>
+    <text x="1116" y="407" text-anchor="end" font-family='"SFMono-Regular", ui-monospace, Menlo, Consolas, "DejaVu Sans Mono", monospace' font-size="9" letter-spacing="1" fill="#8593A4">14S SWEEP</text>
+  </g>
+</svg>
