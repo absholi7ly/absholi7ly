@@ -1,0 +1,108 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 322" width="1200" height="322" role="img" aria-labelledby="t desc">
+  <title id="t">Case 02 — ZeroHuntAI Source Vulnerability Scanner</title>
+  <desc id="desc">AST and taint-flow visualization for ZeroHuntAI, noting honestly that its AI risk scorer is currently a rule-based placeholder awaiting LLM integration.</desc>
+  <defs>
+    <linearGradient id="zha-bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0D1219"/>
+      <stop offset="52%" stop-color="#0B0F15"/>
+      <stop offset="100%" stop-color="#06080B"/>
+    </linearGradient>
+    <radialGradient id="zha-amber-glow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#E5A93C" stop-opacity="0.22"/>
+      <stop offset="55%" stop-color="#E5A93C" stop-opacity="0.06"/>
+      <stop offset="100%" stop-color="#E5A93C" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="zha-teal-glow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#45C4B0" stop-opacity="0.22"/>
+      <stop offset="60%" stop-color="#45C4B0" stop-opacity="0.05"/>
+      <stop offset="100%" stop-color="#45C4B0" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="zha-red-glow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#DC5A4E" stop-opacity="0.28"/>
+      <stop offset="60%" stop-color="#DC5A4E" stop-opacity="0.06"/>
+      <stop offset="100%" stop-color="#DC5A4E" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="zha-amber-line" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#E5A93C" stop-opacity="0"/>
+      <stop offset="50%" stop-color="#E5A93C" stop-opacity="1"/>
+      <stop offset="100%" stop-color="#E5A93C" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="zha-teal-line" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#45C4B0" stop-opacity="0"/>
+      <stop offset="50%" stop-color="#45C4B0" stop-opacity="1"/>
+      <stop offset="100%" stop-color="#45C4B0" stop-opacity="0"/>
+    </linearGradient>
+    <pattern id="zha-grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#18212D" stroke-width="0.6" opacity="0.55"/>
+      <path d="M 38 0 L 42 0 M 0 38 L 0 42" fill="none" stroke="#283546" stroke-width="0.8" opacity="0.7"/>
+    </pattern>
+    <clipPath id="zha-clip">
+      <rect x="1" y="1" width="1198" height="320" rx="12"/>
+    </clipPath>
+  </defs>
+  <rect x="0.75" y="0.75" width="1198.5" height="320.5" rx="12" fill="url(#zha-bg)" stroke="#263140" stroke-width="1.2"/>
+  <g clip-path="url(#zha-clip)">
+    <rect x="0" y="0" width="1200" height="322" fill="url(#zha-grid)" opacity="0.35"/>
+    <rect x="14" y="14" width="1172" height="294" rx="8" fill="none" stroke="#1C2532" stroke-width="0.8" opacity="0.7"/>
+    <path d="M 14 28 L 14 14 L 28 14" fill="none" stroke="#E5A93C" stroke-width="1.4" opacity="0.78"/>
+    <path d="M 1172 14 L 1186 14 L 1186 28" fill="none" stroke="#E5A93C" stroke-width="1.4" opacity="0.78"/>
+    <path d="M 14 294 L 14 308 L 28 308" fill="none" stroke="#E5A93C" stroke-width="1.4" opacity="0.78"/>
+    <path d="M 1172 308 L 1186 308 L 1186 294" fill="none" stroke="#E5A93C" stroke-width="1.4" opacity="0.78"/>
+    <path d="M 60 14 L 60 21 M 60 308 L 60 301 M 80 14 L 80 17.5 M 80 308 L 80 304.5 M 100 14 L 100 17.5 M 100 308 L 100 304.5 M 120 14 L 120 17.5 M 120 308 L 120 304.5 M 140 14 L 140 17.5 M 140 308 L 140 304.5 M 160 14 L 160 21 M 160 308 L 160 301 M 180 14 L 180 17.5 M 180 308 L 180 304.5 M 200 14 L 200 17.5 M 200 308 L 200 304.5 M 220 14 L 220 17.5 M 220 308 L 220 304.5 M 240 14 L 240 17.5 M 240 308 L 240 304.5 M 260 14 L 260 21 M 260 308 L 260 301 M 280 14 L 280 17.5 M 280 308 L 280 304.5 M 300 14 L 300 17.5 M 300 308 L 300 304.5 M 320 14 L 320 17.5 M 320 308 L 320 304.5 M 340 14 L 340 17.5 M 340 308 L 340 304.5 M 360 14 L 360 21 M 360 308 L 360 301 M 380 14 L 380 17.5 M 380 308 L 380 304.5 M 400 14 L 400 17.5 M 400 308 L 400 304.5 M 420 14 L 420 17.5 M 420 308 L 420 304.5 M 440 14 L 440 17.5 M 440 308 L 440 304.5 M 460 14 L 460 21 M 460 308 L 460 301 M 480 14 L 480 17.5 M 480 308 L 480 304.5 M 500 14 L 500 17.5 M 500 308 L 500 304.5 M 520 14 L 520 17.5 M 520 308 L 520 304.5 M 540 14 L 540 17.5 M 540 308 L 540 304.5 M 560 14 L 560 21 M 560 308 L 560 301 M 580 14 L 580 17.5 M 580 308 L 580 304.5 M 600 14 L 600 17.5 M 600 308 L 600 304.5 M 620 14 L 620 17.5 M 620 308 L 620 304.5 M 640 14 L 640 17.5 M 640 308 L 640 304.5 M 660 14 L 660 21 M 660 308 L 660 301 M 680 14 L 680 17.5 M 680 308 L 680 304.5 M 700 14 L 700 17.5 M 700 308 L 700 304.5 M 720 14 L 720 17.5 M 720 308 L 720 304.5 M 740 14 L 740 17.5 M 740 308 L 740 304.5 M 760 14 L 760 21 M 760 308 L 760 301 M 780 14 L 780 17.5 M 780 308 L 780 304.5 M 800 14 L 800 17.5 M 800 308 L 800 304.5 M 820 14 L 820 17.5 M 820 308 L 820 304.5 M 840 14 L 840 17.5 M 840 308 L 840 304.5 M 860 14 L 860 21 M 860 308 L 860 301 M 880 14 L 880 17.5 M 880 308 L 880 304.5 M 900 14 L 900 17.5 M 900 308 L 900 304.5 M 920 14 L 920 17.5 M 920 308 L 920 304.5 M 940 14 L 940 17.5 M 940 308 L 940 304.5 M 960 14 L 960 21 M 960 308 L 960 301 M 980 14 L 980 17.5 M 980 308 L 980 304.5 M 1000 14 L 1000 17.5 M 1000 308 L 1000 304.5 M 1020 14 L 1020 17.5 M 1020 308 L 1020 304.5 M 1040 14 L 1040 17.5 M 1040 308 L 1040 304.5 M 1060 14 L 1060 21 M 1060 308 L 1060 301 M 1080 14 L 1080 17.5 M 1080 308 L 1080 304.5 M 1100 14 L 1100 17.5 M 1100 308 L 1100 304.5 M 1120 14 L 1120 17.5 M 1120 308 L 1120 304.5 M 1140 14 L 1140 17.5 M 1140 308 L 1140 304.5" stroke="#334154" stroke-width="0.8" opacity="0.85"/>
+  </g>
+  <g clip-path="url(#zha-clip)">
+    <ellipse cx="940" cy="175" rx="200" ry="125" fill="url(#zha-amber-glow)" opacity="0.28"/>
+    <text x="52" y="44" font-family='"SFMono-Regular", ui-monospace, Menlo, Consolas, "DejaVu Sans Mono", monospace' font-size="10.4" letter-spacing="2" fill="#E5A93C">CASE 02  //  STATIC &amp; MULTI-MODULE SOURCE SECURITY SCANNER</text>
+    <rect x="950.0" y="28.0" width="198.0" height="22" rx="4" fill="#3A2D16" stroke="#E5A93C" stroke-opacity="0.45" stroke-width="0.9"/>
+    <text x="1049.0" y="42.5" text-anchor="middle" font-family='"SFMono-Regular", ui-monospace, Menlo, Consolas, "DejaVu Sans Mono", monospace' font-size="10.2" letter-spacing="1.2" fill="#E5A93C">ACTIVE PROTOTYPE · PYTHON</text>
+    <line x1="52" y1="60" x2="1148" y2="60" stroke="#1F2937" stroke-width="0.9"/>
+    <text x="52" y="102" font-family='"Segoe UI", "Helvetica Neue", -apple-system, BlinkMacSystemFont, "DejaVu Sans", Arial, sans-serif' font-size="30" font-weight="700" letter-spacing="1" fill="#EFEBE2">ZeroHuntAI</text>
+    <text x="52" y="128" font-family='"SFMono-Regular", ui-monospace, Menlo, Consolas, "DejaVu Sans Mono", monospace' font-size="11.2" letter-spacing="0.9" fill="#45C4B0">AST PARSING · YAML RULES · DATAFLOW · FLASK / CLI</text>
+    <text x="52" y="160" font-family='"Segoe UI", "Helvetica Neue", -apple-system, BlinkMacSystemFont, "DejaVu Sans", Arial, sans-serif' font-size="13.2" fill="#B5BFC9">Modular scanner ingesting local directories or GitHub</text>
+    <text x="52" y="180" font-family='"Segoe UI", "Helvetica Neue", -apple-system, BlinkMacSystemFont, "DejaVu Sans", Arial, sans-serif' font-size="13.2" fill="#B5BFC9">URLs to trace risky sinks, secrets, and data paths with</text>
+    <text x="52" y="200" font-family='"Segoe UI", "Helvetica Neue", -apple-system, BlinkMacSystemFont, "DejaVu Sans", Arial, sans-serif' font-size="13.2" fill="#B5BFC9">interactive HTML call-graph and JSON report output.</text>
+    <rect x="52" y="224" width="402" height="66" rx="6" fill="#10161F" stroke="#E5A93C" stroke-opacity="0.45" stroke-width="0.9"/>
+    <text x="68" y="246" font-family='"SFMono-Regular", ui-monospace, Menlo, Consolas, "DejaVu Sans Mono", monospace' font-size="9.6" font-weight="700" letter-spacing="1" fill="#E5A93C">IMPLEMENTATION NOTE</text>
+    <text x="68" y="264" font-family='"Segoe UI", "Helvetica Neue", -apple-system, BlinkMacSystemFont, "DejaVu Sans", Arial, sans-serif' font-size="11.4" fill="#8593A4">Core scanner, AST, YAML rules &amp; reporting are implemented.</text>
+    <text x="68" y="280" font-family='"Segoe UI", "Helvetica Neue", -apple-system, BlinkMacSystemFont, "DejaVu Sans", Arial, sans-serif' font-size="11.4" fill="#6F7F92">*ai_model.py uses a rule-based placeholder awaiting LLM wiring.</text>
+    <rect x="478" y="76" width="670" height="218" rx="8" fill="#080C12" stroke="#263140" stroke-width="1"/>
+    <text x="496" y="96" font-family='"SFMono-Regular", ui-monospace, Menlo, Consolas, "DejaVu Sans Mono", monospace' font-size="9.6" letter-spacing="1.6" fill="#6F7F92">FIG 2.1 — SOURCE-TO-SINK TAINT PROPAGATION GRAPH</text>
+    <line x1="496" y1="104" x2="1130" y2="104" stroke="#161E29" stroke-width="0.8"/>
+    <line x1="556" y1="152" x2="680" y2="134" stroke="#45C4B0" stroke-width="1.4" opacity="0.72"/>
+    <line x1="556" y1="152" x2="680" y2="212" stroke="#E5A93C" stroke-width="1.4" opacity="0.72"/>
+    <line x1="680" y1="134" x2="824" y2="156" stroke="#B5BFC9" stroke-width="1.4" opacity="0.72"/>
+    <line x1="680" y1="212" x2="824" y2="156" stroke="#E5A93C" stroke-width="1.4" opacity="0.72"/>
+    <line x1="680" y1="212" x2="824" y2="240" stroke="#6F7F92" stroke-width="1.4" opacity="0.72" stroke-dasharray="4 4"/>
+    <line x1="824" y1="156" x2="966" y2="156" stroke="#DC5A4E" stroke-width="1.4" opacity="0.72"/>
+    <line x1="824" y1="156" x2="966" y2="240" stroke="#E5A93C" stroke-width="1.4" opacity="0.72"/>
+    <line x1="824" y1="240" x2="966" y2="240" stroke="#6F7F92" stroke-width="1.4" opacity="0.72" stroke-dasharray="4 4"/>
+    <line x1="966" y1="156" x2="1088" y2="196" stroke="#DC5A4E" stroke-width="1.4" opacity="0.72"/>
+    <line x1="966" y1="240" x2="1088" y2="196" stroke="#45C4B0" stroke-width="1.4" opacity="0.72"/>
+    <circle r="4" fill="#DC5A4E"><animateMotion dur="4.4s" repeatCount="indefinite" path="M 556 152 L 680 134 L 824 156 L 966 156 L 1088 196"/></circle>
+    <circle r="3.2" fill="#E5A93C"><animateMotion dur="5.6s" begin="1.1s" repeatCount="indefinite" path="M 556 152 L 680 212 L 824 156 L 966 240 L 1088 196"/></circle>
+    <circle cx="556" cy="152" r="25" fill="#0B0F15" stroke="#45C4B0" stroke-width="1.4"/>
+    <text x="556" y="155.2" text-anchor="middle" font-family='"SFMono-Regular", ui-monospace, Menlo, Consolas, "DejaVu Sans Mono", monospace' font-size="8.4" font-weight="700" fill="#45C4B0">SOURCE</text>
+    <text x="556" y="191" text-anchor="middle" font-family='"SFMono-Regular", ui-monospace, Menlo, Consolas, "DejaVu Sans Mono", monospace' font-size="9" fill="#8593A4">input()</text>
+    <circle cx="680" cy="134" r="22" fill="#0B0F15" stroke="#B5BFC9" stroke-width="1.4"/>
+    <text x="680" y="137.2" text-anchor="middle" font-family='"SFMono-Regular", ui-monospace, Menlo, Consolas, "DejaVu Sans Mono", monospace' font-size="9.0" font-weight="700" fill="#B5BFC9">AST</text>
+    <text x="680" y="170" text-anchor="middle" font-family='"SFMono-Regular", ui-monospace, Menlo, Consolas, "DejaVu Sans Mono", monospace' font-size="9" fill="#8593A4">parse()</text>
+    <circle cx="680" cy="212" r="22" fill="#0B0F15" stroke="#E5A93C" stroke-width="1.4"/>
+    <text x="680" y="215.2" text-anchor="middle" font-family='"SFMono-Regular", ui-monospace, Menlo, Consolas, "DejaVu Sans Mono", monospace' font-size="9.0" font-weight="700" fill="#E5A93C">RULE</text>
+    <text x="680" y="248" text-anchor="middle" font-family='"SFMono-Regular", ui-monospace, Menlo, Consolas, "DejaVu Sans Mono", monospace' font-size="9" fill="#8593A4">yaml match</text>
+    <circle cx="824" cy="156" r="22" fill="#0B0F15" stroke="#E5A93C" stroke-width="1.4"/>
+    <text x="824" y="159.2" text-anchor="middle" font-family='"SFMono-Regular", ui-monospace, Menlo, Consolas, "DejaVu Sans Mono", monospace' font-size="9.0" font-weight="700" fill="#E5A93C">FLOW</text>
+    <text x="824" y="192" text-anchor="middle" font-family='"SFMono-Regular", ui-monospace, Menlo, Consolas, "DejaVu Sans Mono", monospace' font-size="9" fill="#8593A4">taint prop</text>
+    <circle cx="824" cy="240" r="22" fill="#0B0F15" stroke="#6F7F92" stroke-width="1.4"/>
+    <text x="824" y="243.2" text-anchor="middle" font-family='"SFMono-Regular", ui-monospace, Menlo, Consolas, "DejaVu Sans Mono", monospace' font-size="9.0" font-weight="700" fill="#6F7F92">DEPS</text>
+    <text x="824" y="276" text-anchor="middle" font-family='"SFMono-Regular", ui-monospace, Menlo, Consolas, "DejaVu Sans Mono", monospace' font-size="9" fill="#8593A4">config/env</text>
+    <circle cx="966" cy="156" r="22" fill="#0B0F15" stroke="#DC5A4E" stroke-width="1.4"/>
+    <text x="966" y="159.2" text-anchor="middle" font-family='"SFMono-Regular", ui-monospace, Menlo, Consolas, "DejaVu Sans Mono", monospace' font-size="9.0" font-weight="700" fill="#DC5A4E">SINK</text>
+    <text x="966" y="192" text-anchor="middle" font-family='"SFMono-Regular", ui-monospace, Menlo, Consolas, "DejaVu Sans Mono", monospace' font-size="9" fill="#8593A4">exec / sql</text>
+    <circle cx="966" cy="240" r="22" fill="#0B0F15" stroke="#E5A93C" stroke-width="1.4"/>
+    <text x="966" y="243.2" text-anchor="middle" font-family='"SFMono-Regular", ui-monospace, Menlo, Consolas, "DejaVu Sans Mono", monospace' font-size="9.0" font-weight="700" fill="#E5A93C">SCORE</text>
+    <text x="966" y="276" text-anchor="middle" font-family='"SFMono-Regular", ui-monospace, Menlo, Consolas, "DejaVu Sans Mono", monospace' font-size="9" fill="#8593A4">heuristic*</text>
+    <circle cx="1088" cy="196" r="23" fill="#0B0F15" stroke="#45C4B0" stroke-width="1.4"/>
+    <text x="1088" y="199.2" text-anchor="middle" font-family='"SFMono-Regular", ui-monospace, Menlo, Consolas, "DejaVu Sans Mono", monospace' font-size="9.0" font-weight="700" fill="#45C4B0">OUT</text>
+    <text x="1088" y="233" text-anchor="middle" font-family='"SFMono-Regular", ui-monospace, Menlo, Consolas, "DejaVu Sans Mono", monospace' font-size="9" fill="#8593A4">html/json</text>
+  </g>
+</svg>
