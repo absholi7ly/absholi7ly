@@ -1,6 +1,10 @@
-<p align="center">
-  <img src="../assets/header-services.svg" width="100%" alt="03 Engagements & Services — Authorized Capabilities" />
-</p>
+# ◈ Engagements & Services — Authorized Capabilities
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../assets/signal-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="../assets/signal-light.svg" />
+  <img alt="" src="../assets/signal-light.svg" width="100%" />
+</picture>
 
 <p align="center">
   <a href="../README.md">← Return to Observatory</a>

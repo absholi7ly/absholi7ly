@@ -1,6 +1,10 @@
-<p align="center">
-  <img src="../assets/header-protocol.svg" width="100%" alt="01 Research Methodology — Protocol & Attribution" />
-</p>
+# ◈ Research Methodology — Protocol & Attribution
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../assets/signal-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="../assets/signal-light.svg" />
+  <img alt="" src="../assets/signal-light.svg" width="100%" />
+</picture>
 
 <p align="center">
   <a href="../README.md">← Return to Observatory</a>
@@ -14,9 +18,11 @@
 
 ### The Five-Stage Investigation Model
 
-<p align="center">
-  <img src="../assets/board-01-identity.svg" width="100%" alt="FAULT//LINE Observatory including the five-stage vulnerability research pipeline" />
-</p>
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../assets/workflow-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="../assets/workflow-light.svg" />
+  <img alt="Five-stage vulnerability research pipeline: Surface, Isolate, Dissect, Verify, Engineer" src="../assets/workflow-light.svg" width="100%" />
+</picture>
 
 1. **01 · SURFACE — Target Mapping**
    Enumerate externally reachable entrypoints, runtime SAPIs, HTTP/TLS handlers, parser boundaries, uploaded file paths, and configuration knobs before forming assumptions.

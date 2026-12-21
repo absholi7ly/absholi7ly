@@ -1,4 +1,4 @@
-name: Update Recent Repositories Ledger
+name: Update Latest Repositories Table
 
 on:
   schedule:
@@ -9,7 +9,7 @@ permissions:
   contents: write
 
 jobs:
-  refresh-ledger:
+  refresh-recent:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
@@ -20,7 +20,7 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Refresh latest repositories SVG ledger
+      - name: Refresh latest repositories table in README
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: python3 scripts/update_recent.py
@@ -30,7 +30,7 @@ jobs:
           if [ -n "$(git status --porcelain)" ]; then
             git config user.name "github-actions[bot]"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-            git add data/recent_repos.json assets/recent-ledger.svg README.md
-            git commit -m "chore: refresh latest repositories ledger"
+            git add data/recent_repos.json README.md
+            git commit -m "chore: refresh latest repositories table"
             git push
           fi

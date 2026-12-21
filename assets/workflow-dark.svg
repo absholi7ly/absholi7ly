@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 108" width="1200" height="108" role="img" aria-labelledby="t desc">
+  <title id="t">Research Pipeline — Surface to Engineer</title>
+  <desc id="desc">Five-stage vulnerability research workflow: Surface, Isolate, Dissect, Verify, Engineer.</desc>
+  <defs>
+    <linearGradient id="wf-dark-bus" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#53B8AA"/>
+      <stop offset="50%" stop-color="#DC9F56"/>
+      <stop offset="100%" stop-color="#53B8AA"/>
+    </linearGradient>
+  </defs>
+  <rect x="0.8" y="0.8" width="1198.4" height="106.4" rx="10" fill="#151B24" stroke="#303D4F" stroke-width="1"/>
+  <line x1="120" y1="40" x2="1080" y2="40" stroke="#283344" stroke-width="2.5"/>
+  <line x1="120" y1="40" x2="1080" y2="40" stroke="url(#wf-dark-bus)" stroke-width="1.4" stroke-dasharray="6 6" opacity="0.7"/>
+  <circle cx="120" cy="40" r="4.5" fill="#DC9F56">
+    <animateMotion dur="7s" repeatCount="indefinite" path="M 0 0 L 960 0"/>
+  </circle>
+  <circle cx="120" cy="40" r="18" fill="#202A38" stroke="#53B8AA" stroke-width="1.8"/>
+  <circle cx="120" cy="40" r="18" fill="none" stroke="#53B8AA" stroke-width="1.2" opacity="0">
+    <animate attributeName="r" values="18;28" dur="7s" begin="0.0s" repeatCount="indefinite"/>
+    <animate attributeName="opacity" values="0;0.7;0;0" keyTimes="0;0.05;0.2;1" dur="7s" begin="0.0s" repeatCount="indefinite"/>
+  </circle>
+  <text x="120" y="44.2" text-anchor="middle" font-family='"SFMono-Regular", ui-monospace, Menlo, Consolas, "DejaVu Sans Mono", monospace' font-size="11.2" font-weight="700" fill="#53B8AA">01</text>
+  <text x="120" y="77" text-anchor="middle" font-family='"SFMono-Regular", ui-monospace, Menlo, Consolas, "DejaVu Sans Mono", monospace' font-size="12" font-weight="700" letter-spacing="1.6" fill="#E6ECF2">SURFACE</text>
+  <text x="120" y="94" text-anchor="middle" font-family='"Segoe UI", "Helvetica Neue", -apple-system, BlinkMacSystemFont, "DejaVu Sans", Arial, sans-serif' font-size="11.6" fill="#8798AC">Entrypoints &amp; scope</text>
+  <path d="M 236.0 35.5 L 244.0 40 L 236.0 44.5" fill="none" stroke="#8798AC" stroke-width="1.4"/>
+  <circle cx="360" cy="40" r="18" fill="#202A38" stroke="#A3B1C2" stroke-width="1.8"/>
+  <circle cx="360" cy="40" r="18" fill="none" stroke="#A3B1C2" stroke-width="1.2" opacity="0">
+    <animate attributeName="r" values="18;28" dur="7s" begin="1.4s" repeatCount="indefinite"/>
+    <animate attributeName="opacity" values="0;0.7;0;0" keyTimes="0;0.05;0.2;1" dur="7s" begin="1.4s" repeatCount="indefinite"/>
+  </circle>
+  <text x="360" y="44.2" text-anchor="middle" font-family='"SFMono-Regular", ui-monospace, Menlo, Consolas, "DejaVu Sans Mono", monospace' font-size="11.2" font-weight="700" fill="#A3B1C2">02</text>
+  <text x="360" y="77" text-anchor="middle" font-family='"SFMono-Regular", ui-monospace, Menlo, Consolas, "DejaVu Sans Mono", monospace' font-size="12" font-weight="700" letter-spacing="1.6" fill="#E6ECF2">ISOLATE</text>
+  <text x="360" y="94" text-anchor="middle" font-family='"Segoe UI", "Helvetica Neue", -apple-system, BlinkMacSystemFont, "DejaVu Sans", Arial, sans-serif' font-size="11.6" fill="#8798AC">Source &amp; patch diff</text>
+  <path d="M 476.0 35.5 L 484.0 40 L 476.0 44.5" fill="none" stroke="#8798AC" stroke-width="1.4"/>
+  <circle cx="600" cy="40" r="18" fill="#202A38" stroke="#E06D75" stroke-width="1.8"/>
+  <circle cx="600" cy="40" r="18" fill="none" stroke="#E06D75" stroke-width="1.2" opacity="0">
+    <animate attributeName="r" values="18;28" dur="7s" begin="2.8s" repeatCount="indefinite"/>
+    <animate attributeName="opacity" values="0;0.7;0;0" keyTimes="0;0.05;0.2;1" dur="7s" begin="2.8s" repeatCount="indefinite"/>
+  </circle>
+  <text x="600" y="44.2" text-anchor="middle" font-family='"SFMono-Regular", ui-monospace, Menlo, Consolas, "DejaVu Sans Mono", monospace' font-size="11.2" font-weight="700" fill="#E06D75">03</text>
+  <text x="600" y="77" text-anchor="middle" font-family='"SFMono-Regular", ui-monospace, Menlo, Consolas, "DejaVu Sans Mono", monospace' font-size="12" font-weight="700" letter-spacing="1.6" fill="#E6ECF2">DISSECT</text>
+  <text x="600" y="94" text-anchor="middle" font-family='"Segoe UI", "Helvetica Neue", -apple-system, BlinkMacSystemFont, "DejaVu Sans", Arial, sans-serif' font-size="11.6" fill="#8798AC">Broken invariant</text>
+  <path d="M 716.0 35.5 L 724.0 40 L 716.0 44.5" fill="none" stroke="#8798AC" stroke-width="1.4"/>
+  <circle cx="840" cy="40" r="18" fill="#202A38" stroke="#DC9F56" stroke-width="1.8"/>
+  <circle cx="840" cy="40" r="18" fill="none" stroke="#DC9F56" stroke-width="1.2" opacity="0">
+    <animate attributeName="r" values="18;28" dur="7s" begin="4.2s" repeatCount="indefinite"/>
+    <animate attributeName="opacity" values="0;0.7;0;0" keyTimes="0;0.05;0.2;1" dur="7s" begin="4.2s" repeatCount="indefinite"/>
+  </circle>
+  <text x="840" y="44.2" text-anchor="middle" font-family='"SFMono-Regular", ui-monospace, Menlo, Consolas, "DejaVu Sans Mono", monospace' font-size="11.2" font-weight="700" fill="#DC9F56">04</text>
+  <text x="840" y="77" text-anchor="middle" font-family='"SFMono-Regular", ui-monospace, Menlo, Consolas, "DejaVu Sans Mono", monospace' font-size="12" font-weight="700" letter-spacing="1.6" fill="#E6ECF2">VERIFY</text>
+  <text x="840" y="94" text-anchor="middle" font-family='"Segoe UI", "Helvetica Neue", -apple-system, BlinkMacSystemFont, "DejaVu Sans", Arial, sans-serif' font-size="11.6" fill="#8798AC">Isolated lab PoC</text>
+  <path d="M 956.0 35.5 L 964.0 40 L 956.0 44.5" fill="none" stroke="#8798AC" stroke-width="1.4"/>
+  <circle cx="1080" cy="40" r="18" fill="#202A38" stroke="#53B8AA" stroke-width="1.8"/>
+  <circle cx="1080" cy="40" r="18" fill="none" stroke="#53B8AA" stroke-width="1.2" opacity="0">
+    <animate attributeName="r" values="18;28" dur="7s" begin="5.6s" repeatCount="indefinite"/>
+    <animate attributeName="opacity" values="0;0.7;0;0" keyTimes="0;0.05;0.2;1" dur="7s" begin="5.6s" repeatCount="indefinite"/>
+  </circle>
+  <text x="1080" y="44.2" text-anchor="middle" font-family='"SFMono-Regular", ui-monospace, Menlo, Consolas, "DejaVu Sans Mono", monospace' font-size="11.2" font-weight="700" fill="#53B8AA">05</text>
+  <text x="1080" y="77" text-anchor="middle" font-family='"SFMono-Regular", ui-monospace, Menlo, Consolas, "DejaVu Sans Mono", monospace' font-size="12" font-weight="700" letter-spacing="1.6" fill="#E6ECF2">ENGINEER</text>
+  <text x="1080" y="94" text-anchor="middle" font-family='"Segoe UI", "Helvetica Neue", -apple-system, BlinkMacSystemFont, "DejaVu Sans", Arial, sans-serif' font-size="11.6" fill="#8798AC">Scanner &amp; mitigation</text>
+</svg>
