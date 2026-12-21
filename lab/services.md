@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="../assets/section-services.svg" width="100%" alt="03 Engagements & Services — Authorized Capabilities" />
+  <img src="../assets/header-services.svg" width="100%" alt="03 Engagements & Services — Authorized Capabilities" />
 </p>
 
 <p align="center">

@@ -1,58 +1,69 @@
 #!/usr/bin/env python3
 """
-Generate custom SVG plates, animated technical diagrams, navigation keys,
-and channel badges for the absholi7ly GitHub Profile ("FAULT//LINE").
+Generate warm archival-edition unified SVG boards for the absholi7ly GitHub
+Profile ("FAULT//LINE — LIGHT EDITION").
+
+Design philosophy:
+  - Restful warm alabaster/stone drafting paper (zero harsh black, zero glare)
+  - Burnished copper (#A65224), deep botanical sage-teal (#1A6E63), and muted
+    oxide crimson (#A53835) accents
+  - Seamless, hairline-joined multi-band boards so elements sit flush together
+    with minimal whitespace
+  - Pure SVG + SMIL animations only (no <script>, no <foreignObject>, no
+    external URLs or webfonts)
 
 Pure Python standard library — zero external dependencies.
-All generated SVGs rely strictly on GitHub-safe SVG 1.1/2.0 features + SMIL
-animations (<animate>, <animateTransform>, <animateMotion>). No <script>,
-no <foreignObject>, no external font/image URLs.
 """
 
 from __future__ import annotations
 
+import json
 import math
-import os
 from pathlib import Path
-from typing import List, Tuple
+from typing import Any, Dict, List, Tuple
 from xml.sax.saxutils import escape
 
 ROOT = Path(__file__).resolve().parent.parent
 ASSETS = ROOT / "assets"
 LINKS_DIR = ASSETS / "links"
+DATA_DIR = ROOT / "data"
 
 # ---------------------------------------------------------------------------
-# Design Tokens — FAULT//LINE Optical Research Observatory
+# Warm Archival Laboratory Palette (High Comfort, WCAG AA/AAA Verified)
 # ---------------------------------------------------------------------------
-BG_DEEP = "#06080B"
-BG_PLATE = "#0B0F15"
-BG_PANEL = "#10161F"
-BG_PANEL_ALT = "#0D121A"
-BORDER_OUTER = "#263140"
-BORDER_INNER = "#1C2532"
-RULE = "#1F2937"
-RULE_SOFT = "#161E29"
+BG_CANVAS = "#EFECE4"        # Warm oat-linen drafting canvas
+BG_CARD = "#F7F4EE"          # Soft cream lifted surface
+BG_INSET = "#E7E2D7"         # Subtle sandstone blueprint recess
+BG_HEADER = "#EAE5DA"        # Quiet warm header band tint
 
-INK_PRIMARY = "#EFEBE2"      # Warm bone-white (16.5:1 on BG_PLATE)
-INK_SECONDARY = "#B5BFC9"    # High-legibility silver-bone
-INK_MUTED = "#8593A4"        # Secondary readable metadata (~5.9:1 on BG_PLATE)
-INK_LABEL = "#6F7F92"        # Subtle axis/metadata text (~4.6:1 on BG_PLATE)
-INK_DECOR = "#334154"        # Decorative grid ticks / hairlines only
+BORDER_OUTER = "#C9C0B0"     # Warm travertine frame border
+BORDER_INNER = "#D7D0C2"     # Etched hairline panel divider
+RULE = "#DAD3C5"             # Delicate drafting rule
+RULE_SOFT = "#E3DDD0"        # Subtle blueprint grid lines
 
-AMBER = "#E5A93C"            # Primary precision accent (9.1:1 on BG_PLATE)
-AMBER_SOFT = "#B88428"
-AMBER_DIM = "#3A2D16"
-TEAL = "#45C4B0"             # Defensive / verified / active signal (8.9:1)
-TEAL_DIM = "#143531"
-CRIMSON = "#DC5A4E"          # Fault-boundary / broken invariant marker (5.0:1)
-CRIMSON_DIM = "#3B1B19"
+INK_PRIMARY = "#1E2630"      # Deep soft slate-ink (~12.8:1 on BG_CARD)
+INK_SECONDARY = "#43505E"    # Calm pewter slate (~7.2:1 on BG_CARD)
+INK_MUTED = "#5D6B78"        # Secondary readable copy (~4.9:1 on BG_CARD)
+INK_DECOR = "#B8B0A0"        # Decorative ticks / hairlines only
+
+COPPER = "#A65224"           # Primary precision accent (~5.1:1 on BG_CARD)
+COPPER_WASH = "#F1E3D4"      # Soft copper tint fill
+COPPER_SOFT = "#C97D4F"      # Gentle secondary stroke
+
+TEAL = "#1A6E63"             # Defensive / verified / active (~5.6:1 on BG_CARD)
+TEAL_WASH = "#DAEAE5"        # Soft sage-teal tint fill
+
+RUST = "#A53835"             # Fault / risk boundary (~5.5:1 on BG_CARD)
+RUST_WASH = "#F2DDD9"        # Soft oxide wash fill
+
+SLATE_WASH = "#E5E7E6"       # Neutral chip wash
 
 FONT_SANS = '"Segoe UI", "Helvetica Neue", -apple-system, BlinkMacSystemFont, "DejaVu Sans", Arial, sans-serif'
 FONT_MONO = '"SFMono-Regular", ui-monospace, Menlo, Consolas, "DejaVu Sans Mono", monospace'
 
 
 # ---------------------------------------------------------------------------
-# Shared SVG Helpers
+# Helpers
 # ---------------------------------------------------------------------------
 def esc(text: str) -> str:
     return escape(text, {'"': "&quot;"})
@@ -65,9 +76,8 @@ def svg_wrap(
     desc: str,
     defs: str,
     body: str,
-    role: str = "img",
 ) -> str:
-    return f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {width} {height}" width="{width}" height="{height}" role="{role}" aria-labelledby="t desc">
+    return f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {width} {height}" width="{width}" height="{height}" role="img" aria-labelledby="t desc">
   <title id="t">{esc(title)}</title>
   <desc id="desc">{esc(desc)}</desc>
   <defs>
@@ -78,95 +88,73 @@ def svg_wrap(
 '''
 
 
-def common_defs(uid: str, width: int, height: int) -> str:
-    return f'''    <linearGradient id="{uid}-bg" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#0D1219"/>
-      <stop offset="52%" stop-color="{BG_PLATE}"/>
-      <stop offset="100%" stop-color="{BG_DEEP}"/>
+def base_defs(uid: str, w: int, h: int) -> str:
+    return f'''    <linearGradient id="{uid}-paper" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#F5F2EB"/>
+      <stop offset="55%" stop-color="{BG_CANVAS}"/>
+      <stop offset="100%" stop-color="#EAE5DA"/>
     </linearGradient>
-    <radialGradient id="{uid}-amber-glow" cx="50%" cy="50%" r="50%">
-      <stop offset="0%" stop-color="{AMBER}" stop-opacity="0.22"/>
-      <stop offset="55%" stop-color="{AMBER}" stop-opacity="0.06"/>
-      <stop offset="100%" stop-color="{AMBER}" stop-opacity="0"/>
+    <radialGradient id="{uid}-copper-halo" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="{COPPER}" stop-opacity="0.11"/>
+      <stop offset="65%" stop-color="{COPPER}" stop-opacity="0.03"/>
+      <stop offset="100%" stop-color="{COPPER}" stop-opacity="0"/>
     </radialGradient>
-    <radialGradient id="{uid}-teal-glow" cx="50%" cy="50%" r="50%">
-      <stop offset="0%" stop-color="{TEAL}" stop-opacity="0.22"/>
-      <stop offset="60%" stop-color="{TEAL}" stop-opacity="0.05"/>
+    <radialGradient id="{uid}-teal-halo" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="{TEAL}" stop-opacity="0.10"/>
+      <stop offset="65%" stop-color="{TEAL}" stop-opacity="0.02"/>
       <stop offset="100%" stop-color="{TEAL}" stop-opacity="0"/>
     </radialGradient>
-    <radialGradient id="{uid}-red-glow" cx="50%" cy="50%" r="50%">
-      <stop offset="0%" stop-color="{CRIMSON}" stop-opacity="0.28"/>
-      <stop offset="60%" stop-color="{CRIMSON}" stop-opacity="0.06"/>
-      <stop offset="100%" stop-color="{CRIMSON}" stop-opacity="0"/>
-    </radialGradient>
-    <linearGradient id="{uid}-amber-line" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0%" stop-color="{AMBER}" stop-opacity="0"/>
-      <stop offset="50%" stop-color="{AMBER}" stop-opacity="1"/>
-      <stop offset="100%" stop-color="{AMBER}" stop-opacity="0"/>
+    <linearGradient id="{uid}-copper-beam" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="{COPPER}" stop-opacity="0"/>
+      <stop offset="50%" stop-color="{COPPER}" stop-opacity="0.9"/>
+      <stop offset="100%" stop-color="{COPPER}" stop-opacity="0"/>
     </linearGradient>
-    <linearGradient id="{uid}-teal-line" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0%" stop-color="{TEAL}" stop-opacity="0"/>
-      <stop offset="50%" stop-color="{TEAL}" stop-opacity="1"/>
-      <stop offset="100%" stop-color="{TEAL}" stop-opacity="0"/>
-    </linearGradient>
-    <pattern id="{uid}-grid" width="40" height="40" patternUnits="userSpaceOnUse">
-      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#18212D" stroke-width="0.6" opacity="0.55"/>
-      <path d="M 38 0 L 42 0 M 0 38 L 0 42" fill="none" stroke="#283546" stroke-width="0.8" opacity="0.7"/>
+    <pattern id="{uid}-grid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M 32 0 L 0 0 0 32" fill="none" stroke="{RULE_SOFT}" stroke-width="0.65"/>
+      <path d="M 30 0 L 34 0 M 0 30 L 0 34" fill="none" stroke="{BORDER_INNER}" stroke-width="0.7" opacity="0.65"/>
     </pattern>
     <clipPath id="{uid}-clip">
-      <rect x="1" y="1" width="{width - 2}" height="{height - 2}" rx="12"/>
+      <rect x="0.8" y="0.8" width="{w - 1.6}" height="{h - 1.6}" rx="10"/>
     </clipPath>'''
 
 
-def plate_frame(
-    uid: str, width: int, height: int, grid_opacity: float = 0.48, ticks: bool = True
+def sheet_frame(
+    uid: str,
+    w: int,
+    h: int,
+    grid_opacity: float = 0.52,
+    corners: bool = True,
 ) -> str:
     parts = [
-        f'  <rect x="0.75" y="0.75" width="{width - 1.5}" height="{height - 1.5}" rx="12" fill="url(#{uid}-bg)" stroke="{BORDER_OUTER}" stroke-width="1.2"/>',
+        f'  <rect x="0.8" y="0.8" width="{w - 1.6}" height="{h - 1.6}" rx="10" fill="url(#{uid}-paper)" stroke="{BORDER_OUTER}" stroke-width="1.2"/>',
         f'  <g clip-path="url(#{uid}-clip)">',
-        f'    <rect x="0" y="0" width="{width}" height="{height}" fill="url(#{uid}-grid)" opacity="{grid_opacity:.2f}"/>',
-        f'    <rect x="14" y="14" width="{width - 28}" height="{height - 28}" rx="8" fill="none" stroke="{BORDER_INNER}" stroke-width="0.8" opacity="0.7"/>',
+        f'    <rect x="0" y="0" width="{w}" height="{h}" fill="url(#{uid}-grid)" opacity="{grid_opacity:.2f}"/>',
     ]
-    # Precision corner brackets
-    b = 14
-    m = 14
-    corners = [
-        f"M {m} {m+b} L {m} {m} L {m+b} {m}",
-        f"M {width-m-b} {m} L {width-m} {m} L {width-m} {m+b}",
-        f"M {m} {height-m-b} L {m} {height-m} L {m+b} {height-m}",
-        f"M {width-m-b} {height-m} L {width-m} {height-m} L {width-m} {height-m-b}",
-    ]
-    for d in corners:
-        parts.append(
-            f'    <path d="{d}" fill="none" stroke="{AMBER}" stroke-width="1.4" opacity="0.78"/>'
-        )
-    if ticks:
-        tick_lines = []
-        for x in range(60, width - 50, 20):
-            h = 7 if (x - 60) % 100 == 0 else 3.5
-            tick_lines.append(f"M {x} 14 L {x} {14 + h}")
-            tick_lines.append(f"M {x} {height - 14} L {x} {height - 14 - h}")
-        parts.append(
-            f'    <path d="{" ".join(tick_lines)}" stroke="{INK_DECOR}" stroke-width="0.8" opacity="0.85"/>'
-        )
+    if corners:
+        b, m = 12, 10
+        for d in [
+            f"M {m} {m+b} L {m} {m} L {m+b} {m}",
+            f"M {w-m-b} {m} L {w-m} {m} L {w-m} {m+b}",
+            f"M {m} {h-m-b} L {m} {h-m} L {m+b} {h-m}",
+            f"M {w-m-b} {h-m} L {w-m} {h-m} L {w-m} {h-m-b}",
+        ]:
+            parts.append(
+                f'    <path d="{d}" fill="none" stroke="{COPPER}" stroke-width="1.3" opacity="0.72"/>'
+            )
     parts.append("  </g>")
     return "\n".join(parts)
 
 
-def ak_monogram(x: float, y: float, scale: float = 1.0, uid: str = "ak") -> str:
-    """Bespoke geometric caliper + fault-line AK crest emblem (48x48 nominal)."""
+def ak_crest(x: float, y: float, scale: float = 1.0) -> str:
     return f'''  <g transform="translate({x:.1f},{y:.1f}) scale({scale:.3f})">
-    <polygon points="24,1 46,13 46,35 24,47 2,35 2,13" fill="{BG_PANEL}" stroke="{BORDER_OUTER}" stroke-width="1.4"/>
-    <polygon points="24,5 42,15 42,33 24,43 6,33 6,15" fill="none" stroke="{INK_DECOR}" stroke-width="0.8"/>
-    <!-- Left glyph: geometric A -->
-    <path d="M 11 33 L 19 14 L 24 27 M 14.5 26 L 21.5 26" fill="none" stroke="{INK_PRIMARY}" stroke-width="2.1" stroke-linecap="square" stroke-linejoin="miter"/>
-    <!-- Right glyph: geometric K -->
-    <path d="M 27.5 14 L 27.5 33 M 36.5 15 L 28.5 23.5 L 37 33" fill="none" stroke="{INK_SECONDARY}" stroke-width="2.0" stroke-linecap="square" stroke-linejoin="miter"/>
-    <!-- Surgical fault line bisecting crest -->
-    <line x1="7" y1="36" x2="41" y2="11" stroke="{AMBER}" stroke-width="1.3" opacity="0.9">
-      <animate attributeName="opacity" values="0.65;1;0.65" dur="4.2s" repeatCount="indefinite"/>
+    <polygon points="24,1 46,13 46,35 24,47 2,35 2,13" fill="{BG_CARD}" stroke="{BORDER_OUTER}" stroke-width="1.5"/>
+    <polygon points="24,5 42,15 42,33 24,43 6,33 6,15" fill="none" stroke="{BORDER_INNER}" stroke-width="0.9"/>
+    <path d="M 11 33 L 19 14 L 24 27 M 14.5 26 L 21.5 26" fill="none" stroke="{INK_PRIMARY}" stroke-width="2.2" stroke-linecap="square"/>
+    <path d="M 27.5 14 L 27.5 33 M 36.5 15 L 28.5 23.5 L 37 33" fill="none" stroke="{INK_SECONDARY}" stroke-width="2.0" stroke-linecap="square"/>
+    <line x1="7" y1="36" x2="41" y2="11" stroke="{COPPER}" stroke-width="1.5" opacity="0.9">
+      <animate attributeName="opacity" values="0.6;1;0.6" dur="4.2s" repeatCount="indefinite"/>
     </line>
-    <circle cx="24" cy="23.5" r="2.2" fill="{AMBER}"/>
+    <circle cx="24" cy="23.5" r="2.2" fill="{COPPER}"/>
   </g>'''
 
 
@@ -175,991 +163,772 @@ def polar(cx: float, cy: float, r: float, deg: float) -> Tuple[float, float]:
     return cx + r * math.cos(rad), cy + r * math.sin(rad)
 
 
-def arc_path(cx: float, cy: float, r: float, start_deg: float, end_deg: float) -> str:
-    x1, y1 = polar(cx, cy, r, start_deg)
-    x2, y2 = polar(cx, cy, r, end_deg)
-    sweep = (end_deg - start_deg) % 360
-    large = 1 if sweep > 180 else 0
+def arc_path(cx: float, cy: float, r: float, a0: float, a1: float) -> str:
+    x1, y1 = polar(cx, cy, r, a0)
+    x2, y2 = polar(cx, cy, r, a1)
+    large = 1 if ((a1 - a0) % 360) > 180 else 0
     return f"M {x1:.2f} {y1:.2f} A {r:.2f} {r:.2f} 0 {large} 1 {x2:.2f} {y2:.2f}"
 
 
-def sector_path(cx: float, cy: float, r: float, start_deg: float, end_deg: float) -> str:
-    x1, y1 = polar(cx, cy, r, start_deg)
-    x2, y2 = polar(cx, cy, r, end_deg)
+def sector_path(cx: float, cy: float, r: float, a0: float, a1: float) -> str:
+    x1, y1 = polar(cx, cy, r, a0)
+    x2, y2 = polar(cx, cy, r, a1)
+    return f"M {cx:.2f} {cy:.2f} L {x1:.2f} {y1:.2f} A {r:.2f} {r:.2f} 0 0 1 {x2:.2f} {y2:.2f} Z"
+
+
+def pill(x: float, y: float, w: float, h: float, text: str, ink: str, fill: str) -> str:
     return (
-        f"M {cx:.2f} {cy:.2f} L {x1:.2f} {y1:.2f} "
-        f"A {r:.2f} {r:.2f} 0 0 1 {x2:.2f} {y2:.2f} Z"
+        f'    <rect x="{x:.1f}" y="{y:.1f}" width="{w:.1f}" height="{h:.1f}" rx="4" '
+        f'fill="{fill}" stroke="{ink}" stroke-opacity="0.38" stroke-width="0.9"/>\n'
+        f'    <text x="{x + w/2:.1f}" y="{y + h/2 + 3.4:.1f}" text-anchor="middle" '
+        f'font-family=\'{FONT_MONO}\' font-size="9.2" font-weight="600" letter-spacing="1.0" fill="{ink}">{esc(text)}</text>'
     )
 
 
-def tag_pill(
-    x: float, y: float, w: float, text: str, color: str = AMBER, bg: str = BG_PANEL
-) -> str:
-    return f'''    <rect x="{x:.1f}" y="{y:.1f}" width="{w:.1f}" height="22" rx="4" fill="{bg}" stroke="{color}" stroke-opacity="0.45" stroke-width="0.9"/>
-    <text x="{x + w/2:.1f}" y="{y + 14.5:.1f}" text-anchor="middle" font-family='{FONT_MONO}' font-size="10.2" letter-spacing="1.2" fill="{color}">{esc(text)}</text>'''
+def band_header(x: float, y: float, w: float, code: str, title: str, right: str, accent: str) -> str:
+    return (
+        f'    <rect x="{x}" y="{y}" width="{w}" height="34" fill="{BG_HEADER}" opacity="0.9"/>\n'
+        f'    <line x1="{x}" y1="{y}" x2="{x+w}" y2="{y}" stroke="{RULE}" stroke-width="1"/>\n'
+        f'    <line x1="{x}" y1="{y+34}" x2="{x+w}" y2="{y+34}" stroke="{RULE}" stroke-width="1"/>\n'
+        f'    <line x1="{x}" y1="{y+34}" x2="{x+180}" y2="{y+34}" stroke="{accent}" stroke-width="2"/>\n'
+        f'    <polygon points="{x+24},{y+17} {x+29},{y+12} {x+34},{y+17} {x+29},{y+22}" fill="none" stroke="{accent}" stroke-width="1.3"/>\n'
+        f'    <circle cx="{x+29}" cy="{y+17}" r="1.6" fill="{accent}"/>\n'
+        f'    <text x="{x+44}" y="{y+21}" font-family=\'{FONT_MONO}\' font-size="10.4" font-weight="700" letter-spacing="1.8" fill="{accent}">{esc(code)}</text>\n'
+        f'    <line x1="{x+76}" y1="{y+10}" x2="{x+76}" y2="{y+24}" stroke="{BORDER_OUTER}" stroke-width="0.9"/>\n'
+        f'    <text x="{x+88}" y="{y+21.5}" font-family=\'{FONT_SANS}\' font-size="13.5" font-weight="700" letter-spacing="1.8" fill="{INK_PRIMARY}">{esc(title)}</text>\n'
+        f'    <text x="{x+w-24}" y="{y+21}" text-anchor="end" font-family=\'{FONT_MONO}\' font-size="9.6" letter-spacing="1.2" fill="{INK_MUTED}">{esc(right)}</text>'
+    )
 
 
 # ---------------------------------------------------------------------------
-# 1. HERO OBSERVATORY PLATE (1200 x 490)
+# BOARD 01: Unified Identity + Evolution Timeline + 5-Stage Signal Bus
+# (1200 x 640 — seamless integrated sheet, zero wasted gaps)
 # ---------------------------------------------------------------------------
-def build_hero() -> str:
-    w, h = 1200, 490
-    uid = "hero"
-    cx, cy = 928, 248
+def build_board_01() -> str:
+    w, h = 1200, 640
+    uid = "b01"
+    cx, cy = 948, 198
 
-    defs = common_defs(uid, w, h) + f'''
+    defs = base_defs(uid, w, h) + f'''
     <linearGradient id="{uid}-sweep" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="{AMBER}" stop-opacity="0.28"/>
-      <stop offset="100%" stop-color="{AMBER}" stop-opacity="0.01"/>
-    </linearGradient>
-    <radialGradient id="{uid}-aperture" cx="50%" cy="50%" r="50%">
-      <stop offset="0%" stop-color="#131B27"/>
-      <stop offset="72%" stop-color="#0A0E14"/>
-      <stop offset="100%" stop-color="#070A0F"/>
-    </radialGradient>
-    <linearGradient id="{uid}-scanbeam" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0%" stop-color="{AMBER}" stop-opacity="0"/>
-      <stop offset="45%" stop-color="{AMBER}" stop-opacity="0.9"/>
-      <stop offset="55%" stop-color="{INK_PRIMARY}" stop-opacity="0.95"/>
-      <stop offset="100%" stop-color="{AMBER}" stop-opacity="0"/>
+      <stop offset="0%" stop-color="{COPPER}" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="{COPPER}" stop-opacity="0.01"/>
     </linearGradient>
     <clipPath id="{uid}-core-clip">
-      <circle cx="{cx}" cy="{cy}" r="94"/>
+      <circle cx="{cx}" cy="{cy}" r="76"/>
     </clipPath>'''
 
-    # Degree ticks around reticle
-    tick_paths_minor: List[str] = []
-    tick_paths_major: List[str] = []
-    for deg in range(0, 360, 5):
-        r_in = 152 if deg % 30 == 0 else (157 if deg % 15 == 0 else 160)
-        r_out = 165
-        x1, y1 = polar(cx, cy, r_in, deg)
-        x2, y2 = polar(cx, cy, r_out, deg)
-        seg = f"M {x1:.1f} {y1:.1f} L {x2:.1f} {y2:.1f}"
-        if deg % 30 == 0:
-            tick_paths_major.append(seg)
-        else:
-            tick_paths_minor.append(seg)
+    minor, major = [], []
+    for deg in range(0, 360, 6):
+        rin = 120 if deg % 30 == 0 else 125
+        rout = 131
+        x1, y1 = polar(cx, cy, rin, deg)
+        x2, y2 = polar(cx, cy, rout, deg)
+        (major if deg % 30 == 0 else minor).append(f"M {x1:.1f} {y1:.1f} L {x2:.1f} {y2:.1f}")
 
-    # Subtle radial coordinate hairlines
-    cardinal_labels = [
-        (0, "000°"),
-        (90, "090°"),
-        (180, "180°"),
-        (270, "270°"),
+    cardinals = [(0, "000°"), (90, "090°"), (180, "180°"), (270, "270°")]
+    card_svg = [
+        f'    <text x="{polar(cx, cy, 143, d)[0]:.1f}" y="{polar(cx, cy, 143, d)[1]+3:.1f}" '
+        f'text-anchor="middle" font-family=\'{FONT_MONO}\' font-size="8.6" fill="{INK_MUTED}">{t}</text>'
+        for d, t in cardinals
     ]
-    lbl_svg = []
-    for deg, txt in cardinal_labels:
-        lx, ly = polar(cx, cy, 178, deg)
-        lbl_svg.append(
-            f'    <text x="{lx:.1f}" y="{ly + 3.5:.1f}" text-anchor="middle" font-family=\'{FONT_MONO}\' font-size="9.5" letter-spacing="1" fill="{INK_LABEL}">{txt}</text>'
-        )
 
-    # Fault-node trace inside optical core
-    fx, fy = cx + 18, cy - 12
+    fx, fy = cx + 15, cy - 10
 
-    # Divider vertical hairline between identity & reticle
-    body = [
-        plate_frame(uid, w, h, grid_opacity=0.52, ticks=True),
-        f'  <g clip-path="url(#{uid}-clip)">',
-        # Ambient subtle lighting orbs
-        f'    <ellipse cx="{cx}" cy="{cy}" rx="280" ry="240" fill="url(#{uid}-amber-glow)" opacity="0.65"/>',
-        f'    <ellipse cx="260" cy="180" rx="340" ry="200" fill="url(#{uid}-teal-glow)" opacity="0.22"/>',
-        # Vertical hairline divider
-        f'    <line x1="686" y1="68" x2="686" y2="432" stroke="{RULE}" stroke-width="1" stroke-dasharray="3 5"/>',
-        # Top telemetry bar inside bezel
-        f'    <text x="58" y="42" font-family=\'{FONT_MONO}\' font-size="10.2" letter-spacing="2" fill="{INK_LABEL}">FAULT//LINE  ·  INDEPENDENT RESEARCH OBSERVATORY</text>',
-        f'    <circle cx="526" cy="38.5" r="3.2" fill="{TEAL}">'
-        f'<animate attributeName="opacity" values="0.35;1;0.35" dur="2.8s" repeatCount="indefinite"/></circle>',
-        f'    <text x="537" y="42" font-family=\'{FONT_MONO}\' font-size="10" letter-spacing="1.6" fill="{TEAL}">SIGNAL NOMINAL</text>',
-        f'    <text x="1144" y="42" text-anchor="end" font-family=\'{FONT_MONO}\' font-size="10" letter-spacing="1.8" fill="{INK_LABEL}">EDITION // 2026.12</text>',
-        f'    <line x1="56" y1="56" x2="1144" y2="56" stroke="{RULE}" stroke-width="0.9"/>',
-        # Left Identity Composition
-        ak_monogram(58, 86, 1.05, uid),
-        f'    <text x="122" y="106" font-family=\'{FONT_MONO}\' font-size="11.2" letter-spacing="2.4" fill="{AMBER}">SPECIMEN 01  //  @ABSHOLI7LY</text>',
-        f'    <text x="122" y="126" font-family=\'{FONT_MONO}\' font-size="10.5" letter-spacing="1.8" fill="{INK_MUTED}">LIBYA  ·  VULNERABILITY DISSECTION</text>',
-        # Monumental Display Wordmark
-        f'    <text x="58" y="210" font-family=\'{FONT_SANS}\' font-size="60" font-weight="700" letter-spacing="3.5" fill="{INK_PRIMARY}">ABDUALHADI</text>',
-        f'    <text x="60" y="268" font-family=\'{FONT_SANS}\' font-size="56" font-weight="300" letter-spacing="11" fill="{INK_SECONDARY}">KHALIFA</text>',
-        # Razor datum line + animated amber sweep pulse
-        f'    <line x1="58" y1="291" x2="646" y2="291" stroke="{RULE}" stroke-width="1.2"/>',
-        f'    <rect x="58" y="289.8" width="120" height="2.4" fill="url(#{uid}-scanbeam)">',
-        f'      <animate attributeName="x" values="58;526;58" dur="8.5s" repeatCount="indefinite" calcMode="spline" keyTimes="0;0.5;1" keySplines="0.45 0 0.55 1;0.45 0 0.55 1"/>',
-        f'    </rect>',
-        # Fault notch glyph on datum
-        f'    <polygon points="444,291 450,285 456,291 450,297" fill="{BG_PLATE}" stroke="{AMBER}" stroke-width="1.3"/>',
-        # Role line
-        f'    <text x="58" y="324" font-family=\'{FONT_MONO}\' font-size="12.2" font-weight="600" letter-spacing="1.9" fill="{AMBER}">CYBERSECURITY RESEARCHER  ·  EXPLOIT ANALYSIS</text>',
-        # Concise authentic positioning
-        f'    <text x="58" y="354" font-family=\'{FONT_SANS}\' font-size="15.2" fill="{INK_SECONDARY}">Tracing invariant failures from engine internals and HTTP</text>',
-        f'    <text x="58" y="376" font-family=\'{FONT_SANS}\' font-size="15.2" fill="{INK_SECONDARY}">parsers to reproducible PoCs and defensive Python tooling.</text>',
-        # Dry authentic epigraph from actual GitHub bio
-        f'    <line x1="58" y1="402" x2="58" y2="424" stroke="{TEAL}" stroke-width="2" opacity="0.8"/>',
-        f'    <text x="72" y="417" font-family=\'{FONT_MONO}\' font-size="12" font-style="italic" fill="{INK_MUTED}">“My account is not always useful to you.”</text>',
-        # Bottom qualitative metadata bar (NO stats/counters!)
-        f'    <line x1="56" y1="444" x2="1144" y2="444" stroke="{RULE}" stroke-width="0.9"/>',
-        f'    <text x="58" y="465" font-family=\'{FONT_MONO}\' font-size="10.2" letter-spacing="1.6" fill="{INK_LABEL}">MODE</text>',
-        f'    <text x="108" y="465" font-family=\'{FONT_MONO}\' font-size="10.2" letter-spacing="1.2" fill="{INK_SECONDARY}">RESEARCH + DEFENSIVE AUDITING</text>',
-        f'    <text x="394" y="465" font-family=\'{FONT_MONO}\' font-size="10.2" letter-spacing="1.6" fill="{INK_LABEL}">CORE</text>',
-        f'    <text x="444" y="465" font-family=\'{FONT_MONO}\' font-size="10.2" letter-spacing="1.2" fill="{INK_SECONDARY}">PYTHON · PHP · C · HTTP/TLS</text>',
-        f'    <circle cx="718" cy="461.5" r="3" fill="{AMBER}">'
-        f'<animate attributeName="opacity" values="0.45;1;0.45" dur="3.6s" repeatCount="indefinite"/></circle>',
-        f'    <text x="730" y="465" font-family=\'{FONT_MONO}\' font-size="10.2" letter-spacing="1.4" fill="{AMBER}">OPEN FOR AUTHORIZED SECURITY ENGAGEMENTS</text>',
-        # Right Signature Optical Reticle Chamber
-        f'    <path d="M 728 96 L 728 80 L 744 80 M 1112 80 L 1128 80 L 1128 96 M 728 400 L 728 416 L 744 416 M 1112 416 L 1128 416 L 1128 400" fill="none" stroke="{INK_DECOR}" stroke-width="1.3"/>',
-        # Background crosshairs
-        f'    <line x1="{cx - 172}" y1="{cy}" x2="{cx + 172}" y2="{cy}" stroke="{INK_DECOR}" stroke-width="0.7" opacity="0.55"/>',
-        f'    <line x1="{cx}" y1="{cy - 168}" x2="{cx}" y2="{cy + 168}" stroke="{INK_DECOR}" stroke-width="0.7" opacity="0.55"/>',
-        # Outer dial ring + ticks
-        f'    <circle cx="{cx}" cy="{cy}" r="165" fill="none" stroke="{BORDER_OUTER}" stroke-width="1"/>',
-        f'    <path d="{" ".join(tick_paths_minor)}" stroke="{INK_DECOR}" stroke-width="0.8"/>',
-        f'    <path d="{" ".join(tick_paths_major)}" stroke="{INK_LABEL}" stroke-width="1.2"/>',
-        *lbl_svg,
-        # Slowly rotating outer vernier arcs (Engine / Runtime layer)
-        f'    <g>',
-        f'      <animateTransform attributeName="transform" type="rotate" from="0 {cx} {cy}" to="360 {cx} {cy}" dur="88s" repeatCount="indefinite"/>',
-        f'      <path d="{arc_path(cx, cy, 144, 12, 82)}" fill="none" stroke="{AMBER}" stroke-width="2" opacity="0.75"/>',
-        f'      <path d="{arc_path(cx, cy, 144, 125, 195)}" fill="none" stroke="{INK_LABEL}" stroke-width="1.2" opacity="0.6"/>',
-        f'      <path d="{arc_path(cx, cy, 144, 228, 322)}" fill="none" stroke="{TEAL}" stroke-width="1.6" opacity="0.68"/>',
-        f'      <circle cx="{polar(cx, cy, 144, 12)[0]:.1f}" cy="{polar(cx, cy, 144, 12)[1]:.1f}" r="2.8" fill="{AMBER}"/>',
-        f'      <circle cx="{polar(cx, cy, 144, 322)[0]:.1f}" cy="{polar(cx, cy, 144, 322)[1]:.1f}" r="2.5" fill="{TEAL}"/>',
-        f'    </g>',
-        # Counter-rotating mid ring (Protocol / Parser layer)
-        f'    <g>',
-        f'      <animateTransform attributeName="transform" type="rotate" from="360 {cx} {cy}" to="0 {cx} {cy}" dur="54s" repeatCount="indefinite"/>',
-        f'      <circle cx="{cx}" cy="{cy}" r="122" fill="none" stroke="{BORDER_OUTER}" stroke-width="1" stroke-dasharray="10 6 2 6"/>',
-        f'      <path d="{arc_path(cx, cy, 122, 40, 118)}" fill="none" stroke="{INK_SECONDARY}" stroke-width="1.6" opacity="0.65"/>',
-        f'      <path d="{arc_path(cx, cy, 122, 210, 275)}" fill="none" stroke="{CRIMSON}" stroke-width="1.6" opacity="0.78"/>',
-        f'    </g>',
-        # Fast inner ring (Invariant boundary)
-        f'    <g>',
-        f'      <animateTransform attributeName="transform" type="rotate" from="0 {cx} {cy}" to="360 {cx} {cy}" dur="32s" repeatCount="indefinite"/>',
-        f'      <circle cx="{cx}" cy="{cy}" r="103" fill="none" stroke="{INK_DECOR}" stroke-width="1" stroke-dasharray="3 9"/>',
-        f'    </g>',
-        # Rotating optical sweep sector
-        f'    <g>',
-        f'      <animateTransform attributeName="transform" type="rotate" from="0 {cx} {cy}" to="360 {cx} {cy}" dur="14s" repeatCount="indefinite"/>',
-        f'      <path d="{sector_path(cx, cy, 140, -38, 0)}" fill="url(#{uid}-sweep)" opacity="0.85"/>',
-        f'      <line x1="{cx}" y1="{cy}" x2="{cx}" y2="{cy - 140}" stroke="{AMBER}" stroke-width="1.2" opacity="0.8"/>',
-        f'    </g>',
-        # Core dark aperture with animated fault-trace waveform
-        f'    <circle cx="{cx}" cy="{cy}" r="94" fill="url(#{uid}-aperture)" stroke="{BORDER_OUTER}" stroke-width="1.4"/>',
-        f'    <g clip-path="url(#{uid}-core-clip)">',
-        f'      <path d="M {cx-92} {cy-44} H {cx+92} M {cx-92} {cy-22} H {cx+92} M {cx-92} {cy+22} H {cx+92} M {cx-92} {cy+44} H {cx+92}" stroke="#182230" stroke-width="0.7"/>',
-        f'      <path d="M {cx-44} {cy-92} V {cy+92} M {cx+44} {cy-92} V {cy+92}" stroke="#182230" stroke-width="0.7"/>',
-        # Nominal execution trace (teal)
-        f'      <path d="M {cx-96} {cy+16} L {cx-58} {cy+16} L {cx-44} {cy+3} L {cx-20} {cy+3} L {cx-6} {cy+16} L {cx+96} {cy+16}" fill="none" stroke="{TEAL}" stroke-width="1.6" opacity="0.8"/>',
-        # Divergent fault trace (amber -> crimson)
-        f'      <path d="M {cx-96} {cy-12} L {cx-36} {cy-12} L {cx-20} {cy-29} L {cx-4} {cy-12} L {fx} {fy} L {cx+32} {cy-44} L {cx+50} {cy-44} L {cx+64} {cy-12} L {cx+96} {cy-12}" fill="none" stroke="{AMBER}" stroke-width="1.8" opacity="0.92"/>',
-        f'      <path d="M {fx} {fy} L {cx+32} {cy-44} L {cx+50} {cy-44} L {cx+64} {cy-12}" fill="none" stroke="{CRIMSON}" stroke-width="2.2">',
-        f'        <animate attributeName="opacity" values="0.45;1;0.45" dur="2.4s" repeatCount="indefinite"/>',
-        f'      </path>',
-        # Signal packet running along nominal line
-        f'      <circle r="2.6" fill="{TEAL}">',
-        f'        <animateMotion dur="5.2s" repeatCount="indefinite" path="M {cx-96} {cy+16} L {cx-58} {cy+16} L {cx-44} {cy+3} L {cx-20} {cy+3} L {cx-6} {cy+16} L {cx+96} {cy+16}"/>',
-        f'      </circle>',
-        # Fault sonar rings expanding from fracture node
-        f'      <circle cx="{fx}" cy="{fy}" r="4" fill="none" stroke="{CRIMSON}" stroke-width="1.3">',
-        f'        <animate attributeName="r" values="4;32;40" dur="3.6s" repeatCount="indefinite"/>',
-        f'        <animate attributeName="opacity" values="0.9;0.18;0" dur="3.6s" repeatCount="indefinite"/>',
-        f'      </circle>',
-        f'      <circle cx="{fx}" cy="{fy}" r="4" fill="none" stroke="{AMBER}" stroke-width="1.1">',
-        f'        <animate attributeName="r" values="4;26;36" dur="3.6s" begin="1.8s" repeatCount="indefinite"/>',
-        f'        <animate attributeName="opacity" values="0.8;0.15;0" dur="3.6s" begin="1.8s" repeatCount="indefinite"/>',
-        f'      </circle>',
-        # Fracture diamond marker
-        f'      <polygon points="{fx},{fy-6} {fx+6},{fy} {fx},{fy+6} {fx-6},{fy}" fill="{BG_DEEP}" stroke="{CRIMSON}" stroke-width="1.8"/>',
-        f'      <circle cx="{fx}" cy="{fy}" r="2.2" fill="{AMBER}"/>',
-        # Engraved internal labels
-        f'      <text x="{cx}" y="{cy+48}" text-anchor="middle" font-family=\'{FONT_MONO}\' font-size="8.8" letter-spacing="1.2" fill="{TEAL}">RINIT · PARSE · SHUTDOWN</text>',
-        f'      <text x="{cx-30}" y="{cy-52}" font-family=\'{FONT_MONO}\' font-size="9" letter-spacing="1.2" fill="{CRIMSON}">Δ FAULT</text>',
-        f'    </g>',
-        # Balanced corner callout tags flanking the reticle (zero overlap with degree labels!)
-        f'    <text x="738" y="106" font-family=\'{FONT_MONO}\' font-size="9.2" letter-spacing="1.3" fill="{INK_LABEL}">SYS // TRACE</text>',
-        f'    <text x="738" y="120" font-family=\'{FONT_MONO}\' font-size="9.6" letter-spacing="1" fill="{AMBER}">INVARIANT</text>',
-        f'    <text x="1116" y="106" text-anchor="end" font-family=\'{FONT_MONO}\' font-size="9.2" letter-spacing="1.3" fill="{INK_LABEL}">LAYER 03</text>',
-        f'    <text x="1116" y="120" text-anchor="end" font-family=\'{FONT_MONO}\' font-size="9.6" letter-spacing="1" fill="{TEAL}">AUDITING</text>',
-        f'    <text x="738" y="394" font-family=\'{FONT_MONO}\' font-size="9" letter-spacing="1.2" fill="{INK_LABEL}">FIG 0.1</text>',
-        f'    <text x="738" y="407" font-family=\'{FONT_MONO}\' font-size="9" letter-spacing="1" fill="{INK_MUTED}">RETICLE</text>',
-        f'    <text x="1116" y="394" text-anchor="end" font-family=\'{FONT_MONO}\' font-size="9" letter-spacing="1.2" fill="{INK_LABEL}">ROTATION</text>',
-        f'    <text x="1116" y="407" text-anchor="end" font-family=\'{FONT_MONO}\' font-size="9" letter-spacing="1" fill="{INK_MUTED}">14S SWEEP</text>',
-        f'  </g>',
+    # Evolution timeline entries (Band 2: y = 358..452)
+    milestones = [
+        (
+            "2024",
+            "WEB & ACCESS TOOLING",
+            "403Ruaad · MetaInjector · XSS Corpus",
+            "GHES · LiteSpeed · Confluence · FreeRDP",
+            TEAL,
+        ),
+        (
+            "2025",
+            "PROTOCOLS & STATIC ANALYSIS",
+            "Tomcat 24813 & 31650 · Ivanti · mod_ssl",
+            "Node.js Win · WinRAR · ZeroHuntAI",
+            COPPER,
+        ),
+        (
+            "2026",
+            "ENGINE INTERNALS & DEFENSE",
+            "PHP2Shell Monograph + Defensive Scanner",
+            "Elementor Pro · Pods · jsPDF · FortiCloud",
+            RUST,
+        ),
     ]
-    return svg_wrap(
-        w,
-        h,
-        "Abdualhadi Khalifa — FAULT//LINE Research Observatory",
-        "Darkroom precision optical instrument hero plate for cybersecurity researcher Abdualhadi Khalifa (@absholi7ly), featuring an animated concentric fault-line reticle and execution trace.",
-        defs,
-        "\n".join(body),
-    )
 
-
-# ---------------------------------------------------------------------------
-# 2. COMPACT NAVIGATION KEY PLATES (228 x 46 each)
-# ---------------------------------------------------------------------------
-def build_nav_key(num: str, label: str, accent: str, uid: str) -> str:
-    w, h = 228, 46
-    defs = f'''    <linearGradient id="{uid}-bg" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#121822"/>
-      <stop offset="100%" stop-color="#0B0F15"/>
-    </linearGradient>'''
-    body = f'''  <rect x="0.8" y="0.8" width="{w-1.6}" height="{h-1.6}" rx="7" fill="url(#{uid}-bg)" stroke="{BORDER_OUTER}" stroke-width="1"/>
-  <rect x="0.8" y="12" width="3" height="22" rx="1.5" fill="{accent}" opacity="0.9"/>
-  <text x="18" y="27.5" font-family='{FONT_MONO}' font-size="11.2" font-weight="600" letter-spacing="1.3" fill="{accent}">{esc(num)}</text>
-  <line x1="46" y1="14" x2="46" y2="32" stroke="{RULE}" stroke-width="1"/>
-  <text x="59" y="27.5" font-family='{FONT_MONO}' font-size="11.5" font-weight="600" letter-spacing="1.8" fill="{INK_PRIMARY}">{esc(label)}</text>
-  <path d="M 204 19 L 210 23 L 204 27" fill="none" stroke="{INK_LABEL}" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>'''
-    return svg_wrap(w, h, f"{num} {label}", f"Navigate to {label}", defs, body)
-
-
-# ---------------------------------------------------------------------------
-# 3. SECTION HEADER PLATES (1200 x 64)
-# ---------------------------------------------------------------------------
-def build_section_header(index: str, title: str, subtitle: str, accent: str, uid: str) -> str:
-    w, h = 1200, 66
-    defs = common_defs(uid, w, h)
-    body = f'''  <rect x="0.8" y="4" width="{w-1.6}" height="{h-8}" rx="8" fill="url(#{uid}-bg)" stroke="{BORDER_OUTER}" stroke-width="1"/>
-  <rect x="0.8" y="16" width="3.2" height="{h-32}" rx="1.6" fill="{accent}" opacity="0.95"/>
-  <line x1="22" y1="54" x2="1178" y2="54" stroke="{RULE_SOFT}" stroke-width="0.9"/>
-  <line x1="22" y1="54" x2="250" y2="54" stroke="{accent}" stroke-width="1.6" opacity="0.85"/>
-  <polygon points="24,33 31,26 38,33 31,40" fill="none" stroke="{accent}" stroke-width="1.4"/>
-  <circle cx="31" cy="33" r="2.1" fill="{accent}"/>
-  <text x="50" y="37" font-family='{FONT_MONO}' font-size="12" font-weight="700" letter-spacing="2.4" fill="{accent}">{esc(index)}</text>
-  <line x1="94" y1="22" x2="94" y2="43" stroke="{BORDER_OUTER}" stroke-width="1"/>
-  <text x="110" y="39" font-family='{FONT_SANS}' font-size="20.5" font-weight="600" letter-spacing="3" fill="{INK_PRIMARY}">{esc(title)}</text>
-  <text x="1174" y="37" text-anchor="end" font-family='{FONT_MONO}' font-size="10.8" letter-spacing="1.4" fill="{INK_MUTED}">{esc(subtitle)}</text>'''
-    return svg_wrap(w, h, f"{index} {title}", subtitle, defs, body)
-
-
-# ---------------------------------------------------------------------------
-# 4. DISSECTION PIPELINE — Animated 5-Stage Research Flow (1200 x 268)
-# ---------------------------------------------------------------------------
-def build_pipeline() -> str:
-    w, h = 1200, 268
-    uid = "pipe"
-    defs = common_defs(uid, w, h)
-
+    # 5-stage pipeline (Band 3: y = 452..640)
     stages = [
-        ("01", "SURFACE", "Target Mapping", "Entrypoints, APIs,", "trust boundaries", TEAL),
-        ("02", "ISOLATE", "Source & Patch Diff", "AST audit, binary/INI", "checks, commit deltas", INK_SECONDARY),
-        ("03", "DISSECT", "Invariant Analysis", "Root cause, state", "corruption, auth logic", CRIMSON),
-        ("04", "VERIFY", "Controlled PoC", "Reproducible local lab,", "minimal signal proof", AMBER),
-        ("05", "ENGINEER", "Defensive Tooling", "Non-destructive scan,", "hardening guidance", TEAL),
+        ("01", "SURFACE", "Target & SAPI mapping", TEAL),
+        ("02", "ISOLATE", "Source & patch diffing", INK_SECONDARY),
+        ("03", "DISSECT", "Broken invariant trace", RUST),
+        ("04", "VERIFY", "Controlled lab PoC", COPPER),
+        ("05", "ENGINEER", "Defensive scanner & fix", TEAL),
     ]
-
     xs = [132, 366, 600, 834, 1068]
-    bus_y = 104
+    bus_y = 534
 
     parts = [
-        plate_frame(uid, w, h, grid_opacity=0.38, ticks=True),
+        sheet_frame(uid, w, h, grid_opacity=0.58, corners=True),
         f'  <g clip-path="url(#{uid}-clip)">',
-        f'    <text x="54" y="42" font-family=\'{FONT_MONO}\' font-size="10.2" letter-spacing="2" fill="{INK_LABEL}">PROTOCOL  //  HOW AN INVESTIGATION MOVES FROM HYPOTHESIS TO MITIGATION</text>',
-        f'    <text x="1146" y="42" text-anchor="end" font-family=\'{FONT_MONO}\' font-size="10" letter-spacing="1.6" fill="{AMBER}">5-STAGE SIGNAL BUS</text>',
-        f'    <line x1="54" y1="54" x2="1146" y2="54" stroke="{RULE}" stroke-width="0.9"/>',
-        # Main precision bus line
-        f'    <line x1="{xs[0]}" y1="{bus_y}" x2="{xs[-1]}" y2="{bus_y}" stroke="{BORDER_OUTER}" stroke-width="2"/>',
-        f'    <line x1="{xs[0]}" y1="{bus_y}" x2="{xs[-1]}" y2="{bus_y}" stroke="{AMBER}" stroke-width="1" opacity="0.4" stroke-dasharray="6 8"/>',
-        # Animated traveling signal packet (centered on Node 01 at t=0!)
-        f'    <rect x="{xs[0]-26}" y="{bus_y-2}" width="52" height="4" rx="2" fill="url(#{uid}-amber-line)">',
-        f'      <animateMotion dur="7.5s" repeatCount="indefinite" path="M 0 0 L {xs[-1]-xs[0]} 0"/>',
+        f'    <ellipse cx="{cx}" cy="{cy}" rx="250" ry="185" fill="url(#{uid}-copper-halo)"/>',
+        f'    <ellipse cx="220" cy="140" rx="280" ry="160" fill="url(#{uid}-teal-halo)"/>',
+        # Top status rail
+        f'    <rect x="0" y="0" width="{w}" height="32" fill="{BG_HEADER}" opacity="0.92"/>',
+        f'    <line x1="0" y1="32" x2="{w}" y2="32" stroke="{RULE}" stroke-width="1"/>',
+        f'    <text x="28" y="20" font-family=\'{FONT_MONO}\' font-size="9.6" font-weight="600" letter-spacing="1.8" fill="{INK_SECONDARY}">FAULT//LINE  ·  INDEPENDENT RESEARCH LAB  ·  LIGHT ARCHIVAL EDITION</text>',
+        f'    <circle cx="884" cy="16.5" r="3" fill="{TEAL}"><animate attributeName="opacity" values="0.45;1;0.45" dur="2.8s" repeatCount="indefinite"/></circle>',
+        f'    <text x="894" y="20" font-family=\'{FONT_MONO}\' font-size="9.4" letter-spacing="1.4" fill="{TEAL}">SIGNAL NOMINAL</text>',
+        f'    <text x="1172" y="20" text-anchor="end" font-family=\'{FONT_MONO}\' font-size="9.4" letter-spacing="1.5" fill="{INK_MUTED}">LIBYA · 2026.12</text>',
+        # Vertical hairline dividing identity & optical reticle
+        f'    <line x1="722" y1="48" x2="722" y2="342" stroke="{RULE}" stroke-width="1" stroke-dasharray="3 4"/>',
+        # Left Identity Block
+        ak_crest(32, 54, 1.0),
+        f'    <text x="92" y="73" font-family=\'{FONT_MONO}\' font-size="10.4" font-weight="700" letter-spacing="2" fill="{COPPER}">SPECIMEN 01  //  @ABSHOLI7LY</text>',
+        f'    <text x="92" y="91" font-family=\'{FONT_MONO}\' font-size="9.6" letter-spacing="1.3" fill="{INK_MUTED}">INDEPENDENT SECURITY RESEARCHER</text>',
+        f'    <text x="32" y="160" font-family=\'{FONT_SANS}\' font-size="54" font-weight="700" letter-spacing="2.8" fill="{INK_PRIMARY}">ABDUALHADI</text>',
+        f'    <text x="34" y="210" font-family=\'{FONT_SANS}\' font-size="50" font-weight="300" letter-spacing="10" fill="{INK_SECONDARY}">KHALIFA</text>',
+        # Animated copper sweep datum
+        f'    <line x1="32" y1="229" x2="682" y2="229" stroke="{RULE}" stroke-width="1.2"/>',
+        f'    <rect x="32" y="227.6" width="130" height="2.8" fill="url(#{uid}-copper-beam)">',
+        f'      <animate attributeName="x" values="32;552;32" dur="8.5s" repeatCount="indefinite"/>',
         f'    </rect>',
-        f'    <circle cx="{xs[0]}" cy="{bus_y}" r="4.5" fill="{AMBER}">',
-        f'      <animateMotion dur="7.5s" repeatCount="indefinite" path="M 0 0 L {xs[-1]-xs[0]} 0"/>',
-        f'    </circle>',
+        f'    <polygon points="468,229 474,223 480,229 474,235" fill="{BG_CARD}" stroke="{COPPER}" stroke-width="1.3"/>',
+        f'    <text x="32" y="258" font-family=\'{FONT_MONO}\' font-size="11.2" font-weight="700" letter-spacing="1.5" fill="{COPPER}">CYBERSECURITY RESEARCHER  ·  EXPLOIT ANALYSIS  ·  PYTHON TOOLING</text>',
+        f'    <text x="32" y="284" font-family=\'{FONT_SANS}\' font-size="14.2" fill="{INK_SECONDARY}">Tracing invariant failures across engine internals, HTTP/TLS parsers, and web</text>',
+        f'    <text x="32" y="303" font-family=\'{FONT_SANS}\' font-size="14.2" fill="{INK_SECONDARY}">applications — turning root causes into reproducible PoCs and defensive tools.</text>',
+        # Authentic bio epigraph
+        f'    <line x1="32" y1="319" x2="32" y2="338" stroke="{TEAL}" stroke-width="2.2"/>',
+        f'    <text x="44" y="332" font-family=\'{FONT_MONO}\' font-size="11" font-style="italic" fill="{INK_MUTED}">“My account is not always useful to you.”</text>',
+        pill(474, 316, 208, 24, "OPEN FOR AUTHORIZED WORK", TEAL, TEAL_WASH),
+        # Right Signature Optical Reticle (Light Archival Brass/Copper Edition)
+        f'    <path d="M 756 64 L 756 50 L 770 50 M 1126 50 L 1140 50 L 1140 64 M 756 328 L 756 342 L 770 342 M 1126 342 L 1140 342 L 1140 328" fill="none" stroke="{INK_DECOR}" stroke-width="1.2"/>',
+        f'    <line x1="{cx-136}" y1="{cy}" x2="{cx+136}" y2="{cy}" stroke="{BORDER_INNER}" stroke-width="0.8"/>',
+        f'    <line x1="{cx}" y1="{cy-135}" x2="{cx}" y2="{cy+135}" stroke="{BORDER_INNER}" stroke-width="0.8"/>',
+        f'    <circle cx="{cx}" cy="{cy}" r="131" fill="{BG_CARD}" fill-opacity="0.55" stroke="{BORDER_OUTER}" stroke-width="1"/>',
+        f'    <path d="{" ".join(minor)}" stroke="{INK_DECOR}" stroke-width="0.7"/>',
+        f'    <path d="{" ".join(major)}" stroke="{INK_MUTED}" stroke-width="1.1"/>',
+        *card_svg,
+        f'    <g>',
+        f'      <animateTransform attributeName="transform" type="rotate" from="0 {cx} {cy}" to="360 {cx} {cy}" dur="84s" repeatCount="indefinite"/>',
+        f'      <path d="{arc_path(cx, cy, 114, 10, 82)}" fill="none" stroke="{COPPER}" stroke-width="2" opacity="0.85"/>',
+        f'      <path d="{arc_path(cx, cy, 114, 130, 196)}" fill="none" stroke="{INK_MUTED}" stroke-width="1.2" opacity="0.55"/>',
+        f'      <path d="{arc_path(cx, cy, 114, 228, 322)}" fill="none" stroke="{TEAL}" stroke-width="1.8" opacity="0.8"/>',
+        f'      <circle cx="{polar(cx, cy, 114, 10)[0]:.1f}" cy="{polar(cx, cy, 114, 10)[1]:.1f}" r="2.6" fill="{COPPER}"/>',
+        f'      <circle cx="{polar(cx, cy, 114, 322)[0]:.1f}" cy="{polar(cx, cy, 114, 322)[1]:.1f}" r="2.4" fill="{TEAL}"/>',
+        f'    </g>',
+        f'    <g>',
+        f'      <animateTransform attributeName="transform" type="rotate" from="360 {cx} {cy}" to="0 {cx} {cy}" dur="50s" repeatCount="indefinite"/>',
+        f'      <circle cx="{cx}" cy="{cy}" r="96" fill="none" stroke="{BORDER_OUTER}" stroke-width="0.9" stroke-dasharray="8 5 2 5"/>',
+        f'      <path d="{arc_path(cx, cy, 96, 40, 118)}" fill="none" stroke="{INK_SECONDARY}" stroke-width="1.4" opacity="0.6"/>',
+        f'      <path d="{arc_path(cx, cy, 96, 212, 272)}" fill="none" stroke="{RUST}" stroke-width="1.8" opacity="0.82"/>',
+        f'    </g>',
+        f'    <g>',
+        f'      <animateTransform attributeName="transform" type="rotate" from="0 {cx} {cy}" to="360 {cx} {cy}" dur="14s" repeatCount="indefinite"/>',
+        f'      <path d="{sector_path(cx, cy, 111, -38, 0)}" fill="url(#{uid}-sweep)" opacity="0.9"/>',
+        f'      <line x1="{cx}" y1="{cy}" x2="{cx}" y2="{cy-111}" stroke="{COPPER}" stroke-width="1.2" opacity="0.75"/>',
+        f'    </g>',
+        f'    <circle cx="{cx}" cy="{cy}" r="76" fill="{BG_CARD}" stroke="{BORDER_OUTER}" stroke-width="1.3"/>',
+        f'    <g clip-path="url(#{uid}-core-clip)">',
+        f'      <path d="M {cx-76} {cy-36} H {cx+76} M {cx-76} {cy-18} H {cx+76} M {cx-76} {cy+18} H {cx+76} M {cx-76} {cy+36} H {cx+76}" stroke="{RULE_SOFT}" stroke-width="0.8"/>',
+        f'      <path d="M {cx-36} {cy-76} V {cy+76} M {cx+36} {cy-76} V {cy+76}" stroke="{RULE_SOFT}" stroke-width="0.8"/>',
+        f'      <path d="M {cx-78} {cy+14} L {cx-46} {cy+14} L {cx-34} {cy+3} L {cx-16} {cy+3} L {cx-4} {cy+14} L {cx+78} {cy+14}" fill="none" stroke="{TEAL}" stroke-width="1.7"/>',
+        f'      <path d="M {cx-78} {cy-10} L {cx-30} {cy-10} L {cx-18} {cy-24} L {cx-4} {cy-10} L {fx} {fy} L {cx+26} {cy-36} L {cx+42} {cy-36} L {cx+54} {cy-10} L {cx+78} {cy-10}" fill="none" stroke="{COPPER}" stroke-width="1.8"/>',
+        f'      <path d="M {fx} {fy} L {cx+26} {cy-36} L {cx+42} {cy-36} L {cx+54} {cy-10}" fill="none" stroke="{RUST}" stroke-width="2.2"><animate attributeName="opacity" values="0.48;1;0.48" dur="2.5s" repeatCount="indefinite"/></path>',
+        f'      <circle r="2.5" fill="{TEAL}"><animateMotion dur="5s" repeatCount="indefinite" path="M {cx-78} {cy+14} L {cx-46} {cy+14} L {cx-34} {cy+3} L {cx-16} {cy+3} L {cx-4} {cy+14} L {cx+78} {cy+14}"/></circle>',
+        f'      <circle cx="{fx}" cy="{fy}" r="4" fill="none" stroke="{RUST}" stroke-width="1.2"><animate attributeName="r" values="4;28;34" dur="3.6s" repeatCount="indefinite"/><animate attributeName="opacity" values="0.85;0.15;0" dur="3.6s" repeatCount="indefinite"/></circle>',
+        f'      <polygon points="{fx},{fy-5.5} {fx+5.5},{fy} {fx},{fy+5.5} {fx-5.5},{fy}" fill="{BG_CARD}" stroke="{RUST}" stroke-width="1.7"/>',
+        f'      <circle cx="{fx}" cy="{fy}" r="2" fill="{COPPER}"/>',
+        f'      <text x="{cx}" y="{cy+40}" text-anchor="middle" font-family=\'{FONT_MONO}\' font-size="7.6" letter-spacing="1" fill="{TEAL}">RINIT · PARSE · EXIT</text>',
+        f'      <text x="{cx-22}" y="{cy-42}" font-family=\'{FONT_MONO}\' font-size="8" font-weight="700" letter-spacing="1" fill="{RUST}">Δ FAULT</text>',
+        f'    </g>',
+        f'    <text x="764" y="72" font-family=\'{FONT_MONO}\' font-size="8.6" letter-spacing="1.1" fill="{INK_MUTED}">SYS // TRACE</text>',
+        f'    <text x="764" y="84" font-family=\'{FONT_MONO}\' font-size="8.8" font-weight="700" fill="{COPPER}">INVARIANT</text>',
+        f'    <text x="1132" y="72" text-anchor="end" font-family=\'{FONT_MONO}\' font-size="8.6" letter-spacing="1.1" fill="{INK_MUTED}">LAYER 03</text>',
+        f'    <text x="1132" y="84" text-anchor="end" font-family=\'{FONT_MONO}\' font-size="8.8" font-weight="700" fill="{TEAL}">AUDITING</text>',
+        f'    <text x="764" y="324" font-family=\'{FONT_MONO}\' font-size="8.4" fill="{INK_MUTED}">FIG 0.1</text>',
+        f'    <text x="764" y="335" font-family=\'{FONT_MONO}\' font-size="8.4" fill="{INK_SECONDARY}">RETICLE</text>',
+        f'    <text x="1132" y="324" text-anchor="end" font-family=\'{FONT_MONO}\' font-size="8.4" fill="{INK_MUTED}">SWEEP</text>',
+        f'    <text x="1132" y="335" text-anchor="end" font-family=\'{FONT_MONO}\' font-size="8.4" fill="{INK_SECONDARY}">14S ARC</text>',
+        # BAND 2 — Flush Research Evolution Timeline (2024 → 2025 → 2026)
+        band_header(0, 356, w, "T-01", "RESEARCH EVOLUTION", "2024 → 2026 TRAJECTORY", COPPER),
+        f'    <rect x="0" y="390" width="{w}" height="68" fill="{BG_CARD}"/>',
     ]
 
-    for i, (num, title, sub, l1, l2, col) in enumerate(stages):
+    col_w = w // 3
+    for i, (yr, title, l1, l2, col) in enumerate(milestones):
+        tx = i * col_w
+        if i > 0:
+            parts.append(f'    <line x1="{tx}" y1="398" x2="{tx}" y2="450" stroke="{RULE}" stroke-width="1"/>')
+        parts.extend(
+            [
+                f'    <rect x="{tx+24}" y="408" width="52" height="30" rx="5" fill="{TEAL_WASH if col==TEAL else (COPPER_WASH if col==COPPER else RUST_WASH)}" stroke="{col}" stroke-opacity="0.45" stroke-width="1"/>',
+                f'    <text x="{tx+50}" y="427" text-anchor="middle" font-family=\'{FONT_MONO}\' font-size="13" font-weight="700" fill="{col}">{yr}</text>',
+                f'    <text x="{tx+90}" y="416" font-family=\'{FONT_MONO}\' font-size="9.6" font-weight="700" letter-spacing="1.2" fill="{INK_PRIMARY}">{esc(title)}</text>',
+                f'    <text x="{tx+90}" y="432" font-family=\'{FONT_SANS}\' font-size="11.2" fill="{INK_SECONDARY}">{esc(l1)}</text>',
+                f'    <text x="{tx+90}" y="446" font-family=\'{FONT_SANS}\' font-size="10.4" fill="{INK_MUTED}">{esc(l2)}</text>',
+            ]
+        )
+
+    # BAND 3 — Flush 5-Stage Signal Bus Pipeline
+    parts.append(
+        band_header(0, 458, w, "01", "FAULT//LINE PROTOCOL", "5-STAGE INVESTIGATION BUS", TEAL)
+    )
+    parts.extend(
+        [
+            f'    <line x1="{xs[0]}" y1="{bus_y}" x2="{xs[-1]}" y2="{bus_y}" stroke="{BORDER_OUTER}" stroke-width="2"/>',
+            f'    <line x1="{xs[0]}" y1="{bus_y}" x2="{xs[-1]}" y2="{bus_y}" stroke="{COPPER}" stroke-width="1" stroke-dasharray="5 7" opacity="0.55"/>',
+            f'    <rect x="{xs[0]-16}" y="{bus_y-2}" width="32" height="4" rx="2" fill="url(#{uid}-copper-beam)">',
+            f'      <animateMotion dur="7.5s" repeatCount="indefinite" path="M 0 0 L {xs[-1]-xs[0]} 0"/>',
+            f'    </rect>',
+            f'    <circle cx="{xs[0]}" cy="{bus_y}" r="4.2" fill="{COPPER}">',
+            f'      <animateMotion dur="7.5s" repeatCount="indefinite" path="M 0 0 L {xs[-1]-xs[0]} 0"/>',
+            f'    </circle>',
+        ]
+    )
+    for i, (num, title, sub, col) in enumerate(stages):
         x = xs[i]
-        delay = f"{i * 1.5:.1f}s"
-        box_x = x - 98
-        parts.append(
-            f'    <rect x="{box_x}" y="138" width="196" height="100" rx="8" fill="{BG_PANEL}" stroke="{BORDER_OUTER}" stroke-width="1"/>'
+        delay = f"{i*1.5:.1f}s"
+        fill_w = TEAL_WASH if col == TEAL else (RUST_WASH if col == RUST else (COPPER_WASH if col == COPPER else SLATE_WASH))
+        parts.extend(
+            [
+                f'    <line x1="{x}" y1="{bus_y+18}" x2="{x}" y2="564" stroke="{BORDER_OUTER}" stroke-width="1.1"/>',
+                f'    <circle cx="{x}" cy="{bus_y}" r="18" fill="{BG_CARD}" stroke="{col}" stroke-width="1.5"/>',
+                f'    <circle cx="{x}" cy="{bus_y}" r="18" fill="none" stroke="{col}" stroke-width="1.2" opacity="0">',
+                f'      <animate attributeName="r" values="18;28" dur="7.5s" begin="{delay}" repeatCount="indefinite"/>',
+                f'      <animate attributeName="opacity" values="0;0.75;0;0" keyTimes="0;0.05;0.2;1" dur="7.5s" begin="{delay}" repeatCount="indefinite"/>',
+                f'    </circle>',
+                f'    <text x="{x}" y="{bus_y+4}" text-anchor="middle" font-family=\'{FONT_MONO}\' font-size="11.2" font-weight="700" fill="{col}">{num}</text>',
+                f'    <rect x="{x-98}" y="564" width="196" height="58" rx="6" fill="{BG_CARD}" stroke="{BORDER_OUTER}" stroke-width="1"/>',
+                f'    <line x1="{x-82}" y1="564" x2="{x+82}" y2="564" stroke="{col}" stroke-width="2"/>',
+                f'    <text x="{x}" y="587" text-anchor="middle" font-family=\'{FONT_MONO}\' font-size="11.8" font-weight="700" letter-spacing="1.6" fill="{INK_PRIMARY}">{title}</text>',
+                f'    <text x="{x}" y="606" text-anchor="middle" font-family=\'{FONT_SANS}\' font-size="11.2" fill="{INK_MUTED}">{esc(sub)}</text>',
+            ]
         )
-        parts.append(
-            f'    <line x1="{box_x+16}" y1="138" x2="{box_x+180}" y2="138" stroke="{col}" stroke-width="1.6" opacity="0.85"/>'
-        )
-        # Vertical stem connecting bus node to card
-        parts.append(
-            f'    <line x1="{x}" y1="{bus_y+18}" x2="{x}" y2="138" stroke="{BORDER_OUTER}" stroke-width="1.2"/>'
-        )
-        # Node diamond on bus
-        parts.append(
-            f'    <circle cx="{x}" cy="{bus_y}" r="22" fill="{BG_PLATE}" stroke="{BORDER_OUTER}" stroke-width="1.1"/>'
-        )
-        parts.append(
-            f'    <circle cx="{x}" cy="{bus_y}" r="16" fill="{BG_PANEL}" stroke="{col}" stroke-width="1.4">'
-            f'<animate attributeName="stroke-opacity" values="0.45;1;0.45" dur="7.5s" begin="{delay}" repeatCount="indefinite"/></circle>'
-        )
-        parts.append(
-            f'    <circle cx="{x}" cy="{bus_y}" r="16" fill="none" stroke="{col}" stroke-width="1.2" opacity="0">'
-            f'<animate attributeName="r" values="16;28" dur="7.5s" begin="{delay}" repeatCount="indefinite"/>'
-            f'<animate attributeName="opacity" values="0;0.75;0;0" keyTimes="0;0.05;0.2;1" dur="7.5s" begin="{delay}" repeatCount="indefinite"/></circle>'
-        )
-        parts.append(
-            f'    <text x="{x}" y="{bus_y+4.5}" text-anchor="middle" font-family=\'{FONT_MONO}\' font-size="12" font-weight="700" fill="{col}">{num}</text>'
-        )
-        # Direction chevron between nodes
         if i < len(stages) - 1:
             mx = (xs[i] + xs[i + 1]) / 2
             parts.append(
-                f'    <path d="M {mx-4} {bus_y-5} L {mx+4} {bus_y} L {mx-4} {bus_y+5}" fill="none" stroke="{INK_LABEL}" stroke-width="1.4"/>'
+                f'    <path d="M {mx-4} {bus_y-4.5} L {mx+4} {bus_y} L {mx-4} {bus_y+4.5}" fill="none" stroke="{INK_MUTED}" stroke-width="1.3"/>'
             )
-        # Card text
-        parts.append(
-            f'    <text x="{x}" y="164" text-anchor="middle" font-family=\'{FONT_MONO}\' font-size="12.6" font-weight="700" letter-spacing="2" fill="{INK_PRIMARY}">{title}</text>'
-        )
-        parts.append(
-            f'    <text x="{x}" y="184" text-anchor="middle" font-family=\'{FONT_MONO}\' font-size="10.2" letter-spacing="0.7" fill="{col}">{esc(sub)}</text>'
-        )
-        parts.append(
-            f'    <line x1="{box_x+24}" y1="196" x2="{box_x+172}" y2="196" stroke="{RULE}" stroke-width="0.8"/>'
-        )
-        parts.append(
-            f'    <text x="{x}" y="214" text-anchor="middle" font-family=\'{FONT_SANS}\' font-size="11.8" fill="{INK_MUTED}">{esc(l1)}</text>'
-        )
-        parts.append(
-            f'    <text x="{x}" y="230" text-anchor="middle" font-family=\'{FONT_SANS}\' font-size="11.8" fill="{INK_MUTED}">{esc(l2)}</text>'
-        )
-
     parts.append("  </g>")
     return svg_wrap(
         w,
         h,
-        "Research Methodology — 5-Stage Signal Bus",
-        "Animated five-stage vulnerability research pipeline moving from surface mapping and patch diffing through invariant analysis, controlled PoC verification, and defensive tooling.",
+        "Abdualhadi Khalifa — FAULT//LINE Unified Observatory Board",
+        "Warm archival edition hero plate combining identity, animated optical fault reticle, 2024–2026 research evolution timeline, and 5-stage investigation pipeline.",
         defs,
         "\n".join(parts),
     )
 
 
 # ---------------------------------------------------------------------------
-# 5. FLAGSHIP CASE PLATE 01 — PHP2Shell Dual Artifact (1200 x 390)
+# COMPACT NAVIGATION KEYS (236 x 40) & CHANNEL CHIPS (166 x 34)
 # ---------------------------------------------------------------------------
-def build_case_php2shell() -> str:
-    w, h = 1200, 390
-    uid = "p2s"
-    defs = common_defs(uid, w, h) + f'''
-    <marker id="{uid}-arr-red" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto">
-      <path d="M 0 0 L 7 3.5 L 0 7 Z" fill="{CRIMSON}"/>
-    </marker>
-    <marker id="{uid}-arr-teal" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto">
-      <path d="M 0 0 L 7 3.5 L 0 7 Z" fill="{TEAL}"/>
-    </marker>
-    <marker id="{uid}-arr-amber" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto">
-      <path d="M 0 0 L 7 3.5 L 0 7 Z" fill="{AMBER}"/>
-    </marker>'''
-
-    body = [
-        plate_frame(uid, w, h, grid_opacity=0.35, ticks=True),
-        f'  <g clip-path="url(#{uid}-clip)">',
-        f'    <ellipse cx="930" cy="210" rx="220" ry="150" fill="url(#{uid}-teal-glow)" opacity="0.28"/>',
-        f'    <ellipse cx="480" cy="195" rx="210" ry="120" fill="url(#{uid}-red-glow)" opacity="0.32"/>',
-        # Header band
-        f'    <text x="52" y="44" font-family=\'{FONT_MONO}\' font-size="10.4" letter-spacing="2" fill="{AMBER}">CASE 01  //  DUAL RELEASE — RESEARCH MONOGRAPH + DEFENSIVE AUDITOR</text>',
-        tag_pill(978, 28, 170, "PUBLISHED · OCT 2026", TEAL, TEAL_DIM),
-        f'    <line x1="52" y1="60" x2="1148" y2="60" stroke="{RULE}" stroke-width="0.9"/>',
-        # Left title & summary column (strictly within x=52..440!)
-        f'    <text x="52" y="96" font-family=\'{FONT_SANS}\' font-size="30" font-weight="700" letter-spacing="1" fill="{INK_PRIMARY}">PHP2Shell</text>',
-        f'    <text x="52" y="121" font-family=\'{FONT_SANS}\' font-size="19.5" font-weight="400" letter-spacing="1.4" fill="{INK_SECONDARY}">Engine Analysis &amp; Auditor</text>',
-        f'    <text x="52" y="143" font-family=\'{FONT_MONO}\' font-size="10.4" letter-spacing="0.8" fill="{CRIMSON}">CVE-2026-109618 · CVE-2026-109619</text>',
-        f'    <text x="52" y="167" font-family=\'{FONT_SANS}\' font-size="12.6" fill="{INK_SECONDARY}">How OOM longjmp() bailouts leave request memory</text>',
-        f'    <text x="52" y="185" font-family=\'{FONT_SANS}\' font-size="12.6" fill="{INK_SECONDARY}">uninitialized or persist stale global pointers across</text>',
-        f'    <text x="52" y="203" font-family=\'{FONT_SANS}\' font-size="12.6" fill="{INK_SECONDARY}">reused PHP workers — paired with a passive scanner.</text>',
-        # Artifact A pill block
-        f'    <rect x="52" y="222" width="388" height="62" rx="6" fill="{BG_PANEL}" stroke="{BORDER_OUTER}" stroke-width="1"/>',
-        f'    <line x1="52" y1="234" x2="52" y2="272" stroke="{CRIMSON}" stroke-width="2.5"/>',
-        f'    <text x="68" y="244" font-family=\'{FONT_MONO}\' font-size="11.2" font-weight="700" letter-spacing="1" fill="{INK_PRIMARY}">01 · Deep Technical Report</text>',
-        f'    <text x="68" y="263" font-family=\'{FONT_SANS}\' font-size="12.1" fill="{INK_MUTED}">12-section monograph · Zend patch diff · SAPI risk matrix</text>',
-        f'    <text x="68" y="278" font-family=\'{FONT_SANS}\' font-size="11.6" fill="{INK_LABEL}">Docker lab (8.4.26 vs 8.4.27) · DFIR &amp; mitigations</text>',
-        # Artifact B pill block
-        f'    <rect x="52" y="294" width="388" height="62" rx="6" fill="{BG_PANEL}" stroke="{BORDER_OUTER}" stroke-width="1"/>',
-        f'    <line x1="52" y1="306" x2="52" y2="344" stroke="{TEAL}" stroke-width="2.5"/>',
-        f'    <text x="68" y="316" font-family=\'{FONT_MONO}\' font-size="11.2" font-weight="700" letter-spacing="1" fill="{INK_PRIMARY}">02 · Php2shell-Scanner (Python v1.0.0)</text>',
-        f'    <text x="68" y="335" font-family=\'{FONT_SANS}\' font-size="12.1" fill="{INK_MUTED}">SOC / CERT / DevOps passive exposure &amp; INI auditor</text>',
-        f'    <text x="68" y="350" font-family=\'{FONT_SANS}\' font-size="11.6" fill="{INK_LABEL}">Benign multipart check · --local-audit · JSON/CSV/MD</text>',
-        # Right Schematic Panel: Engine Fault Flow Cutaway
-        f'    <rect x="468" y="78" width="680" height="278" rx="8" fill="#080C12" stroke="{BORDER_OUTER}" stroke-width="1"/>',
-        f'    <text x="486" y="100" font-family=\'{FONT_MONO}\' font-size="10" letter-spacing="1.8" fill="{INK_LABEL}">FIG 1.1 — PHP WORKER REQUEST LIFECYCLE &amp; STALE-STATE PATH</text>',
-        f'    <line x1="486" y1="108" x2="1130" y2="108" stroke="{RULE}" stroke-width="0.8"/>',
-        # Stage boxes — Request N
-        f'    <text x="486" y="132" font-family=\'{FONT_MONO}\' font-size="9.5" letter-spacing="1.5" fill="{INK_MUTED}">REQUEST N</text>',
-        # RINIT
-        f'    <rect x="486" y="144" width="110" height="44" rx="5" fill="{BG_PANEL}" stroke="{BORDER_OUTER}" stroke-width="1"/>',
-        f'    <text x="541" y="164" text-anchor="middle" font-family=\'{FONT_MONO}\' font-size="11" font-weight="700" fill="{INK_PRIMARY}">RINIT</text>',
-        f'    <text x="541" y="179" text-anchor="middle" font-family=\'{FONT_MONO}\' font-size="8.8" fill="{INK_LABEL}">heap setup</text>',
-        # rfc1867 / session
-        f'    <rect x="626" y="144" width="144" height="44" rx="5" fill="{BG_PANEL}" stroke="{AMBER}" stroke-width="1.2"/>',
-        f'    <text x="698" y="164" text-anchor="middle" font-family=\'{FONT_MONO}\' font-size="10.4" font-weight="700" fill="{AMBER}">rfc1867 / session</text>',
-        f'    <text x="698" y="179" text-anchor="middle" font-family=\'{FONT_MONO}\' font-size="8.8" fill="{INK_MUTED}">partial init window</text>',
-        # OOM bailout fault node
-        f'    <rect x="802" y="144" width="136" height="44" rx="5" fill="{CRIMSON_DIM}" stroke="{CRIMSON}" stroke-width="1.4"/>',
-        f'    <text x="870" y="163" text-anchor="middle" font-family=\'{FONT_MONO}\' font-size="10.5" font-weight="700" fill="{INK_PRIMARY}">zend_bailout()</text>',
-        f'    <text x="870" y="179" text-anchor="middle" font-family=\'{FONT_MONO}\' font-size="8.8" fill="{CRIMSON}">OOM longjmp()</text>',
-        # RSHUTDOWN
-        f'    <rect x="970" y="144" width="154" height="44" rx="5" fill="{BG_PANEL}" stroke="{CRIMSON}" stroke-width="1.1"/>',
-        f'    <text x="1047" y="163" text-anchor="middle" font-family=\'{FONT_MONO}\' font-size="10.4" font-weight="700" fill="{INK_PRIMARY}">RSHUTDOWN</text>',
-        f'    <text x="1047" y="179" text-anchor="middle" font-family=\'{FONT_MONO}\' font-size="8.8" fill="{CRIMSON}">CVE-2026-109618</text>',
-        # Connecting arrows Req N
-        f'    <line x1="596" y1="166" x2="622" y2="166" stroke="{INK_LABEL}" stroke-width="1.3" marker-end="url(#{uid}-arr-amber)"/>',
-        f'    <line x1="770" y1="166" x2="798" y2="166" stroke="{AMBER}" stroke-width="1.4" marker-end="url(#{uid}-arr-red)"/>',
-        f'    <line x1="938" y1="166" x2="966" y2="166" stroke="{CRIMSON}" stroke-width="1.4" marker-end="url(#{uid}-arr-red)"/>',
-        # Animated fault pulse traveling across Request N
-        f'    <circle r="3.4" fill="{CRIMSON}">',
-        f'      <animateMotion dur="4.2s" repeatCount="indefinite" path="M 541 166 L 1047 166"/>',
-        f'      <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.1;0.9;1" dur="4.2s" repeatCount="indefinite"/>',
-        f'    </circle>',
-        # Dangling Global Pointer persistence arc -> Request N+1
-        f'    <path d="M 870 188 L 870 226 L 560 226 L 560 252" fill="none" stroke="{CRIMSON}" stroke-width="1.5" stroke-dasharray="6 4" marker-end="url(#{uid}-arr-red)">',
-        f'      <animate attributeName="stroke-dashoffset" from="20" to="0" dur="1.4s" repeatCount="indefinite"/>',
-        f'    </path>',
-        f'    <rect x="646" y="214" width="166" height="22" rx="4" fill="#1A0F10" stroke="{CRIMSON}" stroke-width="0.9"/>',
-        f'    <text x="729" y="229" text-anchor="middle" font-family=\'{FONT_MONO}\' font-size="9.2" letter-spacing="0.8" fill="{CRIMSON}">STALE EG / PS POINTER</text>',
-        # Request N+1 reused worker
-        f'    <text x="486" y="274" font-family=\'{FONT_MONO}\' font-size="9.5" letter-spacing="1.5" fill="{INK_MUTED}">REQUEST N+1</text>',
-        f'    <rect x="486" y="256" width="168" height="48" rx="5" fill="{CRIMSON_DIM}" stroke="{CRIMSON}" stroke-width="1.2" opacity="0.92"/>',
-        f'    <text x="570" y="276" text-anchor="middle" font-family=\'{FONT_MONO}\' font-size="10" font-weight="700" fill="{INK_PRIMARY}">DEREF DANGLING PTR</text>',
-        f'    <text x="570" y="293" text-anchor="middle" font-family=\'{FONT_MONO}\' font-size="8.9" fill="{CRIMSON}">CVE-2026-109619 · UAF</text>',
-        # Right bottom: SAPI Risk + Defensive Auditor Panel
-        f'    <rect x="688" y="256" width="436" height="84" rx="6" fill="{BG_PANEL}" stroke="{TEAL}" stroke-opacity="0.5" stroke-width="1"/>',
-        f'    <text x="706" y="276" font-family=\'{FONT_MONO}\' font-size="9.6" letter-spacing="1.4" fill="{TEAL}">SAPI EXPOSURE &amp; DEFENSIVE AUDIT</text>',
-        # Compact SAPI bar rows
-        f'    <text x="706" y="298" font-family=\'{FONT_MONO}\' font-size="9.6" fill="{INK_SECONDARY}">mod_php / FrankenPHP</text>',
-        f'    <rect x="866" y="289" width="174" height="8" rx="3" fill="#171E28"/>',
-        f'    <rect x="866" y="289" width="162" height="8" rx="3" fill="{CRIMSON}"/>',
-        f'    <text x="1052" y="297" font-family=\'{FONT_MONO}\' font-size="9" fill="{CRIMSON}">CRITICAL</text>',
-        f'    <text x="706" y="317" font-family=\'{FONT_MONO}\' font-size="9.6" fill="{INK_SECONDARY}">PHP-FPM / LSAPI</text>',
-        f'    <rect x="866" y="308" width="174" height="8" rx="3" fill="#171E28"/>',
-        f'    <rect x="866" y="308" width="118" height="8" rx="3" fill="{AMBER}"/>',
-        f'    <text x="1052" y="316" font-family=\'{FONT_MONO}\' font-size="9" fill="{AMBER}">HIGH</text>',
-        f'    <text x="706" y="334" font-family=\'{FONT_MONO}\' font-size="9.2" fill="{TEAL}">✓ Zero exploit payloads · Non-destructive check</text>',
-        # Fix tiny overlap of REQUEST N+1 label by moving it cleanly below box
-        f'  </g>',
-    ]
-    # Replace the REQUEST N+1 text position cleanly
-    out = "\n".join(body).replace(
-        f'y="274" font-family=\'{FONT_MONO}\' font-size="9.5" letter-spacing="1.5" fill="{INK_MUTED}">REQUEST N+1',
-        f'y="324" font-family=\'{FONT_MONO}\' font-size="9.5" letter-spacing="1.5" fill="{INK_MUTED}">REQUEST N+1 (SAME WORKER)',
-    )
-    return svg_wrap(
-        w,
-        h,
-        "Case 01 — PHP2Shell Analysis & Defensive Scanner",
-        "Architectural diagram of CVE-2026-109618 and CVE-2026-109619 showing PHP OOM longjmp bailout leaving uninitialized shutdown memory and stale cross-request pointers, paired with the non-destructive Php2shell-Scanner.",
-        defs,
-        out,
-    )
-
-
-# ---------------------------------------------------------------------------
-# 6. CASE PLATE 02 — ZeroHuntAI AST / Taint Engine (1200 x 308)
-# ---------------------------------------------------------------------------
-def build_case_zerohunt() -> str:
-    w, h = 1200, 322
-    uid = "zha"
-    defs = common_defs(uid, w, h)
-
-    # AST nodes shifted cleanly below FIG 2.1 label (y: 132..246)
-    nodes = [
-        (556, 152, "SOURCE", "input()", TEAL, 25),
-        (680, 134, "AST", "parse()", INK_SECONDARY, 22),
-        (680, 212, "RULE", "yaml match", AMBER, 22),
-        (824, 156, "FLOW", "taint prop", AMBER, 22),
-        (824, 240, "DEPS", "config/env", INK_LABEL, 22),
-        (966, 156, "SINK", "exec / sql", CRIMSON, 22),
-        (966, 240, "SCORE", "heuristic*", AMBER, 22),
-        (1088, 196, "OUT", "html/json", TEAL, 23),
-    ]
-    edges = [
-        (0, 1, TEAL),
-        (0, 2, AMBER),
-        (1, 3, INK_SECONDARY),
-        (2, 3, AMBER),
-        (2, 4, INK_LABEL),
-        (3, 5, CRIMSON),
-        (3, 6, AMBER),
-        (4, 6, INK_LABEL),
-        (5, 7, CRIMSON),
-        (6, 7, TEAL),
-    ]
-
-    edge_svg = []
-    for a, b, col in edges:
-        x1, y1 = nodes[a][0], nodes[a][1]
-        x2, y2 = nodes[b][0], nodes[b][1]
-        dash = ' stroke-dasharray="4 4"' if col == INK_LABEL else ""
-        edge_svg.append(
-            f'    <line x1="{x1}" y1="{y1}" x2="{x2}" y2="{y2}" stroke="{col}" stroke-width="1.4" opacity="0.72"{dash}/>'
-        )
-
-    # Animated taint packet from SOURCE -> AST -> FLOW -> SINK -> OUT
-    taint_path = "M 556 152 L 680 134 L 824 156 L 966 156 L 1088 196"
-    rule_path = "M 556 152 L 680 212 L 824 156 L 966 240 L 1088 196"
-
-    node_svg = []
-    for cx, cy, tag, sub, col, rad in nodes:
-        fs = 8.4 if len(tag) >= 6 else 9.0
-        node_svg.append(
-            f'    <circle cx="{cx}" cy="{cy}" r="{rad}" fill="{BG_PLATE}" stroke="{col}" stroke-width="1.4"/>'
-        )
-        node_svg.append(
-            f'    <text x="{cx}" y="{cy+3.2}" text-anchor="middle" font-family=\'{FONT_MONO}\' font-size="{fs}" font-weight="700" fill="{col}">{tag}</text>'
-        )
-        node_svg.append(
-            f'    <text x="{cx}" y="{cy+rad+14}" text-anchor="middle" font-family=\'{FONT_MONO}\' font-size="9" fill="{INK_MUTED}">{esc(sub)}</text>'
-        )
-
-    body = [
-        plate_frame(uid, w, h, grid_opacity=0.35, ticks=True),
-        f'  <g clip-path="url(#{uid}-clip)">',
-        f'    <ellipse cx="940" cy="175" rx="200" ry="125" fill="url(#{uid}-amber-glow)" opacity="0.28"/>',
-        f'    <text x="52" y="44" font-family=\'{FONT_MONO}\' font-size="10.4" letter-spacing="2" fill="{AMBER}">CASE 02  //  STATIC &amp; MULTI-MODULE SOURCE SECURITY SCANNER</text>',
-        tag_pill(950, 28, 198, "ACTIVE PROTOTYPE · PYTHON", AMBER, AMBER_DIM),
-        f'    <line x1="52" y1="60" x2="1148" y2="60" stroke="{RULE}" stroke-width="0.9"/>',
-        # Left description
-        f'    <text x="52" y="102" font-family=\'{FONT_SANS}\' font-size="30" font-weight="700" letter-spacing="1" fill="{INK_PRIMARY}">ZeroHuntAI</text>',
-        f'    <text x="52" y="128" font-family=\'{FONT_MONO}\' font-size="11.2" letter-spacing="0.9" fill="{TEAL}">AST PARSING · YAML RULES · DATAFLOW · FLASK / CLI</text>',
-        f'    <text x="52" y="160" font-family=\'{FONT_SANS}\' font-size="13.2" fill="{INK_SECONDARY}">Modular scanner ingesting local directories or GitHub</text>',
-        f'    <text x="52" y="180" font-family=\'{FONT_SANS}\' font-size="13.2" fill="{INK_SECONDARY}">URLs to trace risky sinks, secrets, and data paths with</text>',
-        f'    <text x="52" y="200" font-family=\'{FONT_SANS}\' font-size="13.2" fill="{INK_SECONDARY}">interactive HTML call-graph and JSON report output.</text>',
-        # Transparency note
-        f'    <rect x="52" y="224" width="402" height="66" rx="6" fill="{BG_PANEL}" stroke="{AMBER}" stroke-opacity="0.45" stroke-width="0.9"/>',
-        f'    <text x="68" y="246" font-family=\'{FONT_MONO}\' font-size="9.6" font-weight="700" letter-spacing="1" fill="{AMBER}">IMPLEMENTATION NOTE</text>',
-        f'    <text x="68" y="264" font-family=\'{FONT_SANS}\' font-size="11.4" fill="{INK_MUTED}">Core scanner, AST, YAML rules &amp; reporting are implemented.</text>',
-        f'    <text x="68" y="280" font-family=\'{FONT_SANS}\' font-size="11.4" fill="{INK_LABEL}">*ai_model.py uses a rule-based placeholder awaiting LLM wiring.</text>',
-        # Right AST/Taint canvas
-        f'    <rect x="478" y="76" width="670" height="218" rx="8" fill="#080C12" stroke="{BORDER_OUTER}" stroke-width="1"/>',
-        f'    <text x="496" y="96" font-family=\'{FONT_MONO}\' font-size="9.6" letter-spacing="1.6" fill="{INK_LABEL}">FIG 2.1 — SOURCE-TO-SINK TAINT PROPAGATION GRAPH</text>',
-        f'    <line x1="496" y1="104" x2="1130" y2="104" stroke="{RULE_SOFT}" stroke-width="0.8"/>',
-        *edge_svg,
-        f'    <circle r="4" fill="{CRIMSON}"><animateMotion dur="4.4s" repeatCount="indefinite" path="{taint_path}"/></circle>',
-        f'    <circle r="3.2" fill="{AMBER}"><animateMotion dur="5.6s" begin="1.1s" repeatCount="indefinite" path="{rule_path}"/></circle>',
-        *node_svg,
-        f'  </g>',
-    ]
-    return svg_wrap(
-        w,
-        h,
-        "Case 02 — ZeroHuntAI Source Vulnerability Scanner",
-        "AST and taint-flow visualization for ZeroHuntAI, noting honestly that its AI risk scorer is currently a rule-based placeholder awaiting LLM integration.",
-        defs,
-        "\n".join(body),
-    )
-
-
-# ---------------------------------------------------------------------------
-# 7. CASE PLATE 03 — Apache Tomcat Research Pair (1200 x 308)
-# ---------------------------------------------------------------------------
-def build_case_tomcat() -> str:
-    w, h = 1200, 308
-    uid = "tct"
-    defs = common_defs(uid, w, h) + f'''
-    <marker id="{uid}-arr-a" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto">
-      <path d="M 0 0 L 7 3.5 L 0 7 Z" fill="{AMBER}"/>
-    </marker>
-    <marker id="{uid}-arr-r" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto">
-      <path d="M 0 0 L 7 3.5 L 0 7 Z" fill="{CRIMSON}"/>
-    </marker>'''
-
-    body = [
-        plate_frame(uid, w, h, grid_opacity=0.34, ticks=True),
-        f'  <g clip-path="url(#{uid}-clip)">',
-        f'    <text x="52" y="44" font-family=\'{FONT_MONO}\' font-size="10.4" letter-spacing="2" fill="{AMBER}">CASE 03  //  APACHE TOMCAT VULNERABILITY &amp; DETECTION PAIR</text>',
-        tag_pill(972, 28, 176, "PUBLISHED · MAR–APR 25", INK_SECONDARY, BG_PANEL),
-        f'    <line x1="52" y1="60" x2="1148" y2="60" stroke="{RULE}" stroke-width="0.9"/>',
-        # Split divider
-        f'    <line x1="600" y1="78" x2="600" y2="278" stroke="{RULE}" stroke-width="1" stroke-dasharray="3 5"/>',
-        # Left Half — CVE-2025-24813
-        f'    <text x="52" y="96" font-family=\'{FONT_MONO}\' font-size="11.5" font-weight="700" letter-spacing="1.4" fill="{CRIMSON}">CVE-2025-24813  ·  AUTOMATED POC</text>',
-        f'    <text x="52" y="124" font-family=\'{FONT_SANS}\' font-size="22" font-weight="700" fill="{INK_PRIMARY}">Tomcat Session Deserialization</text>',
-        f'    <text x="52" y="148" font-family=\'{FONT_SANS}\' font-size="13.1" fill="{INK_MUTED}">Tests HTTP PUT writability, uploads a serialized session payload,</text>',
-        f'    <text x="52" y="166" font-family=\'{FONT_SANS}\' font-size="13.1" fill="{INK_MUTED}">triggers deserialization via GET /index.jsp, and cleans up temp files.</text>',
-        # Mini schematic A
-        f'    <rect x="52" y="186" width="516" height="90" rx="7" fill="#080C12" stroke="{BORDER_OUTER}" stroke-width="1"/>',
-        f'    <rect x="70" y="210" width="118" height="42" rx="4" fill="{BG_PANEL}" stroke="{AMBER}" stroke-width="1.1"/>',
-        f'    <text x="129" y="229" text-anchor="middle" font-family=\'{FONT_MONO}\' font-size="10.2" font-weight="700" fill="{AMBER}">HTTP PUT</text>',
-        f'    <text x="129" y="244" text-anchor="middle" font-family=\'{FONT_MONO}\' font-size="8.6" fill="{INK_MUTED}">payload.ser</text>',
-        f'    <rect x="242" y="210" width="146" height="42" rx="4" fill="{BG_PANEL}" stroke="{BORDER_OUTER}" stroke-width="1"/>',
-        f'    <text x="315" y="229" text-anchor="middle" font-family=\'{FONT_MONO}\' font-size="9.6" fill="{INK_PRIMARY}">/sessions/*.session</text>',
-        f'    <text x="315" y="244" text-anchor="middle" font-family=\'{FONT_MONO}\' font-size="8.6" fill="{INK_LABEL}">HTTP 409 / writable</text>',
-        f'    <rect x="442" y="210" width="108" height="42" rx="4" fill="{CRIMSON_DIM}" stroke="{CRIMSON}" stroke-width="1.2"/>',
-        f'    <text x="496" y="229" text-anchor="middle" font-family=\'{FONT_MONO}\' font-size="9.8" font-weight="700" fill="{INK_PRIMARY}">DESERIALIZE</text>',
-        f'    <text x="496" y="244" text-anchor="middle" font-family=\'{FONT_MONO}\' font-size="8.6" fill="{CRIMSON}">GET trigger</text>',
-        f'    <line x1="188" y1="231" x2="238" y2="231" stroke="{AMBER}" stroke-width="1.4" marker-end="url(#{uid}-arr-a)"/>',
-        f'    <line x1="388" y1="231" x2="438" y2="231" stroke="{CRIMSON}" stroke-width="1.4" marker-end="url(#{uid}-arr-r)"/>',
-        f'    <circle r="3.2" fill="{AMBER}"><animateMotion dur="3.6s" repeatCount="indefinite" path="M 188 231 L 438 231"/></circle>',
-        # Right Half — CVE-2025-31650 TomcatKiller
-        f'    <text x="632" y="96" font-family=\'{FONT_MONO}\' font-size="11.5" font-weight="700" letter-spacing="1.4" fill="{AMBER}">CVE-2025-31650  ·  DETECTION TOOL</text>',
-        f'    <text x="632" y="124" font-family=\'{FONT_SANS}\' font-size="22" font-weight="700" fill="{INK_PRIMARY}">TomcatKiller (HTTP/2 Leak)</text>',
-        f'    <text x="632" y="148" font-family=\'{FONT_SANS}\' font-size="13.1" fill="{INK_MUTED}">Python detector targeting Apache Tomcat 10.1.10–10.1.39 for</text>',
-        f'    <text x="632" y="166" font-family=\'{FONT_SANS}\' font-size="13.1" fill="{INK_MUTED}">invalid HTTP/2 priority-header memory leak DoS conditions.</text>',
-        # Mini schematic B: Animated Heap Pressure Gauge
-        f'    <rect x="632" y="186" width="516" height="90" rx="7" fill="#080C12" stroke="{BORDER_OUTER}" stroke-width="1"/>',
-        f'    <text x="652" y="210" font-family=\'{FONT_MONO}\' font-size="9.5" letter-spacing="1.2" fill="{INK_LABEL}">HTTP/2 INVALID PRIORITY FRAMES</text>',
-        # Animated frames
-        f'    <rect x="652" y="220" width="46" height="18" rx="3" fill="{AMBER_DIM}" stroke="{AMBER}" stroke-width="1"/>',
-        f'    <text x="675" y="232.5" text-anchor="middle" font-family=\'{FONT_MONO}\' font-size="8.2" fill="{AMBER}">PRI#1</text>',
-        f'    <rect x="706" y="220" width="46" height="18" rx="3" fill="{AMBER_DIM}" stroke="{AMBER}" stroke-width="1"/>',
-        f'    <text x="729" y="232.5" text-anchor="middle" font-family=\'{FONT_MONO}\' font-size="8.2" fill="{AMBER}">PRI#2</text>',
-        f'    <rect x="760" y="220" width="46" height="18" rx="3" fill="{CRIMSON_DIM}" stroke="{CRIMSON}" stroke-width="1"/>',
-        f'    <text x="783" y="232.5" text-anchor="middle" font-family=\'{FONT_MONO}\' font-size="8.2" fill="{CRIMSON}">PRI#N</text>',
-        f'    <line x1="814" y1="229" x2="862" y2="229" stroke="{CRIMSON}" stroke-width="1.3" stroke-dasharray="4 3" marker-end="url(#{uid}-arr-r)"/>',
-        # JVM heap meter
-        f'    <text x="876" y="210" font-family=\'{FONT_MONO}\' font-size="9.5" letter-spacing="1.2" fill="{INK_SECONDARY}">JVM HEAP PRESSURE</text>',
-        f'    <rect x="876" y="220" width="248" height="18" rx="4" fill="#131923" stroke="{BORDER_OUTER}" stroke-width="1"/>',
-        f'    <rect x="878" y="222" width="140" height="14" rx="3" fill="{AMBER}">',
-        f'      <animate attributeName="width" values="64;182;234;182;64" dur="6.2s" repeatCount="indefinite"/>',
-        f'      <animate attributeName="fill" values="{AMBER};{AMBER};{CRIMSON};{AMBER};{AMBER}" dur="6.2s" repeatCount="indefinite"/>',
-        f'    </rect>',
-        f'    <text x="876" y="258" font-family=\'{FONT_MONO}\' font-size="9.2" fill="{CRIMSON}">→ OutOfMemoryError threshold</text>',
-        f'  </g>',
-    ]
-    return svg_wrap(
-        w,
-        h,
-        "Case 03 — Apache Tomcat Research Pair",
-        "Split technical schematic showing CVE-2025-24813 session upload deserialization PoC and CVE-2025-31650 TomcatKiller HTTP/2 memory-leak detector.",
-        defs,
-        "\n".join(body),
-    )
-
-
-# ---------------------------------------------------------------------------
-# 8. CASE PLATE 04 — 4-Quadrant Web & Utility Engineering Suite (1200 x 320)
-# ---------------------------------------------------------------------------
-def build_case_web_suite() -> str:
-    w, h = 1200, 320
-    uid = "wbs"
-    defs = common_defs(uid, w, h)
-
-    cards = [
-        (
-            "CVE-2026-32475 · POC",
-            "Elementor Pro",
-            "Upload Loop Desync",
-            "Empty UPLOAD_ERR_NO_FILE part",
-            "bypasses validation() while",
-            "process_field() moves .php.",
-            "Credit: Tin Pham / Patchstack",
-            CRIMSON,
-            "loop",
-        ),
-        (
-            "CVE-2026-19598 · POC",
-            "Pods WordPress",
-            "Auth Check Continuation",
-            "Async aiohttp PoC testing",
-            "non-terminating pods_error()",
-            "via admin-ajax.php (<= 3.3.9).",
-            "Credit: Wordfence Threat Intel",
-            CRIMSON,
-            "gate",
-        ),
-        (
-            "PYTHON TOOL · SEP 2024",
-            "MetaInjector",
-            "Metadata Payload Lab",
-            "Injects Base64 / URL-encoded",
-            "security test payloads into",
-            "JPEG, PNG & SVG metadata.",
-            "Pillow · piexif · ElementTree",
-            AMBER,
-            "meta",
-        ),
-        (
-            "PYTHON TOOL · MAY 2024",
-            "403Ruaad",
-            "Access-Control Prober",
-            "Evaluates 403 bypasses via",
-            "path encoding, verb swaps,",
-            "headers & response diffing.",
-            "URL / Dot / Header / Method",
-            TEAL,
-            "lock",
-        ),
-    ]
-
-    def glyph(kind: str, x: float, y: float, col: str) -> str:
-        if kind == "loop":
-            return f'''    <rect x="{x}" y="{y}" width="36" height="10" rx="2" fill="none" stroke="{TEAL}" stroke-width="1.2"/>
-    <rect x="{x}" y="{y+16}" width="36" height="10" rx="2" fill="none" stroke="{col}" stroke-width="1.3"/>
-    <path d="M {x+40} {y+5} L {x+46} {y+5} M {x+40} {y+21} L {x+52} {y+21}" stroke="{col}" stroke-width="1.4"/>
-    <circle cx="{x+54}" cy="{y+21}" r="3" fill="{col}"/>'''
-        if kind == "gate":
-            return f'''    <rect x="{x}" y="{y+2}" width="18" height="22" rx="2" fill="none" stroke="{col}" stroke-width="1.3"/>
-    <line x1="{x+9}" y1="{y+8}" x2="{x+9}" y2="{y+18}" stroke="{col}" stroke-width="1.4"/>
-    <path d="M {x+20} {y+13} L {x+52} {y+13}" stroke="{col}" stroke-width="1.4" stroke-dasharray="4 3"/>
-    <polygon points="{x+52},{y+9} {x+60},{y+13} {x+52},{y+17}" fill="{col}"/>'''
-        if kind == "meta":
-            return f'''    <rect x="{x}" y="{y+1}" width="34" height="24" rx="2" fill="none" stroke="{INK_SECONDARY}" stroke-width="1.2"/>
-    <rect x="{x+6}" y="{y+7}" width="22" height="12" rx="1" fill="{AMBER_DIM}" stroke="{col}" stroke-width="1.1"/>
-    <line x1="{x+38}" y1="{y+13}" x2="{x+56}" y2="{y+13}" stroke="{col}" stroke-width="1.3"/>
-    <circle cx="{x+56}" cy="{y+13}" r="2.8" fill="{col}"/>'''
-        return f'''    <rect x="{x}" y="{y+2}" width="24" height="22" rx="2" fill="none" stroke="{INK_SECONDARY}" stroke-width="1.2"/>
-    <text x="{x+12}" y="{y+16.5}" text-anchor="middle" font-family='{FONT_MONO}' font-size="8.2" font-weight="700" fill="{CRIMSON}">403</text>
-    <path d="M {x+26} {y+13} C {x+36} {y-2}, {x+44} {y+28}, {x+58} {y+13}" fill="none" stroke="{col}" stroke-width="1.4"/>
-    <circle cx="{x+58}" cy="{y+13}" r="2.8" fill="{col}"/>'''
-
-    body = [
-        plate_frame(uid, w, h, grid_opacity=0.32, ticks=True),
-        f'  <g clip-path="url(#{uid}-clip)">',
-        f'    <text x="52" y="44" font-family=\'{FONT_MONO}\' font-size="10.4" letter-spacing="2" fill="{AMBER}">CASE 04  //  WEB APPLICATION EXPLOIT RESEARCH &amp; SECURITY UTILITIES</text>',
-        tag_pill(978, 28, 170, "4 SELECTED MODULES", TEAL, TEAL_DIM),
-        f'    <line x1="52" y1="60" x2="1148" y2="60" stroke="{RULE}" stroke-width="0.9"/>',
-    ]
-
-    cw = 262
-    gap = 16
-    start_x = 52
-    for i, (meta, title, sub, l1, l2, l3, foot, col, gkind) in enumerate(cards):
-        cx = start_x + i * (cw + gap)
-        body.extend(
-            [
-                f'    <rect x="{cx}" y="78" width="{cw}" height="214" rx="8" fill="{BG_PANEL}" stroke="{BORDER_OUTER}" stroke-width="1"/>',
-                f'    <line x1="{cx+16}" y1="78" x2="{cx+cw-16}" y2="78" stroke="{col}" stroke-width="2" opacity="0.88"/>',
-                glyph(gkind, cx + 20, 98, col),
-                f'    <text x="{cx+20}" y="148" font-family=\'{FONT_MONO}\' font-size="9.2" letter-spacing="1.2" fill="{col}">{esc(meta)}</text>',
-                f'    <text x="{cx+20}" y="176" font-family=\'{FONT_SANS}\' font-size="21" font-weight="700" fill="{INK_PRIMARY}">{esc(title)}</text>',
-                f'    <text x="{cx+20}" y="195" font-family=\'{FONT_MONO}\' font-size="10" fill="{INK_SECONDARY}">{esc(sub)}</text>',
-                f'    <line x1="{cx+20}" y1="208" x2="{cx+cw-20}" y2="208" stroke="{RULE}" stroke-width="0.8"/>',
-                f'    <text x="{cx+20}" y="227" font-family=\'{FONT_SANS}\' font-size="12.2" fill="{INK_MUTED}">{esc(l1)}</text>',
-                f'    <text x="{cx+20}" y="244" font-family=\'{FONT_SANS}\' font-size="12.2" fill="{INK_MUTED}">{esc(l2)}</text>',
-                f'    <text x="{cx+20}" y="261" font-family=\'{FONT_SANS}\' font-size="12.2" fill="{INK_MUTED}">{esc(l3)}</text>',
-                f'    <text x="{cx+20}" y="281" font-family=\'{FONT_MONO}\' font-size="8.9" fill="{INK_LABEL}">{esc(foot)}</text>',
-            ]
-        )
-
-    body.append("  </g>")
-    return svg_wrap(
-        w,
-        h,
-        "Case 04 — Web Application Research & Utility Suite",
-        "Four-panel showcase of Elementor Pro CVE-2026-32475 PoC, Pods CVE-2026-19598 PoC, MetaInjector metadata testing tool, and 403Ruaad access-control bypass prober, with external discovery credits preserved.",
-        defs,
-        "\n".join(body),
-    )
-
-
-# ---------------------------------------------------------------------------
-# 9. SERVICES CAPABILITY CHARTER MATRIX (1200 x 430)
-# ---------------------------------------------------------------------------
-def build_services_matrix() -> str:
-    w, h = 1200, 456
-    uid = "svc"
-    defs = common_defs(uid, w, h)
-
-    services = [
-        (
-            "S-01",
-            "Vulnerability Research",
-            "Root-cause dissection, patch diffing,",
-            "engine & protocol invariant mapping,",
-            "and reproducible technical reports.",
-            "REF · PHP2Shell · jsPDF · mod_ssl",
-            CRIMSON,
-        ),
-        (
-            "S-02",
-            "Web App Security Assessment",
-            "Authorized review of file uploads,",
-            "auth/session logic, access controls,",
-            "and filter or WAF bypass vectors.",
-            "REF · Elementor · Pods · 403Ruaad",
-            AMBER,
-        ),
-        (
-            "S-03",
-            "Exploit & PoC Development",
-            "Controlled lab reproductions and PoC",
-            "engineering to validate real impact",
-            "inside strictly scoped environments.",
-            "REF · Tomcat · Ivanti · Node.js",
-            CRIMSON,
-        ),
-        (
-            "S-04",
-            "Python Security Tooling",
-            "Custom CLI scanners, multi-threaded",
-            "exposure auditors, proxy-aware probes,",
-            "and JSON / CSV / Markdown exports.",
-            "REF · Php2shell-Scanner · MetaInjector",
-            TEAL,
-        ),
-        (
-            "S-05",
-            "Automation & Code Auditing",
-            "AST and YAML rule-based source scans,",
-            "local binary & INI configuration",
-            "checks, and triage automation helpers.",
-            "REF · ZeroHuntAI · --local-audit",
-            TEAL,
-        ),
-        (
-            "S-06",
-            "Technical Advisory & Labs",
-            "Engineering briefings, SAPI exposure",
-            "matrices, isolated Docker test labs,",
-            "and prioritized remediation plans.",
-            "REF · 12-section report · DFIR guide",
-            AMBER,
-        ),
-    ]
-
-    body = [
-        plate_frame(uid, w, h, grid_opacity=0.35, ticks=True),
-        f'  <g clip-path="url(#{uid}-clip)">',
-        f'    <text x="52" y="44" font-family=\'{FONT_MONO}\' font-size="10.4" letter-spacing="2" fill="{AMBER}">CAPABILITY CHARTER  //  SERVICES GROUNDED IN DEMONSTRATED WORK</text>',
-        tag_pill(938, 28, 210, "AUTHORIZED SCOPE ONLY", TEAL, TEAL_DIM),
-        f'    <line x1="52" y1="60" x2="1148" y2="60" stroke="{RULE}" stroke-width="0.9"/>',
-    ]
-
-    cw = 352
-    ch = 162
-    gx = 20
-    gy = 20
-    sx = 52
-    sy = 80
-    for idx, (code, title, l1, l2, l3, ev, col) in enumerate(services):
-        r = idx // 3
-        c = idx % 3
-        x = sx + c * (cw + gx)
-        y = sy + r * (ch + gy)
-        body.extend(
-            [
-                f'    <rect x="{x}" y="{y}" width="{cw}" height="{ch}" rx="8" fill="{BG_PANEL}" stroke="{BORDER_OUTER}" stroke-width="1"/>',
-                f'    <line x1="{x}" y1="{y+18}" x2="{x}" y2="{y+ch-18}" stroke="{col}" stroke-width="2.2" opacity="0.88"/>',
-                f'    <text x="{x+22}" y="{y+27}" font-family=\'{FONT_MONO}\' font-size="10.2" font-weight="700" letter-spacing="1.6" fill="{col}">{code}</text>',
-                f'    <circle cx="{x+cw-22}" cy="{y+23}" r="3" fill="{col}" opacity="0.75"/>',
-                f'    <text x="{x+22}" y="{y+53}" font-family=\'{FONT_SANS}\' font-size="15.8" font-weight="700" fill="{INK_PRIMARY}">{esc(title)}</text>',
-                f'    <text x="{x+22}" y="{y+78}" font-family=\'{FONT_SANS}\' font-size="12.2" fill="{INK_SECONDARY}">{esc(l1)}</text>',
-                f'    <text x="{x+22}" y="{y+96}" font-family=\'{FONT_SANS}\' font-size="12.2" fill="{INK_SECONDARY}">{esc(l2)}</text>',
-                f'    <text x="{x+22}" y="{y+114}" font-family=\'{FONT_SANS}\' font-size="12.2" fill="{INK_SECONDARY}">{esc(l3)}</text>',
-                f'    <line x1="{x+22}" y1="{y+129}" x2="{x+cw-22}" y2="{y+129}" stroke="{RULE}" stroke-width="0.8"/>',
-                f'    <text x="{x+22}" y="{y+147}" font-family=\'{FONT_MONO}\' font-size="9.4" fill="{INK_LABEL}">{esc(ev)}</text>',
-            ]
-        )
-
-    body.append("  </g>")
-    return svg_wrap(
-        w,
-        h,
-        "Services Capability Charter",
-        "Six professional cybersecurity services grounded directly in Abdualhadi Khalifa's public research and Python tooling repositories.",
-        defs,
-        "\n".join(body),
-    )
-
-
-# ---------------------------------------------------------------------------
-# 10. CHANNEL SIGN-OFF FOOTER PLATE (1200 x 198)
-# ---------------------------------------------------------------------------
-def build_footer() -> str:
-    w, h = 1200, 198
-    uid = "ftr"
-    defs = common_defs(uid, w, h)
-
-    # Subtle animated carrier waveform across right side
-    wave_d = "M 690 98 " + " ".join(
-        f"L {690 + i*14} {98 + math.sin(i*0.62)*14 * (1 - abs(i-15)/18):.1f}"
-        for i in range(32)
-    )
-    body = [
-        plate_frame(uid, w, h, grid_opacity=0.32, ticks=True),
-        f'  <g clip-path="url(#{uid}-clip)">',
-        f'    <ellipse cx="910" cy="98" rx="220" ry="70" fill="url(#{uid}-teal-glow)" opacity="0.25"/>',
-        ak_monogram(56, 62, 1.38, uid),
-        f'    <text x="148" y="84" font-family=\'{FONT_MONO}\' font-size="10.4" letter-spacing="2.2" fill="{TEAL}">DIRECT CHANNEL  //  RESEARCH &amp; AUTHORIZED ENGAGEMENTS</text>',
-        f'    <text x="148" y="114" font-family=\'{FONT_SANS}\' font-size="24" font-weight="600" letter-spacing="1.2" fill="{INK_PRIMARY}">abdualhadi.khalifa96@gmail.com</text>',
-        f'    <text x="148" y="138" font-family=\'{FONT_MONO}\' font-size="10.6" letter-spacing="1.2" fill="{INK_MUTED}">ABDUALHADI KHALIFA  ·  @ABSHOLI7LY  ·  LIBYA</text>',
-        # Live waveform oscilloscope
-        f'    <line x1="686" y1="98" x2="1144" y2="98" stroke="{RULE}" stroke-width="1"/>',
-        f'    <path d="{wave_d}" fill="none" stroke="{TEAL}" stroke-width="1.5" opacity="0.8"/>',
-        f'    <circle r="3.2" fill="{AMBER}">',
-        f'      <animateMotion dur="5s" repeatCount="indefinite" path="{wave_d}"/>',
-        f'    </circle>',
-        f'    <text x="1144" y="68" text-anchor="end" font-family=\'{FONT_MONO}\' font-size="9.5" letter-spacing="1.6" fill="{INK_LABEL}">CHANNEL // OPEN</text>',
-        f'    <text x="1144" y="138" text-anchor="end" font-family=\'{FONT_MONO}\' font-size="9.2" letter-spacing="1.2" fill="{INK_LABEL}">AUTHORIZED RESEARCH · INDEPENDENT LAB</text>',
-        f'  </g>',
-    ]
-    return svg_wrap(
-        w,
-        h,
-        "Direct Contact Channel — Abdualhadi Khalifa",
-        "Sign-off plate showing direct email contact, AK monogram crest, and animated carrier waveform.",
-        defs,
-        "\n".join(body),
-    )
-
-
-# ---------------------------------------------------------------------------
-# 11. MINIMAL MONOCHROME CHANNEL KEY CHIPS (158 x 38)
-# ---------------------------------------------------------------------------
-def build_channel_chip(label: str, accent: str, uid: str) -> str:
-    w, h = 166, 38
+def build_nav_key(num: str, label: str, accent: str, uid: str) -> str:
+    w, h = 236, 40
     defs = f'''    <linearGradient id="{uid}-bg" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#111722"/>
-      <stop offset="100%" stop-color="#0B0F15"/>
+      <stop offset="0%" stop-color="#F9F6F0"/>
+      <stop offset="100%" stop-color="#EAE5DA"/>
     </linearGradient>'''
-    fs = 9.5 if len(label) > 11 else 10.6
-    ls = 0.8 if len(label) > 11 else 1.4
     body = f'''  <rect x="0.8" y="0.8" width="{w-1.6}" height="{h-1.6}" rx="6" fill="url(#{uid}-bg)" stroke="{BORDER_OUTER}" stroke-width="1"/>
-  <circle cx="17" cy="19" r="2.8" fill="{accent}" opacity="0.9"/>
-  <text x="29" y="22.8" font-family='{FONT_MONO}' font-size="{fs}" font-weight="600" letter-spacing="{ls}" fill="{INK_PRIMARY}">{esc(label)}</text>'''
+  <rect x="0.8" y="9" width="3" height="22" rx="1.5" fill="{accent}"/>
+  <text x="18" y="24.5" font-family='{FONT_MONO}' font-size="11" font-weight="700" letter-spacing="1.2" fill="{accent}">{esc(num)}</text>
+  <line x1="45" y1="11" x2="45" y2="29" stroke="{BORDER_OUTER}" stroke-width="0.9"/>
+  <text x="58" y="24.5" font-family='{FONT_MONO}' font-size="11.2" font-weight="700" letter-spacing="1.6" fill="{INK_PRIMARY}">{esc(label)}</text>
+  <path d="M 212 16 L 218 20 L 212 24" fill="none" stroke="{INK_MUTED}" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>'''
+    return svg_wrap(w, h, f"{num} {label}", f"Jump to {label}", defs, body)
+
+
+def build_channel_chip(label: str, accent: str, uid: str) -> str:
+    w, h = 166, 34
+    defs = f'''    <linearGradient id="{uid}-bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#F9F6F0"/>
+      <stop offset="100%" stop-color="#EBE6DB"/>
+    </linearGradient>'''
+    fs = 9.3 if len(label) > 11 else 10.2
+    ls = 0.7 if len(label) > 11 else 1.2
+    body = f'''  <rect x="0.8" y="0.8" width="{w-1.6}" height="{h-1.6}" rx="6" fill="url(#{uid}-bg)" stroke="{BORDER_OUTER}" stroke-width="1"/>
+  <circle cx="17" cy="17" r="2.8" fill="{accent}"/>
+  <text x="29" y="20.6" font-family='{FONT_MONO}' font-size="{fs}" font-weight="700" letter-spacing="{ls}" fill="{INK_PRIMARY}">{esc(label)}</text>'''
     return svg_wrap(w, h, label, f"Open {label}", defs, body)
 
 
+def build_subpage_header(code: str, title: str, right: str, accent: str, uid: str) -> str:
+    w, h = 1200, 60
+    defs = base_defs(uid, w, h)
+    body = f'''  <rect x="0.8" y="2" width="{w-1.6}" height="{h-4}" rx="8" fill="url(#{uid}-paper)" stroke="{BORDER_OUTER}" stroke-width="1"/>
+  <rect x="0.8" y="14" width="3.5" height="{h-28}" rx="1.6" fill="{accent}"/>
+  <line x1="22" y1="49" x2="1178" y2="49" stroke="{RULE}" stroke-width="0.9"/>
+  <line x1="22" y1="49" x2="240" y2="49" stroke="{accent}" stroke-width="1.8"/>
+  <polygon points="24,30 31,23 38,30 31,37" fill="none" stroke="{accent}" stroke-width="1.4"/>
+  <circle cx="31" cy="30" r="2" fill="{accent}"/>
+  <text x="48" y="34" font-family='{FONT_MONO}' font-size="11.5" font-weight="700" letter-spacing="2.2" fill="{accent}">{esc(code)}</text>
+  <line x1="88" y1="19" x2="88" y2="40" stroke="{BORDER_OUTER}" stroke-width="1"/>
+  <text x="104" y="35.5" font-family=\'{FONT_SANS}\' font-size="19.5" font-weight="700" letter-spacing="2.6" fill="{INK_PRIMARY}">{esc(title)}</text>
+  <text x="1174" y="34" text-anchor="end" font-family=\'{FONT_MONO}\' font-size="10.4" letter-spacing="1.4" fill="{INK_MUTED}">{esc(right)}</text>'''
+    return svg_wrap(w, h, f"{code} {title}", right, defs, body)
+
+
 # ---------------------------------------------------------------------------
-# Generate All Assets
+# BOARD 02: Latest Repositories & Completed Works Ledger + Focus Matrix
+# (1200 x 438 — reused by scripts/update_recent.py for daily auto-refresh!)
 # ---------------------------------------------------------------------------
+DEFAULT_RECENT: List[Dict[str, str]] = [
+    {
+        "title": "Deep-Technical-Report · PHP2Shell",
+        "repo": "Deep-Technical-Report-CVE-2026-109618-CVE-2026-109619-PHP2Shell",
+        "tag": "MONOGRAPH",
+        "lang": "REPORT",
+        "date": "2026-10-22",
+        "status": "PUBLISHED",
+        "summary": "12-section Zend patch diff, SAPI matrix & Docker lab",
+        "tone": "rust",
+    },
+    {
+        "title": "Php2shell-Scanner",
+        "repo": "Php2shell-Scanner",
+        "tag": "DEFENSE TOOL",
+        "lang": "PYTHON",
+        "date": "2026-10-22",
+        "status": "RELEASE v1.0",
+        "summary": "Zero-exploit SOC/CERT exposure auditor & php.ini check",
+        "tone": "teal",
+    },
+    {
+        "title": "PoC-Pods-Unauthenticated-PrivEsc",
+        "repo": "PoC-Pods-Unauthenticated-Privilege-Escalation",
+        "tag": "CVE-2026-19598",
+        "lang": "PYTHON",
+        "date": "2026-08-25",
+        "status": "VERIFIED POC",
+        "summary": "Async aiohttp PoC for pods_error() check bypass",
+        "tone": "copper",
+    },
+    {
+        "title": "Elementor-Pro-Upload-to-RCE",
+        "repo": "Elementor-Pro-Unauthenticated-Arbitrary-File-Upload-to-RCE",
+        "tag": "CVE-2026-32475",
+        "lang": "PYTHON",
+        "date": "2026-08-21",
+        "status": "VERIFIED POC",
+        "summary": "Dual-loop UPLOAD_ERR_NO_FILE validation bypass PoC",
+        "tone": "copper",
+    },
+    {
+        "title": "jsPDF-Object-Injection",
+        "repo": "jsPDF-Object-Injection",
+        "tag": "CVE-2026-25755",
+        "lang": "ADVISORY",
+        "date": "2026-02-24",
+        "status": "WRITE-UP",
+        "summary": "Root-cause analysis of addJS() PDF object injection",
+        "tone": "slate",
+    },
+    {
+        "title": "FortiCloud-SSO-Auth-Bypass",
+        "repo": "CVE-2026-24858-FortiCloud-SSO-Authentication-Bypass",
+        "tag": "CVE-2026-24858",
+        "lang": "ADVISORY",
+        "date": "2026-01-30",
+        "status": "WRITE-UP",
+        "summary": "SSO token bypass & FortiOS / FMG / FAZ build matrix",
+        "tone": "slate",
+    },
+]
+
+
+def _truncate(text: str, limit: int) -> str:
+    clean = " ".join(text.split())
+    if len(clean) <= limit:
+        return clean
+    return clean[: limit - 1].rstrip(" ,;:-") + "…"
+
+
+def build_recent_ledger(items: List[Dict[str, str]] | None = None, updated_label: str = "SYNCED 2026-12-21") -> str:
+    rows = (items or DEFAULT_RECENT)[:6]
+    w, h = 1200, 444
+    uid = "rec"
+    defs = base_defs(uid, w, h)
+
+    tone_map = {
+        "teal": (TEAL, TEAL_WASH),
+        "copper": (COPPER, COPPER_WASH),
+        "rust": (RUST, RUST_WASH),
+        "slate": (INK_SECONDARY, SLATE_WASH),
+    }
+
+    parts = [
+        sheet_frame(uid, w, h, grid_opacity=0.38, corners=True),
+        f'  <g clip-path="url(#{uid}-clip)">',
+        band_header(0, 0, w, "02", "LATEST REPOSITORIES & COMPLETED WORKS", f"AUTO-INDEXED FEED  ·  {updated_label}", COPPER),
+        # Column header line
+        f'    <rect x="0" y="34" width="{w}" height="26" fill="{BG_INSET}" opacity="0.65"/>',
+        f'    <line x1="0" y1="60" x2="{w}" y2="60" stroke="{RULE}" stroke-width="1"/>',
+        f'    <text x="32" y="51" font-family=\'{FONT_MONO}\' font-size="8.9" font-weight="700" letter-spacing="1.4" fill="{INK_MUTED}">#</text>',
+        f'    <text x="66" y="51" font-family=\'{FONT_MONO}\' font-size="8.9" font-weight="700" letter-spacing="1.4" fill="{INK_MUTED}">REPOSITORY / ARTIFACT</text>',
+        f'    <text x="394" y="51" font-family=\'{FONT_MONO}\' font-size="8.9" font-weight="700" letter-spacing="1.4" fill="{INK_MUTED}">TECHNICAL SUMMARY</text>',
+        f'    <text x="844" y="51" font-family=\'{FONT_MONO}\' font-size="8.9" font-weight="700" letter-spacing="1.4" fill="{INK_MUTED}">CLASS</text>',
+        f'    <text x="942" y="51" font-family=\'{FONT_MONO}\' font-size="8.9" font-weight="700" letter-spacing="1.4" fill="{INK_MUTED}">UPDATED</text>',
+        f'    <text x="1097" y="51" text-anchor="middle" font-family=\'{FONT_MONO}\' font-size="8.9" font-weight="700" letter-spacing="1.4" fill="{INK_MUTED}">STATUS</text>',
+    ]
+
+    row_y = 60
+    row_h = 50
+    for idx, item in enumerate(rows):
+        y = row_y + idx * row_h
+        bg = BG_CARD if idx % 2 == 0 else "#F2EEE5"
+        ink, wash = tone_map.get(item.get("tone", "slate"), (INK_SECONDARY, SLATE_WASH))
+        title = _truncate(item.get("title", item.get("repo", "")), 34)
+        tag = _truncate(item.get("tag", "RESEARCH"), 18)
+        summary = _truncate(item.get("summary", ""), 66)
+        lang = _truncate(item.get("lang", "DOCS").upper(), 10)
+        date = item.get("date", "")
+        status = _truncate(item.get("status", "PUBLISHED").upper(), 13)
+        parts.extend(
+            [
+                f'    <rect x="0" y="{y}" width="{w}" height="{row_h}" fill="{bg}"/>',
+                f'    <line x1="0" y1="{y+row_h}" x2="{w}" y2="{y+row_h}" stroke="{RULE_SOFT}" stroke-width="1"/>',
+                f'    <line x1="0" y1="{y+11}" x2="0" y2="{y+row_h-11}" stroke="{ink}" stroke-width="3.5" opacity="0.82"/>',
+                f'    <text x="32" y="{y+29}" font-family=\'{FONT_MONO}\' font-size="10.2" font-weight="700" fill="{ink}">0{idx+1}</text>',
+                f'    <text x="66" y="{y+23}" font-family=\'{FONT_SANS}\' font-size="13.2" font-weight="700" fill="{INK_PRIMARY}">{esc(title)}</text>',
+                f'    <text x="66" y="{y+39}" font-family=\'{FONT_MONO}\' font-size="8.9" letter-spacing="0.8" fill="{INK_MUTED}">{esc(tag)}</text>',
+                f'    <text x="394" y="{y+29}" font-family=\'{FONT_SANS}\' font-size="12.2" fill="{INK_SECONDARY}">{esc(summary)}</text>',
+                f'    <text x="844" y="{y+29}" font-family=\'{FONT_MONO}\' font-size="9.6" font-weight="600" fill="{INK_MUTED}">{esc(lang)}</text>',
+                f'    <text x="942" y="{y+29}" font-family=\'{FONT_MONO}\' font-size="9.8" fill="{INK_SECONDARY}">{esc(date)}</text>',
+                pill(1038, y + 14, 118, 22, status, ink, wash),
+            ]
+        )
+
+    # Flush bottom band: Research Domains & Technical Focus Matrix
+    fy = row_y + 6 * row_h  # 360
+    parts.append(f'    <rect x="0" y="{fy}" width="{w}" height="84" fill="{BG_HEADER}"/>')
+    parts.append(f'    <line x1="0" y1="{fy}" x2="{w}" y2="{fy}" stroke="{BORDER_OUTER}" stroke-width="1"/>')
+    domains = [
+        ("RUNTIMES & ENGINES", "PHP / Zend Internals · Apache Tomcat / JVM", "Node.js (Windows) · WordPress Core/Plugins", TEAL),
+        ("PROTOCOLS & BOUNDARIES", "HTTP/2 · RFC 1867 Multipart · TLS 1.3", "SAML Assertions · OpenWire · PDF Objects", COPPER),
+        ("ENGINEERING TOOLCHAIN", "Python 3 · AST / YAML Rules · aiohttp", "Pillow / piexif · ElementTree · Docker Labs", RUST),
+    ]
+    dw = w // 3
+    for i, (head, d1, d2, col) in enumerate(domains):
+        dx = i * dw
+        if i > 0:
+            parts.append(f'    <line x1="{dx}" y1="{fy+14}" x2="{dx}" y2="{fy+70}" stroke="{RULE}" stroke-width="1"/>')
+        parts.extend(
+            [
+                f'    <circle cx="{dx+30}" cy="{fy+26}" r="3" fill="{col}"/>',
+                f'    <text x="{dx+41}" y="{fy+30}" font-family=\'{FONT_MONO}\' font-size="9.6" font-weight="700" letter-spacing="1.4" fill="{col}">{esc(head)}</text>',
+                f'    <text x="{dx+30}" y="{fy+50}" font-family=\'{FONT_SANS}\' font-size="11.8" font-weight="600" fill="{INK_PRIMARY}">{esc(d1)}</text>',
+                f'    <text x="{dx+30}" y="{fy+67}" font-family=\'{FONT_SANS}\' font-size="11" fill="{INK_MUTED}">{esc(d2)}</text>',
+            ]
+        )
+
+    parts.append("  </g>")
+    return svg_wrap(
+        w,
+        h,
+        "Latest Repositories, Completed Works & Research Domains",
+        "Auto-updated ledger showing the six most recently updated original repositories by Abdualhadi Khalifa alongside core runtimes, protocols, and tooling domains.",
+        defs,
+        "\n".join(parts),
+    )
+
+
+# ---------------------------------------------------------------------------
+# BOARD 03: Unified 2×2 Research Monograph Spread (1200 x 654)
+# ---------------------------------------------------------------------------
+def build_board_03_research() -> str:
+    w, h = 1200, 654
+    uid = "b03"
+    defs = base_defs(uid, w, h) + f'''
+    <marker id="{uid}-arr-r" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto">
+      <path d="M 0 0 L 6 3 L 0 6 Z" fill="{RUST}"/>
+    </marker>
+    <marker id="{uid}-arr-c" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto">
+      <path d="M 0 0 L 6 3 L 0 6 Z" fill="{COPPER}"/>
+    </marker>'''
+
+    parts = [
+        sheet_frame(uid, w, h, grid_opacity=0.35, corners=True),
+        f'  <g clip-path="url(#{uid}-clip)">',
+        band_header(0, 0, w, "03", "SELECTED RESEARCH & ENGINEERING", "FLAGSHIP MONOGRAPHS · POCS · TOOLS", RUST),
+        # Central hairline cross splitting 2x2 spread cleanly
+        f'    <line x1="600" y1="34" x2="600" y2="{h}" stroke="{BORDER_OUTER}" stroke-width="1"/>',
+        f'    <line x1="0" y1="350" x2="{w}" y2="350" stroke="{BORDER_OUTER}" stroke-width="1"/>',
+        # ---- TOP-LEFT: PHP2Shell Dual Release ----
+        f'    <rect x="0" y="34" width="600" height="316" fill="{BG_CARD}"/>',
+        f'    <text x="28" y="60" font-family=\'{FONT_MONO}\' font-size="9.6" font-weight="700" letter-spacing="1.4" fill="{RUST}">CASE 01  ·  DUAL RELEASE (OCT 2026)</text>',
+        pill(450, 44, 124, 21, "REPORT + SCANNER", TEAL, TEAL_WASH),
+        f'    <text x="28" y="88" font-family=\'{FONT_SANS}\' font-size="22" font-weight="700" fill="{INK_PRIMARY}">PHP2Shell Engine Analysis</text>',
+        f'    <text x="28" y="106" font-family=\'{FONT_MONO}\' font-size="9.8" fill="{RUST}">CVE-2026-109618 · CVE-2026-109619 · Zend / rfc1867</text>',
+        f'    <text x="28" y="128" font-family=\'{FONT_SANS}\' font-size="12.2" fill="{INK_SECONDARY}">OOM longjmp() bailouts leave shutdown state uninitialized or</text>',
+        f'    <text x="28" y="145" font-family=\'{FONT_SANS}\' font-size="12.2" fill="{INK_SECONDARY}">persist stale global pointers across reused PHP workers —</text>',
+        f'    <text x="28" y="162" font-family=\'{FONT_SANS}\' font-size="12.2" fill="{INK_SECONDARY}">paired with a non-destructive SOC/CERT exposure auditor.</text>',
+        # Mini Zend cutaway
+        f'    <rect x="28" y="178" width="544" height="148" rx="6" fill="{BG_INSET}" stroke="{BORDER_OUTER}" stroke-width="0.9"/>',
+        f'    <text x="42" y="196" font-family=\'{FONT_MONO}\' font-size="8.6" letter-spacing="1.3" fill="{INK_MUTED}">FIG 1.1 — WORKER REQUEST LIFECYCLE &amp; STALE POINTER PATH</text>',
+        # Req N boxes
+        f'    <rect x="42" y="208" width="84" height="36" rx="4" fill="{BG_CARD}" stroke="{BORDER_OUTER}" stroke-width="1"/>',
+        f'    <text x="84" y="229" text-anchor="middle" font-family=\'{FONT_MONO}\' font-size="9.4" font-weight="700" fill="{INK_PRIMARY}">RINIT</text>',
+        f'    <rect x="150" y="208" width="114" height="36" rx="4" fill="{COPPER_WASH}" stroke="{COPPER}" stroke-width="1.1"/>',
+        f'    <text x="207" y="229" text-anchor="middle" font-family=\'{FONT_MONO}\' font-size="9" font-weight="700" fill="{COPPER}">rfc1867 / sess</text>',
+        f'    <rect x="288" y="208" width="122" height="36" rx="4" fill="{RUST_WASH}" stroke="{RUST}" stroke-width="1.2"/>',
+        f'    <text x="349" y="229" text-anchor="middle" font-family=\'{FONT_MONO}\' font-size="9.1" font-weight="700" fill="{RUST}">zend_bailout()</text>',
+        f'    <rect x="434" y="208" width="122" height="36" rx="4" fill="{BG_CARD}" stroke="{RUST}" stroke-width="1"/>',
+        f'    <text x="495" y="225" text-anchor="middle" font-family=\'{FONT_MONO}\' font-size="9" font-weight="700" fill="{INK_PRIMARY}">RSHUTDOWN</text>',
+        f'    <text x="495" y="237" text-anchor="middle" font-family=\'{FONT_MONO}\' font-size="7.6" fill="{RUST}">109618</text>',
+        f'    <line x1="126" y1="226" x2="146" y2="226" stroke="{COPPER}" stroke-width="1.3" marker-end="url(#{uid}-arr-c)"/>',
+        f'    <line x1="264" y1="226" x2="284" y2="226" stroke="{RUST}" stroke-width="1.3" marker-end="url(#{uid}-arr-r)"/>',
+        f'    <line x1="410" y1="226" x2="430" y2="226" stroke="{RUST}" stroke-width="1.3" marker-end="url(#{uid}-arr-r)"/>',
+        f'    <circle r="3" fill="{RUST}"><animateMotion dur="4s" repeatCount="indefinite" path="M 84 226 L 495 226"/></circle>',
+        # Dangling pointer return arc
+        f'    <path d="M 349 244 L 349 266 L 112 266 L 112 280" fill="none" stroke="{RUST}" stroke-width="1.4" stroke-dasharray="5 3" marker-end="url(#{uid}-arr-r)">',
+        f'      <animate attributeName="stroke-dashoffset" from="16" to="0" dur="1.4s" repeatCount="indefinite"/>',
+        f'    </path>',
+        f'    <rect x="172" y="257" width="136" height="17" rx="3" fill="{RUST_WASH}" stroke="{RUST}" stroke-width="0.8"/>',
+        f'    <text x="240" y="268.5" text-anchor="middle" font-family=\'{FONT_MONO}\' font-size="7.9" font-weight="700" fill="{RUST}">STALE EG / PS PTR</text>',
+        f'    <rect x="42" y="284" width="150" height="30" rx="4" fill="{RUST_WASH}" stroke="{RUST}" stroke-width="1"/>',
+        f'    <text x="117" y="302.5" text-anchor="middle" font-family=\'{FONT_MONO}\' font-size="8.6" font-weight="700" fill="{RUST}">REQ N+1 · UAF (109619)</text>',
+        # SAPI mini bar
+        f'    <rect x="210" y="282" width="346" height="34" rx="4" fill="{BG_CARD}" stroke="{TEAL}" stroke-opacity="0.45" stroke-width="0.9"/>',
+        f'    <text x="222" y="297" font-family=\'{FONT_MONO}\' font-size="8.3" fill="{INK_SECONDARY}">mod_php / FrankenPHP</text>',
+        f'    <rect x="352" y="290" width="136" height="6" rx="2" fill="{BG_INSET}"/>',
+        f'    <rect x="352" y="290" width="128" height="6" rx="2" fill="{RUST}"/>',
+        f'    <text x="496" y="297" font-family=\'{FONT_MONO}\' font-size="7.8" font-weight="700" fill="{RUST}">CRIT</text>',
+        f'    <text x="222" y="311" font-family=\'{FONT_MONO}\' font-size="8.1" font-weight="600" fill="{TEAL}">✓ Zero-exploit scanner · --local-audit · JSON/CSV/MD</text>',
+        # ---- TOP-RIGHT: ZeroHuntAI ----
+        f'    <rect x="600" y="34" width="600" height="316" fill="#F5F2EB"/>',
+        f'    <text x="628" y="60" font-family=\'{FONT_MONO}\' font-size="9.6" font-weight="700" letter-spacing="1.4" fill="{COPPER}">CASE 02  ·  SOURCE SECURITY SCANNER</text>',
+        pill(1042, 44, 130, 21, "ACTIVE PROTOTYPE", COPPER, COPPER_WASH),
+        f'    <text x="628" y="88" font-family=\'{FONT_SANS}\' font-size="22" font-weight="700" fill="{INK_PRIMARY}">ZeroHuntAI</text>',
+        f'    <text x="628" y="106" font-family=\'{FONT_MONO}\' font-size="9.8" fill="{TEAL}">Python · AST · YAML Rules · Dataflow · Flask / CLI</text>',
+        f'    <text x="628" y="128" font-family=\'{FONT_SANS}\' font-size="12.2" fill="{INK_SECONDARY}">Scans local folders or GitHub repos to trace risky sinks,</text>',
+        f'    <text x="628" y="145" font-family=\'{FONT_SANS}\' font-size="12.2" fill="{INK_SECONDARY}">config secrets, and data paths with call-graph reporting.</text>',
+        f'    <text x="628" y="162" font-family=\'{FONT_MONO}\' font-size="9.4" fill="{COPPER}">*Note: ai_model.py is a rule-based placeholder awaiting LLM wiring.</text>',
+        # Taint flow graph inset
+        f'    <rect x="628" y="178" width="544" height="148" rx="6" fill="{BG_INSET}" stroke="{BORDER_OUTER}" stroke-width="0.9"/>',
+        f'    <text x="642" y="196" font-family=\'{FONT_MONO}\' font-size="8.6" letter-spacing="1.3" fill="{INK_MUTED}">FIG 2.1 — SOURCE-TO-SINK AST &amp; TAINT PROPAGATION GRAPH</text>',
+        # Edges
+        f'    <line x1="686" y1="248" x2="790" y2="226" stroke="{TEAL}" stroke-width="1.4"/>',
+        f'    <line x1="686" y1="248" x2="790" y2="288" stroke="{COPPER}" stroke-width="1.4"/>',
+        f'    <line x1="790" y1="226" x2="904" y2="246" stroke="{INK_SECONDARY}" stroke-width="1.3"/>',
+        f'    <line x1="790" y1="288" x2="904" y2="246" stroke="{COPPER}" stroke-width="1.3"/>',
+        f'    <line x1="904" y1="246" x2="1018" y2="226" stroke="{RUST}" stroke-width="1.5"/>',
+        f'    <line x1="904" y1="246" x2="1018" y2="288" stroke="{COPPER}" stroke-width="1.3" stroke-dasharray="4 3"/>',
+        f'    <line x1="1018" y1="226" x2="1116" y2="256" stroke="{RUST}" stroke-width="1.4"/>',
+        f'    <line x1="1018" y1="288" x2="1116" y2="256" stroke="{TEAL}" stroke-width="1.4"/>',
+        f'    <circle r="3.6" fill="{RUST}"><animateMotion dur="4.2s" repeatCount="indefinite" path="M 686 248 L 790 226 L 904 246 L 1018 226 L 1116 256"/></circle>',
+        f'    <circle r="3" fill="{COPPER}"><animateMotion dur="5.2s" begin="1.1s" repeatCount="indefinite" path="M 686 248 L 790 288 L 904 246 L 1018 288 L 1116 256"/></circle>',
+    ]
+
+    z_nodes = [
+        (686, 248, "SOURCE", TEAL, TEAL_WASH, 25),
+        (790, 226, "AST", INK_SECONDARY, BG_CARD, 19),
+        (790, 288, "YAML", COPPER, COPPER_WASH, 19),
+        (904, 246, "FLOW", COPPER, COPPER_WASH, 20),
+        (1018, 226, "SINK", RUST, RUST_WASH, 20),
+        (1018, 288, "RULE*", INK_MUTED, SLATE_WASH, 19),
+        (1116, 256, "OUT", TEAL, TEAL_WASH, 20),
+    ]
+    for nx, ny, lbl, col, bgc, r in z_nodes:
+        fs = 7.4 if len(lbl) >= 6 else 7.8
+        parts.append(f'    <circle cx="{nx}" cy="{ny}" r="{r}" fill="{bgc}" stroke="{col}" stroke-width="1.4"/>')
+        parts.append(f'    <text x="{nx}" y="{ny+2.8}" text-anchor="middle" font-family=\'{FONT_MONO}\' font-size="{fs}" font-weight="700" fill="{col}">{lbl}</text>')
+
+    # ---- BOTTOM-LEFT: Apache Tomcat Research Pair ----
+    parts.extend(
+        [
+            f'    <rect x="0" y="350" width="600" height="304" fill="#F5F2EB"/>',
+            f'    <text x="28" y="378" font-family=\'{FONT_MONO}\' font-size="9.6" font-weight="700" letter-spacing="1.4" fill="{COPPER}">CASE 03  ·  APACHE TOMCAT PAIR (MAR–APR 2025)</text>',
+            pill(460, 362, 114, 21, "POC + DETECTOR", COPPER, COPPER_WASH),
+            # 24813 block
+            f'    <rect x="28" y="396" width="544" height="108" rx="6" fill="{BG_CARD}" stroke="{BORDER_OUTER}" stroke-width="1"/>',
+            f'    <text x="44" y="418" font-family=\'{FONT_MONO}\' font-size="9.4" font-weight="700" fill="{RUST}">CVE-2025-24813  ·  SESSION DESERIALIZATION POC</text>',
+            f'    <text x="44" y="436" font-family=\'{FONT_SANS}\' font-size="11.8" fill="{INK_SECONDARY}">Tests HTTP PUT writability, uploads serialized payload, triggers GET deserialization.</text>',
+            f'    <rect x="44" y="450" width="114" height="36" rx="4" fill="{COPPER_WASH}" stroke="{COPPER}" stroke-width="1.1"/>',
+            f'    <text x="101" y="471" text-anchor="middle" font-family=\'{FONT_MONO}\' font-size="9.2" font-weight="700" fill="{COPPER}">PUT payload.ser</text>',
+            f'    <rect x="210" y="450" width="150" height="36" rx="4" fill="{BG_INSET}" stroke="{BORDER_OUTER}" stroke-width="1"/>',
+            f'    <text x="285" y="471" text-anchor="middle" font-family=\'{FONT_MONO}\' font-size="9" fill="{INK_PRIMARY}">/sessions/*.session</text>',
+            f'    <rect x="412" y="450" width="142" height="36" rx="4" fill="{RUST_WASH}" stroke="{RUST}" stroke-width="1.1"/>',
+            f'    <text x="483" y="471" text-anchor="middle" font-family=\'{FONT_MONO}\' font-size="9.1" font-weight="700" fill="{RUST}">GET · DESERIALIZE</text>',
+            f'    <line x1="158" y1="468" x2="206" y2="468" stroke="{COPPER}" stroke-width="1.4" marker-end="url(#{uid}-arr-c)"/>',
+            f'    <line x1="360" y1="468" x2="408" y2="468" stroke="{RUST}" stroke-width="1.4" marker-end="url(#{uid}-arr-r)"/>',
+            f'    <circle r="3" fill="{COPPER}"><animateMotion dur="3.4s" repeatCount="indefinite" path="M 158 468 L 408 468"/></circle>',
+            # 31650 block
+            f'    <rect x="28" y="518" width="544" height="108" rx="6" fill="{BG_CARD}" stroke="{BORDER_OUTER}" stroke-width="1"/>',
+            f'    <text x="44" y="540" font-family=\'{FONT_MONO}\' font-size="9.4" font-weight="700" fill="{COPPER}">CVE-2025-31650  ·  TOMCATKILLER (HTTP/2 DETECTOR)</text>',
+            f'    <text x="44" y="558" font-family=\'{FONT_SANS}\' font-size="11.8" fill="{INK_SECONDARY}">Detects invalid HTTP/2 priority-header memory leak DoS in Tomcat 10.1.10–10.1.39.</text>',
+            f'    <rect x="44" y="576" width="56" height="24" rx="3" fill="{COPPER_WASH}" stroke="{COPPER}" stroke-width="1"/>',
+            f'    <text x="72" y="591.5" text-anchor="middle" font-family=\'{FONT_MONO}\' font-size="8.6" font-weight="700" fill="{COPPER}">PRI #1</text>',
+            f'    <rect x="108" y="576" width="56" height="24" rx="3" fill="{COPPER_WASH}" stroke="{COPPER}" stroke-width="1"/>',
+            f'    <text x="136" y="591.5" text-anchor="middle" font-family=\'{FONT_MONO}\' font-size="8.6" font-weight="700" fill="{COPPER}">PRI #2</text>',
+            f'    <rect x="172" y="576" width="56" height="24" rx="3" fill="{RUST_WASH}" stroke="{RUST}" stroke-width="1"/>',
+            f'    <text x="200" y="591.5" text-anchor="middle" font-family=\'{FONT_MONO}\' font-size="8.6" font-weight="700" fill="{RUST}">PRI #N</text>',
+            f'    <line x1="236" y1="588" x2="278" y2="588" stroke="{RUST}" stroke-width="1.3" stroke-dasharray="4 3" marker-end="url(#{uid}-arr-r)"/>',
+            f'    <text x="290" y="578" font-family=\'{FONT_MONO}\' font-size="8.2" font-weight="700" fill="{INK_MUTED}">JVM HEAP PRESSURE → OOM</text>',
+            f'    <rect x="290" y="584" width="264" height="16" rx="4" fill="{BG_INSET}" stroke="{BORDER_OUTER}" stroke-width="0.9"/>',
+            f'    <rect x="292" y="586" width="160" height="12" rx="3" fill="{COPPER}">',
+            f'      <animate attributeName="width" values="60;196;252;196;60" dur="6s" repeatCount="indefinite"/>',
+            f'      <animate attributeName="fill" values="{COPPER};{COPPER};{RUST};{COPPER};{COPPER}" dur="6s" repeatCount="indefinite"/>',
+            f'    </rect>',
+            # ---- BOTTOM-RIGHT: Web & Tooling 2x2 Sub-grid ----
+            f'    <rect x="600" y="350" width="600" height="304" fill="{BG_CARD}"/>',
+            f'    <text x="628" y="378" font-family=\'{FONT_MONO}\' font-size="9.6" font-weight="700" letter-spacing="1.4" fill="{TEAL}">CASE 04  ·  WEB EXPLOIT POCS &amp; PYTHON UTILITIES</text>',
+            pill(1056, 362, 116, 21, "4 MODULES", TEAL, TEAL_WASH),
+        ]
+    )
+
+    quads = [
+        (628, 396, "CVE-2026-32475", "Elementor Pro", "Dual-loop UPLOAD_ERR_NO_FILE", "bypass writes .php payload.", "Credit: Tin Pham / Patchstack", RUST),
+        (908, 396, "CVE-2026-19598", "Pods WordPress", "Async aiohttp PoC testing", "non-terminating pods_error().", "Credit: Wordfence Threat Intel", RUST),
+        (628, 518, "PYTHON · SEP 2024", "MetaInjector", "Injects encoded test payloads", "into JPEG / PNG / SVG EXIF.", "Pillow · piexif · ElementTree", COPPER),
+        (908, 518, "PYTHON · MAY 2024", "403Ruaad", "403 bypass probing via path,", "verbs, headers & response diff.", "Encoding · Verbs · Splitting", TEAL),
+    ]
+    for qx, qy, meta, qtitle, l1, l2, foot, col in quads:
+        parts.extend(
+            [
+                f'    <rect x="{qx}" y="{qy}" width="264" height="108" rx="6" fill="#F5F2EB" stroke="{BORDER_OUTER}" stroke-width="1"/>',
+                f'    <line x1="{qx+14}" y1="{qy}" x2="{qx+250}" y2="{qy}" stroke="{col}" stroke-width="2"/>',
+                f'    <text x="{qx+16}" y="{qy+22}" font-family=\'{FONT_MONO}\' font-size="8.8" font-weight="700" letter-spacing="1" fill="{col}">{esc(meta)}</text>',
+                f'    <text x="{qx+16}" y="{qy+44}" font-family=\'{FONT_SANS}\' font-size="16" font-weight="700" fill="{INK_PRIMARY}">{esc(qtitle)}</text>',
+                f'    <text x="{qx+16}" y="{qy+64}" font-family=\'{FONT_SANS}\' font-size="11.2" fill="{INK_SECONDARY}">{esc(l1)}</text>',
+                f'    <text x="{qx+16}" y="{qy+79}" font-family=\'{FONT_SANS}\' font-size="11.2" fill="{INK_SECONDARY}">{esc(l2)}</text>',
+                f'    <text x="{qx+16}" y="{qy+96}" font-family=\'{FONT_MONO}\' font-size="8.2" fill="{INK_MUTED}">{esc(foot)}</text>',
+            ]
+        )
+
+    parts.append("  </g>")
+    return svg_wrap(
+        w,
+        h,
+        "Selected Research & Engineering Monograph Spread",
+        "Unified 2x2 architectural showcase covering PHP2Shell CVE-2026-109618 and CVE-2026-109619, ZeroHuntAI, Apache Tomcat CVE-2025-24813 and CVE-2025-31650, Elementor Pro, Pods, MetaInjector, and 403Ruaad.",
+        defs,
+        "\n".join(parts),
+    )
+
+
+# ---------------------------------------------------------------------------
+# BOARD 04: Seamless Services Charter + Direct Contact Channel (1200 x 478)
+# ---------------------------------------------------------------------------
+def build_board_04_services_channel() -> str:
+    w, h = 1200, 478
+    uid = "b04"
+    defs = base_defs(uid, w, h)
+
+    services = [
+        ("S-01", "Vulnerability Research", "Root-cause dissection, patch diffing,", "invariant tracing & technical reports.", "PHP2Shell · jsPDF · mod_ssl", RUST),
+        ("S-02", "Web App Security Assessment", "Upload pipelines, auth/session flaws,", "access controls & WAF bypass testing.", "Elementor · Pods · 403Ruaad", COPPER),
+        ("S-03", "Exploit & PoC Development", "Isolated lab reproductions validating", "real impact inside scoped targets.", "Tomcat · Ivanti · Node.js", RUST),
+        ("S-04", "Python Security Tooling", "Multi-threaded CLI auditors, probes,", "and JSON / CSV / Markdown exports.", "Php2shell-Scanner · MetaInjector", TEAL),
+        ("S-05", "Automation & Code Auditing", "AST & YAML rule scans, local binary", "and INI checks, triage helpers.", "ZeroHuntAI · --local-audit", TEAL),
+        ("S-06", "Technical Advisory & Labs", "Exposure matrices, Docker test labs,", "and prioritized remediation plans.", "12-section report · DFIR guide", COPPER),
+    ]
+
+    wave_d = "M 706 404 " + " ".join(
+        f"L {706 + i*14} {404 + math.sin(i*0.65)*13*(1 - abs(i-15)/18):.1f}"
+        for i in range(32)
+    )
+
+    parts = [
+        sheet_frame(uid, w, h, grid_opacity=0.35, corners=True),
+        f'  <g clip-path="url(#{uid}-clip)">',
+        band_header(0, 0, w, "04", "ENGAGEMENTS & SERVICES", "AUTHORIZED SCOPE ONLY · GROUNDED IN PUBLIC WORK", TEAL),
+    ]
+
+    # Seamless hairline 3x2 grid (NO floating gaps!)
+    cw, ch = 400, 148
+    for idx, (code, title, l1, l2, ref, col) in enumerate(services):
+        r, c = idx // 3, idx % 3
+        x, y = c * cw, 34 + r * ch
+        bg = BG_CARD if (r + c) % 2 == 0 else "#F4F0E7"
+        parts.extend(
+            [
+                f'    <rect x="{x}" y="{y}" width="{cw}" height="{ch}" fill="{bg}"/>',
+                f'    <line x1="{x}" y1="{y+ch}" x2="{x+cw}" y2="{y+ch}" stroke="{RULE}" stroke-width="1"/>',
+                f'    <line x1="{x}" y1="{y}" x2="{x}" y2="{y+ch}" stroke="{RULE}" stroke-width="1"/>' if c > 0 else "",
+                f'    <line x1="{x+24}" y1="{y}" x2="{x+86}" y2="{y}" stroke="{col}" stroke-width="2.2"/>',
+                f'    <text x="{x+26}" y="{y+26}" font-family=\'{FONT_MONO}\' font-size="9.6" font-weight="700" letter-spacing="1.6" fill="{col}">{code}</text>',
+                f'    <circle cx="{x+cw-24}" cy="{y+22}" r="2.8" fill="{col}"/>',
+                f'    <text x="{x+26}" y="{y+53}" font-family=\'{FONT_SANS}\' font-size="16" font-weight="700" fill="{INK_PRIMARY}">{esc(title)}</text>',
+                f'    <text x="{x+26}" y="{y+78}" font-family=\'{FONT_SANS}\' font-size="12.2" fill="{INK_SECONDARY}">{esc(l1)}</text>',
+                f'    <text x="{x+26}" y="{y+95}" font-family=\'{FONT_SANS}\' font-size="12.2" fill="{INK_SECONDARY}">{esc(l2)}</text>',
+                f'    <line x1="{x+26}" y1="{y+112}" x2="{x+cw-26}" y2="{y+112}" stroke="{RULE_SOFT}" stroke-width="0.9"/>',
+                f'    <text x="{x+26}" y="{y+130}" font-family=\'{FONT_MONO}\' font-size="8.9" fill="{INK_MUTED}">EVIDENCE · {esc(ref)}</text>',
+            ]
+        )
+
+    # Flush Band 2: Direct Channel Sign-off
+    parts.append(band_header(0, 330, w, "05", "OPEN CHANNEL", "DIRECT CORRESPONDENCE · AUTHORIZED WORK", COPPER))
+    parts.extend(
+        [
+            f'    <rect x="0" y="364" width="{w}" height="114" fill="{BG_CARD}"/>',
+            f'    <ellipse cx="928" cy="414" rx="220" ry="50" fill="url(#{uid}-teal-halo)"/>',
+            ak_crest(36, 386, 1.24),
+            f'    <text x="116" y="405" font-family=\'{FONT_MONO}\' font-size="9.6" font-weight="700" letter-spacing="1.8" fill="{TEAL}">EMAIL  //  RESEARCH &amp; SECURITY INQUIRIES</text>',
+            f'    <text x="116" y="432" font-family=\'{FONT_SANS}\' font-size="22.5" font-weight="700" letter-spacing="0.6" fill="{INK_PRIMARY}">abdualhadi.khalifa96@gmail.com</text>',
+            f'    <text x="116" y="453" font-family=\'{FONT_MONO}\' font-size="9.6" letter-spacing="1.2" fill="{INK_MUTED}">ABDUALHADI KHALIFA  ·  @ABSHOLI7LY  ·  LIBYA</text>',
+            f'    <line x1="706" y1="404" x2="1156" y2="404" stroke="{RULE}" stroke-width="1"/>',
+            f'    <path d="{wave_d}" fill="none" stroke="{TEAL}" stroke-width="1.6"/>',
+            f'    <circle r="3.2" fill="{COPPER}"><animateMotion dur="5s" repeatCount="indefinite" path="{wave_d}"/></circle>',
+            f'    <text x="1156" y="452" text-anchor="end" font-family=\'{FONT_MONO}\' font-size="9" letter-spacing="1.2" fill="{INK_MUTED}">AUTHORIZED RESEARCH · INDEPENDENT LAB</text>',
+            "  </g>",
+        ]
+    )
+    return svg_wrap(
+        w,
+        h,
+        "Services Capability Charter & Direct Channel",
+        "Seamless 3x2 capability grid detailing six authorized cybersecurity services paired with direct contact information and animated signal waveform.",
+        defs,
+        "\n".join(p for p in parts if p),
+    )
+
+
 def main() -> None:
     ASSETS.mkdir(parents=True, exist_ok=True)
     LINKS_DIR.mkdir(parents=True, exist_ok=True)
 
+    # Load cached recent data if present
+    cache_path = DATA_DIR / "recent_repos.json"
+    recent_items = DEFAULT_RECENT
+    updated_label = "SYNCED 2026-12-21"
+    if cache_path.exists():
+        data = json.loads(cache_path.read_text(encoding="utf-8"))
+        recent_items = data.get("items", DEFAULT_RECENT)
+        updated_label = data.get("updated_label", updated_label)
+
     outputs = {
-        ASSETS / "hero-observatory.svg": build_hero(),
-        ASSETS / "nav-01-observatory.svg": build_nav_key("01", "PROTOCOL", AMBER, "n1"),
-        ASSETS / "nav-02-research.svg": build_nav_key("02", "RESEARCH", CRIMSON, "n2"),
-        ASSETS / "nav-03-services.svg": build_nav_key("03", "SERVICES", TEAL, "n3"),
-        ASSETS / "nav-04-archive.svg": build_nav_key("04", "ARCHIVE", INK_SECONDARY, "n4"),
-        ASSETS / "nav-05-contact.svg": build_nav_key("05", "CHANNEL", AMBER, "n5"),
-        ASSETS / "section-protocol.svg": build_section_header(
-            "01", "FAULT//LINE PROTOCOL", "RESEARCH WORKFLOW & METHOD", AMBER, "sp"
-        ),
-        ASSETS / "section-research.svg": build_section_header(
-            "02", "SELECTED RESEARCH", "MONOGRAPHS · POCS · TOOLS", CRIMSON, "sr"
-        ),
-        ASSETS / "section-services.svg": build_section_header(
-            "03", "ENGAGEMENTS & SERVICES", "AUTHORIZED CAPABILITIES", TEAL, "ss"
-        ),
-        ASSETS / "section-archive.svg": build_section_header(
-            "04", "DOSSIER VAULT", "EXPANDABLE INDEX · 2024–2026", INK_SECONDARY, "sa"
-        ),
-        ASSETS / "section-channel.svg": build_section_header(
-            "05", "OPEN CHANNEL", "DIRECT CORRESPONDENCE", AMBER, "sc"
-        ),
-        ASSETS / "dissection-pipeline.svg": build_pipeline(),
-        ASSETS / "case-php2shell.svg": build_case_php2shell(),
-        ASSETS / "case-zerohunt.svg": build_case_zerohunt(),
-        ASSETS / "case-tomcat.svg": build_case_tomcat(),
-        ASSETS / "case-web-suite.svg": build_case_web_suite(),
-        ASSETS / "services-matrix.svg": build_services_matrix(),
-        ASSETS / "channel-footer.svg": build_footer(),
-        LINKS_DIR / "email.svg": build_channel_chip("EMAIL", AMBER, "ce"),
+        ASSETS / "board-01-identity.svg": build_board_01(),
+        ASSETS / "recent-ledger.svg": build_recent_ledger(recent_items, updated_label),
+        ASSETS / "board-03-research.svg": build_board_03_research(),
+        ASSETS / "board-04-services-channel.svg": build_board_04_services_channel(),
+        ASSETS / "nav-01-observatory.svg": build_nav_key("01", "PROTOCOL", COPPER, "n1"),
+        ASSETS / "nav-02-research.svg": build_nav_key("02", "RECENT", TEAL, "n2"),
+        ASSETS / "nav-03-services.svg": build_nav_key("03", "RESEARCH", RUST, "n3"),
+        ASSETS / "nav-04-archive.svg": build_nav_key("04", "SERVICES", TEAL, "n4"),
+        ASSETS / "nav-05-contact.svg": build_nav_key("05", "ARCHIVE", INK_SECONDARY, "n5"),
+        ASSETS / "header-archive.svg": build_subpage_header("04", "DOSSIER ARCHIVE", "CURATED REPOSITORIES · 2024–2026", INK_SECONDARY, "ha"),
+        ASSETS / "header-services.svg": build_subpage_header("03", "ENGAGEMENTS & SERVICES", "AUTHORIZED CAPABILITIES", TEAL, "hs"),
+        ASSETS / "header-protocol.svg": build_subpage_header("01", "RESEARCH METHODOLOGY", "PROTOCOL & ATTRIBUTION", COPPER, "hp"),
+        LINKS_DIR / "email.svg": build_channel_chip("EMAIL", COPPER, "ce"),
         LINKS_DIR / "x.svg": build_channel_chip("X / TWITTER", INK_SECONDARY, "cx"),
         LINKS_DIR / "linkedin.svg": build_channel_chip("LINKEDIN", TEAL, "cl"),
         LINKS_DIR / "medium.svg": build_channel_chip("MEDIUM", INK_SECONDARY, "cm"),
-        LINKS_DIR / "stackoverflow.svg": build_channel_chip("STACK OVERFLOW", AMBER, "cs"),
+        LINKS_DIR / "stackoverflow.svg": build_channel_chip("STACK OVERFLOW", COPPER, "cs"),
         LINKS_DIR / "instagram.svg": build_channel_chip("INSTAGRAM", INK_SECONDARY, "ci"),
-        LINKS_DIR / "facebook.svg": build_channel_chip("FACEBOOK", INK_LABEL, "cf"),
+        LINKS_DIR / "facebook.svg": build_channel_chip("FACEBOOK", INK_MUTED, "cf"),
     }
 
-    total_bytes = 0
+    total = 0
     for path, content in outputs.items():
         path.write_text(content, encoding="utf-8")
         sz = len(content.encode("utf-8"))
-        total_bytes += sz
+        total += sz
         print(f"wrote {path.relative_to(ROOT)} ({sz:,} B)")
-    print(f"Total: {len(outputs)} SVGs, {total_bytes:,} bytes")
+    print(f"Total: {len(outputs)} SVGs, {total:,} bytes")
 
 
 if __name__ == "__main__":

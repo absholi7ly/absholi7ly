@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="../assets/section-archive.svg" width="100%" alt="04 Dossier Vault — Expandable Index 2024–2026" />
+  <img src="../assets/header-archive.svg" width="100%" alt="04 Dossier Archive — Curated Repositories 2024–2026" />
 </p>
 
 <p align="center">

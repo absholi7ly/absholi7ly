@@ -1,152 +1,20 @@
-<div align="center">
-
-<img src="./assets/hero-observatory.svg" width="100%" alt="Abdualhadi Khalifa — FAULT//LINE Independent Research Observatory. Cybersecurity researcher specializing in vulnerability dissection, exploit analysis, and Python security tooling." />
-
-<br />
-
-<p align="center">
-  <a href="#protocol"><img src="./assets/nav-01-observatory.svg" width="19%" alt="01 Protocol" /></a>
-  <a href="#research"><img src="./assets/nav-02-research.svg" width="19%" alt="02 Research" /></a>
-  <a href="#services"><img src="./assets/nav-03-services.svg" width="19%" alt="03 Services" /></a>
-  <a href="./lab/archive.md"><img src="./assets/nav-04-archive.svg" width="19%" alt="04 Archive" /></a>
-  <a href="#channel"><img src="./assets/nav-05-contact.svg" width="19%" alt="05 Channel" /></a>
-</p>
-
-</div>
-
-<br />
-
-<a name="protocol"></a>
-<p align="center">
-  <img src="./assets/section-protocol.svg" width="100%" alt="01 FAULT//LINE Protocol — Research Workflow and Method" />
-</p>
-
-<p align="center">
-  <img src="./assets/dissection-pipeline.svg" width="100%" alt="Five-stage vulnerability research pipeline: 01 Surface, 02 Isolate, 03 Dissect, 04 Verify, 05 Engineer." />
-</p>
-
-<p align="center">
-  <sub>
-    <code>01 → 05</code> &nbsp;·&nbsp; Every artifact begins with a concrete invariant failure and ends in reproducible proof or non-destructive defense.
-    &nbsp;&nbsp;|&nbsp;&nbsp;
-    <a href="./lab/methodology.md"><strong>Read full methodology &amp; attribution standards →</strong></a>
-  </sub>
-</p>
-
-<br />
-
-<a name="research"></a>
-<p align="center">
-  <img src="./assets/section-research.svg" width="100%" alt="02 Selected Research — Monographs, PoCs, and Tools" />
-</p>
-
-<!-- CASE 01 — FLAGSHIP DUAL RELEASE -->
-<p align="center">
-  <a href="https://github.com/absholi7ly/Deep-Technical-Report-CVE-2026-109618-CVE-2026-109619-PHP2Shell">
-    <img src="./assets/case-php2shell.svg" width="100%" alt="Case 01 — PHP2Shell Engine Analysis and Defensive Auditor covering CVE-2026-109618 and CVE-2026-109619, with Zend request lifecycle diagram and SAPI exposure matrix." />
-  </a>
-</p>
-
-<p align="center">
-  <sub>
-    <strong>CASE 01</strong> &nbsp;·&nbsp;
-    <a href="https://github.com/absholi7ly/Deep-Technical-Report-CVE-2026-109618-CVE-2026-109619-PHP2Shell"><strong>Deep Technical Report (Monograph &amp; Lab) ↗</strong></a>
-    &nbsp;&nbsp;·&nbsp;&nbsp;
-    <a href="https://github.com/absholi7ly/Php2shell-Scanner"><strong>Php2shell-Scanner (Python v1.0.0) ↗</strong></a>
-    &nbsp;&nbsp;·&nbsp;&nbsp;
-    <code>Zend Engine</code> · <code>Zero-Exploit Auditor</code> · <code>Oct 2026</code>
-  </sub>
-</p>
-
-<br />
-
-<!-- CASE 02 — SOURCE ANALYSIS ENGINE -->
-<p align="center">
-  <a href="https://github.com/absholi7ly/ZeroHuntAI">
-    <img src="./assets/case-zerohunt.svg" width="100%" alt="Case 02 — ZeroHuntAI modular source vulnerability scanner with AST and taint propagation flow diagram. Implementation note: ai_model.py currently uses a rule-based placeholder awaiting LLM integration." />
-  </a>
-</p>
-
-<p align="center">
-  <sub>
-    <strong>CASE 02</strong> &nbsp;·&nbsp;
-    <a href="https://github.com/absholi7ly/ZeroHuntAI"><strong>ZeroHuntAI Repository ↗</strong></a>
-    &nbsp;&nbsp;·&nbsp;&nbsp;
-    <code>Python</code> · <code>AST + YAML Rules</code> · <code>Flask / CLI</code> · <code>Active Prototype</code>
-  </sub>
-</p>
-
-<br />
-
-<!-- CASE 03 — APACHE TOMCAT PAIR -->
-<p align="center">
-  <a href="https://github.com/absholi7ly/POC-CVE-2025-24813">
-    <img src="./assets/case-tomcat.svg" width="100%" alt="Case 03 — Apache Tomcat research pair: CVE-2025-24813 session deserialization PoC and CVE-2025-31650 TomcatKiller HTTP/2 memory-leak detector." />
-  </a>
-</p>
-
-<p align="center">
-  <sub>
-    <strong>CASE 03</strong> &nbsp;·&nbsp;
-    <a href="https://github.com/absholi7ly/POC-CVE-2025-24813"><strong>POC-CVE-2025-24813 ↗</strong></a>
-    &nbsp;&nbsp;·&nbsp;&nbsp;
-    <a href="https://github.com/absholi7ly/TomcatKiller-CVE-2025-31650"><strong>TomcatKiller-CVE-2025-31650 ↗</strong></a>
-    &nbsp;&nbsp;·&nbsp;&nbsp;
-    <code>Python</code> · <code>Deserialization &amp; HTTP/2</code> · <code>Mar–Apr 2025</code>
-  </sub>
-</p>
-
-<br />
-
-<!-- CASE 04 — WEB & UTILITY SUITE -->
-<p align="center">
-  <img src="./assets/case-web-suite.svg" width="100%" alt="Case 04 — Web application exploit research and Python utility suite: Elementor Pro CVE-2026-32475 PoC, Pods CVE-2026-19598 PoC, MetaInjector, and 403Ruaad." />
-</p>
-
-<p align="center">
-  <sub>
-    <strong>CASE 04</strong> &nbsp;·&nbsp;
-    <a href="https://github.com/absholi7ly/Elementor-Pro-Unauthenticated-Arbitrary-File-Upload-to-RCE"><strong>Elementor Pro PoC ↗</strong></a>
-    &nbsp;&nbsp;·&nbsp;&nbsp;
-    <a href="https://github.com/absholi7ly/PoC-Pods-Unauthenticated-Privilege-Escalation"><strong>Pods PoC ↗</strong></a>
-    &nbsp;&nbsp;·&nbsp;&nbsp;
-    <a href="https://github.com/absholi7ly/MetaInjector"><strong>MetaInjector ↗</strong></a>
-    &nbsp;&nbsp;·&nbsp;&nbsp;
-    <a href="https://github.com/absholi7ly/403Ruaad"><strong>403Ruaad ↗</strong></a>
-  </sub>
-</p>
-
-<br />
-
-<a name="services"></a>
-<p align="center">
-  <img src="./assets/section-services.svg" width="100%" alt="03 Engagements and Services — Authorized Capabilities" />
-</p>
-
-<p align="center">
-  <img src="./assets/services-matrix.svg" width="100%" alt="Capability Charter presenting six services grounded in public repositories: Vulnerability Research, Web App Security Assessment, Exploit and PoC Development, Python Security Tooling, Automation and Code Auditing, and Technical Advisory and Labs." />
-</p>
-
-<p align="center">
-  <sub>
-    Every engagement is scoped under explicit written authorization.
-    &nbsp;&nbsp;|&nbsp;&nbsp;
-    <a href="./lab/services.md"><strong>Open full Engagement Charter &amp; deliverables →</strong></a>
-    &nbsp;&nbsp;|&nbsp;&nbsp;
-    <a href="mailto:abdualhadi.khalifa96@gmail.com"><strong>Initiate inquiry ↗</strong></a>
-  </sub>
-</p>
-
-<br />
-
-<a name="archive"></a>
-<p align="center">
-  <img src="./assets/section-archive.svg" width="100%" alt="04 Dossier Vault — Expandable Index 2024–2026" />
-</p>
+<div align="center"><a name="protocol"></a><img src="./assets/board-01-identity.svg" width="100%" alt="Abdualhadi Khalifa — FAULT//LINE Light Archival Observatory with animated optical fault reticle, 2024–2026 research evolution timeline, and 5-stage investigation pipeline." /><br /><a href="#protocol"><img src="./assets/nav-01-observatory.svg" width="19.2%" alt="01 Protocol" /></a> <a href="#recent"><img src="./assets/nav-02-research.svg" width="19.2%" alt="02 Recent" /></a> <a href="#research"><img src="./assets/nav-03-services.svg" width="19.2%" alt="03 Research" /></a> <a href="#services"><img src="./assets/nav-04-archive.svg" width="19.2%" alt="04 Services" /></a> <a href="./lab/archive.md"><img src="./assets/nav-05-contact.svg" width="19.2%" alt="05 Archive" /></a><br /><a name="recent"></a><img src="./assets/recent-ledger.svg" width="100%" alt="02 Latest Repositories and Completed Works auto-indexed ledger, showing six recent original repositories plus core runtimes, protocols, and toolchain." /><br /><!-- RECENT-LINKS:START -->
+<sub><strong>LATEST</strong> &nbsp;·&nbsp; <a href="https://github.com/absholi7ly/Deep-Technical-Report-CVE-2026-109618-CVE-2026-109619-PHP2Shell"><strong>01 PHP2Shell Report</strong></a> &nbsp;·&nbsp; <a href="https://github.com/absholi7ly/Php2shell-Scanner"><strong>02 Php2shell-Scanner</strong></a> &nbsp;·&nbsp; <a href="https://github.com/absholi7ly/PoC-Pods-Unauthenticated-Privilege-Escalation"><strong>03 Pods PoC</strong></a> &nbsp;·&nbsp; <a href="https://github.com/absholi7ly/Elementor-Pro-Unauthenticated-Arbitrary-File-Upload-to-RCE"><strong>04 Elementor PoC</strong></a> &nbsp;·&nbsp; <a href="https://github.com/absholi7ly/jsPDF-Object-Injection"><strong>05 jsPDF</strong></a> &nbsp;·&nbsp; <a href="https://github.com/absholi7ly/CVE-2026-24858-FortiCloud-SSO-Authentication-Bypass"><strong>06 FortiCloud SSO</strong></a></sub>
+<!-- RECENT-LINKS:END --><br /><a name="research"></a><img src="./assets/board-03-research.svg" width="100%" alt="03 Selected Research & Engineering unified 2x2 showcase covering PHP2Shell CVE-2026-109618/109619, ZeroHuntAI, Apache Tomcat CVE-2025-24813 & CVE-2025-31650, Elementor Pro, Pods, MetaInjector, and 403Ruaad." /><br /><sub><strong>LINKS</strong> &nbsp;·&nbsp; <a href="https://github.com/absholi7ly/Deep-Technical-Report-CVE-2026-109618-CVE-2026-109619-PHP2Shell">PHP2Shell Report ↗</a> · <a href="https://github.com/absholi7ly/Php2shell-Scanner">Scanner ↗</a> · <a href="https://github.com/absholi7ly/ZeroHuntAI">ZeroHuntAI ↗</a> · <a href="https://github.com/absholi7ly/POC-CVE-2025-24813">Tomcat 24813 ↗</a> · <a href="https://github.com/absholi7ly/TomcatKiller-CVE-2025-31650">TomcatKiller ↗</a> · <a href="https://github.com/absholi7ly/Elementor-Pro-Unauthenticated-Arbitrary-File-Upload-to-RCE">Elementor ↗</a> · <a href="https://github.com/absholi7ly/PoC-Pods-Unauthenticated-Privilege-Escalation">Pods ↗</a> · <a href="https://github.com/absholi7ly/MetaInjector">MetaInjector ↗</a> · <a href="https://github.com/absholi7ly/403Ruaad">403Ruaad ↗</a></sub><br /><a name="services"></a><a name="channel"></a><img src="./assets/board-04-services-channel.svg" width="100%" alt="04 Engagements & Services capability grid paired seamlessly with 05 Open Channel direct email contact abdualhadi.khalifa96@gmail.com." /><br /><a href="mailto:abdualhadi.khalifa96@gmail.com"><img src="./assets/links/email.svg" width="13.4%" alt="Email" /></a> <a href="https://x.com/absholi7ly"><img src="./assets/links/x.svg" width="13.4%" alt="X / Twitter" /></a> <a href="https://linkedin.com/in/absholi"><img src="./assets/links/linkedin.svg" width="13.4%" alt="LinkedIn" /></a> <a href="https://medium.com/@libyaazy"><img src="./assets/links/medium.svg" width="13.4%" alt="Medium" /></a> <a href="https://stackoverflow.com/users/15781725"><img src="./assets/links/stackoverflow.svg" width="13.4%" alt="Stack Overflow" /></a> <a href="https://instagram.com/absholi7ly"><img src="./assets/links/instagram.svg" width="13.4%" alt="Instagram" /></a> <a href="https://fb.com/absholi.3"><img src="./assets/links/facebook.svg" width="13.4%" alt="Facebook" /></a></div>
 
 <details>
-  <summary>&nbsp;<strong><code>VAULT A</code></strong> &nbsp;·&nbsp; <strong>Identity, TLS &amp; Enterprise Edge Advisories</strong> &nbsp;—&nbsp; <em>FortiCloud SSO · Apache mod_ssl · Ivanti · GHES</em></summary>
-  <br />
+<summary><strong><code>FIELD NOTES</code></strong> · <strong>Dissected Invariants — 4 Root-Cause Patterns Analyzed in Public Work</strong></summary>
+
+| Pattern | Example Studied | Broken Invariant | Defensive Takeaway |
+| :--- | :--- | :--- | :--- |
+| **Non-local abort mid-init** | PHP2Shell (`CVE-2026-109618` / `19`) | `longjmp()` exits `rfc1867` / `session` before pointers are initialized or cleared, leaving stale `EG`/`PS` refs across worker reuse | Fallible allocators during startup, unconditional global reset before teardown, patch PHP (`8.2.35+` / `8.3.36+` / `8.4.27+` / `8.5.12+`) |
+| **Split-loop validation desync** | Elementor Pro (`CVE-2026-32475`) | `validation()` exits early on `UPLOAD_ERR_NO_FILE` while `process_field()` still moves the subsequent `.php` part | Validate and move inside a single unified loop per upload entry; block script execution in upload dirs |
+| **Non-terminating auth error** | Pods (`CVE-2026-19598`) | `pods_error()` emits an error without terminating execution, allowing privileged `admin-ajax.php` branches to proceed | Always `return` / `exit` / throw immediately on permission failure; enforce centralized capability gates |
+| **Context escape in serialization** | jsPDF (`CVE-2026-25755`) | `addJS()` writes raw user strings into `/JS (...)` without escaping `(`, `)`, or `\`, permitting arbitrary PDF object injection | Strictly escape PDF string delimiters (`\`, `(`, `)`) and upgrade jsPDF to `>= 4.2.0` |
+
+</details>
+<details>
+<summary><strong><code>VAULT A</code></strong> · <strong>Identity, TLS &amp; Enterprise Edge Advisories</strong> — <em>FortiCloud SSO · Apache mod_ssl · Ivanti · GHES</em></summary>
 
 | Identifier | Repository | Mechanism / Scope | Type |
 | :--- | :--- | :--- | :--- |
@@ -155,12 +23,9 @@
 | `CVE-2025-0282` | [CVE-2025-0282-Ivanti-exploit](https://github.com/absholi7ly/CVE-2025-0282-Ivanti-exploit) | Ivanti Connect Secure buffer overflow remote execution lab script | Python PoC · Jan 2025 |
 | `CVE-2024-4985` | [Bypass-authentication-GitHub-Enterprise-Server](https://github.com/absholi7ly/Bypass-authentication-GitHub-Enterprise-Server) | SAML assertion validation bypass note affecting GHES `< 3.13.0` | Technical Write-up · May 2024 |
 
-  <br />
 </details>
-
 <details>
-  <summary>&nbsp;<strong><code>VAULT B</code></strong> &nbsp;·&nbsp; <strong>Client-Side, File Parsing &amp; Runtime Research</strong> &nbsp;—&nbsp; <em>jsPDF · Node.js Windows · WinRAR · LiteSpeed · Telegram</em></summary>
-  <br />
+<summary><strong><code>VAULT B</code></strong> · <strong>Client-Side, File Parsing &amp; Runtime Research</strong> — <em>jsPDF · Node.js Windows · WinRAR · LiteSpeed · Telegram</em></summary>
 
 | Identifier | Repository | Mechanism / Scope | Type |
 | :--- | :--- | :--- | :--- |
@@ -170,12 +35,9 @@
 | `CVE-2024-44000` | [CVE-2024-44000-LiteSpeed-Cache](https://github.com/absholi7ly/CVE-2024-44000-LiteSpeed-Cache) | Session cookie extraction from exposed WordPress LiteSpeed Cache `debug.log` | Python PoC · Sep 2024 |
 | `CVE-2024-7014` | [PoC-for-CVE-2024-7014-Exploit](https://github.com/absholi7ly/PoC-for-CVE-2024-7014-Exploit) | Telegram Android (`<= 10.14.4`) "EvilVideo" disguised media handling reproduction | Lab PoC · Mar 2025 |
 
-  <br />
 </details>
-
 <details>
-  <summary>&nbsp;<strong><code>VAULT C</code></strong> &nbsp;·&nbsp; <strong>Additional Lab Scripts &amp; Reference Corpora</strong> &nbsp;—&nbsp; <em>XSS WAF Corpus · ActiveMQ · NiFi · OttoKit · FreeRDP</em></summary>
-  <br />
+<summary><strong><code>VAULT C</code></strong> · <strong>Additional Lab Scripts &amp; Reference Corpora</strong> — <em>XSS Corpus · ActiveMQ · NiFi · OttoKit · FreeRDP</em></summary>
 
 | Identifier | Repository | Mechanism / Scope | Type |
 | :--- | :--- | :--- | :--- |
@@ -188,46 +50,5 @@
 | `CVE-2024-32459` | [FreeRDP-Out-of-Bounds-Read](https://github.com/absholi7ly/FreeRDP-Out-of-Bounds-Read-CVE-2024-32459-) | Out-of-bounds read research for FreeRDP (`< 3.5.0` / `< 2.11.6`) | Python PoC · May 2024 |
 | `CVE-2024-30056` | [Microsoft-Edge-Information-Disclosure](https://github.com/absholi7ly/Microsoft-Edge-Information-Disclosure) | Information disclosure reference note for Chromium-based Microsoft Edge | Research Note · May 2024 |
 
-  <br />
 </details>
-
-<p align="center">
-  <sub>
-    <a href="./lab/archive.md"><strong>Open complete 31-artifact Dossier Archive →</strong></a>
-    &nbsp;&nbsp;·&nbsp;&nbsp;
-    Original vulnerability discoverers remain explicitly credited where noted.
-  </sub>
-</p>
-
-<br />
-
-<a name="channel"></a>
-<p align="center">
-  <img src="./assets/section-channel.svg" width="100%" alt="05 Open Channel — Direct Correspondence" />
-</p>
-
-<p align="center">
-  <a href="mailto:abdualhadi.khalifa96@gmail.com">
-    <img src="./assets/channel-footer.svg" width="100%" alt="Direct contact channel: abdualhadi.khalifa96@gmail.com — Abdualhadi Khalifa (@absholi7ly), Libya" />
-  </a>
-</p>
-
-<p align="center">
-  <a href="mailto:abdualhadi.khalifa96@gmail.com"><img src="./assets/links/email.svg" width="13%" alt="Email" /></a>
-  <a href="https://x.com/absholi7ly"><img src="./assets/links/x.svg" width="13%" alt="X / Twitter" /></a>
-  <a href="https://linkedin.com/in/absholi"><img src="./assets/links/linkedin.svg" width="13%" alt="LinkedIn" /></a>
-  <a href="https://medium.com/@libyaazy"><img src="./assets/links/medium.svg" width="13%" alt="Medium" /></a>
-  <a href="https://stackoverflow.com/users/15781725"><img src="./assets/links/stackoverflow.svg" width="13%" alt="Stack Overflow" /></a>
-  <a href="https://instagram.com/absholi7ly"><img src="./assets/links/instagram.svg" width="13%" alt="Instagram" /></a>
-  <a href="https://fb.com/absholi.3"><img src="./assets/links/facebook.svg" width="13%" alt="Facebook" /></a>
-</p>
-
-<br />
-
-<p align="center">
-  <sub>
-    <code>FAULT//LINE</code> &nbsp;·&nbsp; Published strictly for education, defensive readiness, and authorized security testing.
-    <br />
-    Curated from public work of <strong>Abdualhadi Khalifa</strong> (<code>@absholi7ly</code>). Third-party discoveries are credited in their respective dossiers.
-  </sub>
-</p>
+<div align="center"><sub><a href="./lab/archive.md"><strong>Complete 31-Artifact Archive →</strong></a> &nbsp;·&nbsp; <a href="./lab/services.md"><strong>Engagement Charter →</strong></a> &nbsp;·&nbsp; <a href="./lab/methodology.md"><strong>Methodology &amp; Attribution →</strong></a> &nbsp;·&nbsp; <em>Authorized research &amp; defensive education only.</em></sub></div>

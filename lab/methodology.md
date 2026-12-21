@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="../assets/section-protocol.svg" width="100%" alt="01 FAULT//LINE Protocol — Research Workflow & Method" />
+  <img src="../assets/header-protocol.svg" width="100%" alt="01 Research Methodology — Protocol & Attribution" />
 </p>
 
 <p align="center">
@@ -15,7 +15,7 @@
 ### The Five-Stage Investigation Model
 
 <p align="center">
-  <img src="../assets/dissection-pipeline.svg" width="100%" alt="Five-stage vulnerability research pipeline" />
+  <img src="../assets/board-01-identity.svg" width="100%" alt="FAULT//LINE Observatory including the five-stage vulnerability research pipeline" />
 </p>
 
 1. **01 · SURFACE — Target Mapping**

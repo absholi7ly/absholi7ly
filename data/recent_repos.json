@@ -1,0 +1,65 @@
+{
+  "updated_label": "SYNCED 2026-12-21",
+  "items": [
+    {
+      "title": "Deep-Technical-Report \u00b7 PHP2Shell",
+      "repo": "Deep-Technical-Report-CVE-2026-109618-CVE-2026-109619-PHP2Shell",
+      "tag": "MONOGRAPH",
+      "lang": "REPORT",
+      "date": "2026-10-22",
+      "status": "PUBLISHED",
+      "summary": "12-section Zend patch diff, SAPI matrix & Docker lab",
+      "tone": "rust"
+    },
+    {
+      "title": "Php2shell-Scanner",
+      "repo": "Php2shell-Scanner",
+      "tag": "DEFENSE TOOL",
+      "lang": "PYTHON",
+      "date": "2026-10-22",
+      "status": "RELEASE v1.0",
+      "summary": "Zero-exploit SOC/CERT exposure auditor & php.ini check",
+      "tone": "teal"
+    },
+    {
+      "title": "PoC-Pods-Unauthenticated-PrivEsc",
+      "repo": "PoC-Pods-Unauthenticated-Privilege-Escalation",
+      "tag": "CVE-2026-19598",
+      "lang": "PYTHON",
+      "date": "2026-08-25",
+      "status": "VERIFIED POC",
+      "summary": "Async aiohttp PoC for pods_error() check bypass",
+      "tone": "copper"
+    },
+    {
+      "title": "Elementor-Pro-Upload-to-RCE",
+      "repo": "Elementor-Pro-Unauthenticated-Arbitrary-File-Upload-to-RCE",
+      "tag": "CVE-2026-32475",
+      "lang": "PYTHON",
+      "date": "2026-08-21",
+      "status": "VERIFIED POC",
+      "summary": "Dual-loop UPLOAD_ERR_NO_FILE validation bypass PoC",
+      "tone": "copper"
+    },
+    {
+      "title": "jsPDF-Object-Injection",
+      "repo": "jsPDF-Object-Injection",
+      "tag": "CVE-2026-25755",
+      "lang": "ADVISORY",
+      "date": "2026-02-24",
+      "status": "WRITE-UP",
+      "summary": "Root-cause analysis of addJS() PDF object injection",
+      "tone": "slate"
+    },
+    {
+      "title": "FortiCloud-SSO-Auth-Bypass",
+      "repo": "CVE-2026-24858-FortiCloud-SSO-Authentication-Bypass",
+      "tag": "CVE-2026-24858",
+      "lang": "ADVISORY",
+      "date": "2026-01-30",
+      "status": "WRITE-UP",
+      "summary": "SSO token bypass & FortiOS / FMG / FAZ build matrix",
+      "tone": "slate"
+    }
+  ]
+}
