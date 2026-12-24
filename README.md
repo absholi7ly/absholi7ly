@@ -50,7 +50,7 @@
 | [**jsPDF Object Injection**](https://github.com/absholi7ly/jsPDF-Object-Injection)<br><sub>Unescaped PDF string delimiters in `addJS()` enabling AcroJS escape (`< 4.2.0`)</sub> | Write-up · `CVE-2026-25755` | `Advisory` | `2026-02-24` |
 | [**FortiCloud SSO Auth Bypass**](https://github.com/absholi7ly/CVE-2026-24858-FortiCloud-SSO-Authentication-Bypass)<br><sub>SSO token bypass mechanics & affected FortiOS / FortiManager / FortiAnalyzer builds</sub> | Write-up · `CVE-2026-24858` | `Advisory` | `2026-01-30` |
 
-<sub>Auto-synced from public original repositories (forks excluded) · Last sync: `2026-12-23`</sub>
+<sub>Auto-synced from public original repositories (forks excluded) · Last sync: `2026-12-24`</sub>
 <!-- RECENT-TABLE:END -->
 
 <picture>
